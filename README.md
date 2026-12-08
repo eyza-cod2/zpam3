@@ -772,7 +772,7 @@ EU ruleset is the default. NA and SA rulesets are based on the EU ruleset and ch
 | Setting | EU<br>`comp` | NA<br>`comp_na` | SA<br>`comp_sa` |
 |---|:---:|:---:|:---:|
 | **Smoke type** - how smoke from smoke grenade looks, see [smoke types](#smoke-types)<br>`scr_smoke_type` | 2 - Consistent | 2 - Consistent | 2 - Consistent |
-| **Antilag** - player's ping is considered when calculating hits, what you see on your screen is what the server uses<br>`g_antilag` | ❌ | ✅ | ✅ |
+| **Antilag** - player's ping is considered when calculating hits, what you see on your screen is what the server uses<br>`g_antilag` | ✅ | ✅ | ✅ |
 | **Shotgun pellet spread** - pellets form predefined pattern instead of random spread, see [pellet spread and damage](#pellet-spread-and-pellet-damage)<br>`g_shotgun_spread_fix` | ✅ | ✅ | ✅ |
 | **Shotgun pellet damage** - damage depends only on distance, kills at close range and is weak at long range, see [pellet spread and damage](#pellet-spread-and-pellet-damage)<br>`scr_shotgun_consistent` | ✅ | ✅ | ❌ |
 | **Buffed BAR** - faster reload and fire rate<br>`scr_bar_buffed` | ❌ | ✅ | ❌ |
