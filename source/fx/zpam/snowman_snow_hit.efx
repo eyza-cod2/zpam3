@@ -1,0 +1,515 @@
+Particle
+{
+	name				snow
+
+	flags				useAlpha useRandomColors useRandomVelocity useRandomRotationDelta
+
+	count				7
+
+	life				200 420
+
+	rotation				0 360
+
+	gravity				-380
+
+	rgb
+	{
+		curve
+		[
+			0 1 1 1
+			1 1 1 1
+		]
+	}
+
+	rgbRand
+	{
+		curve
+		[
+			0 0.82 0.9 1
+			1 0.82 0.9 1
+		]
+	}
+
+	alpha
+	{
+		curve
+		[
+			0 1 0 0
+			0.75 1 0 0
+			1 0 0 0
+		]
+	}
+
+	alphaRand
+	{
+		curve
+		[
+			0 1 0 0
+			0.75 1 0 0
+			1 0 0 0
+		]
+	}
+
+	size
+	{
+		curve
+		[
+			0 1 0 0
+			1 0.8 0 0
+		]
+
+		scale			0.8
+	}
+
+	sizeRand
+	{
+		curve
+		[
+			0 1 0 0
+			1 0.8 0 0
+		]
+
+		scale			0.8
+	}
+
+	size2
+	{
+		curve
+		[
+			0 1 0 0
+			1 1 0 0
+		]
+	}
+
+	size2Rand
+	{
+		curve
+		[
+			0 1 0 0
+			1 1 0 0
+		]
+	}
+
+	length
+	{
+		curve
+		[
+			0 1 0 0
+			1 1 0 0
+		]
+	}
+
+	lengthRand
+	{
+		curve
+		[
+			0 1 0 0
+			1 1 0 0
+		]
+	}
+
+	rotationDelta
+	{
+		curve
+		[
+			0 -1 0 0
+			1 -1 0 0
+		]
+
+		scale			2
+	}
+
+	rotationDeltaRand
+	{
+		curve
+		[
+			0 1 0 0
+			1 1 0 0
+		]
+
+		scale			2
+	}
+
+	velocityX
+	{
+		curve
+		[
+			0 0.15 0 0
+			1 0.15 0 0
+		]
+
+		scale			55
+	}
+
+	velocityXRand
+	{
+		curve
+		[
+			0 1 0 0
+			1 1 0 0
+		]
+
+		scale			55
+	}
+
+	velocityY
+	{
+		curve
+		[
+			0 -1 0 0
+			1 -1 0 0
+		]
+
+		scale			26
+	}
+
+	velocityYRand
+	{
+		curve
+		[
+			0 1 0 0
+			1 1 0 0
+		]
+
+		scale			26
+	}
+
+	velocityZ
+	{
+		curve
+		[
+			0 -1 0 0
+			1 -1 0 0
+		]
+
+		scale			26
+	}
+
+	velocityZRand
+	{
+		curve
+		[
+			0 1 0 0
+			1 1 0 0
+		]
+
+		scale			26
+	}
+
+	velocity2X
+	{
+		curve
+		[
+			0 0 0 0
+			1 0 0 0
+		]
+	}
+
+	velocity2XRand
+	{
+		curve
+		[
+			0 0 0 0
+			1 0 0 0
+		]
+	}
+
+	velocity2Y
+	{
+		curve
+		[
+			0 0 0 0
+			1 0 0 0
+		]
+	}
+
+	velocity2YRand
+	{
+		curve
+		[
+			0 0 0 0
+			1 0 0 0
+		]
+	}
+
+	velocity2Z
+	{
+		curve
+		[
+			0 0 0 0
+			1 0 0 0
+		]
+	}
+
+	velocity2ZRand
+	{
+		curve
+		[
+			0 0 0 0
+			1 0 0 0
+		]
+	}
+
+	shaders
+	[
+		zpam_snowman_flake
+	]
+}
+
+Particle
+{
+	name				dust
+
+	flags				useAlpha useRandomColors useRandomVelocity useRandomRotationDelta
+
+	count				2
+
+	life				220 380
+
+	rotation				0 360
+
+	gravity				-20
+
+	rgb
+	{
+		curve
+		[
+			0 1 1 1
+			1 1 1 1
+		]
+	}
+
+	rgbRand
+	{
+		curve
+		[
+			0 0.82 0.9 1
+			1 0.82 0.9 1
+		]
+	}
+
+	alpha
+	{
+		curve
+		[
+			0 0.3 0 0
+			0.75 0.3 0 0
+			1 0 0 0
+		]
+	}
+
+	alphaRand
+	{
+		curve
+		[
+			0 0.3 0 0
+			0.75 0.3 0 0
+			1 0 0 0
+		]
+	}
+
+	size
+	{
+		curve
+		[
+			0 1 0 0
+			1 0.8 0 0
+		]
+
+		scale			3.2
+	}
+
+	sizeRand
+	{
+		curve
+		[
+			0 1 0 0
+			1 0.8 0 0
+		]
+
+		scale			3.2
+	}
+
+	size2
+	{
+		curve
+		[
+			0 1 0 0
+			1 1 0 0
+		]
+	}
+
+	size2Rand
+	{
+		curve
+		[
+			0 1 0 0
+			1 1 0 0
+		]
+	}
+
+	length
+	{
+		curve
+		[
+			0 1 0 0
+			1 1 0 0
+		]
+	}
+
+	lengthRand
+	{
+		curve
+		[
+			0 1 0 0
+			1 1 0 0
+		]
+	}
+
+	rotationDelta
+	{
+		curve
+		[
+			0 -1 0 0
+			1 -1 0 0
+		]
+
+		scale			2
+	}
+
+	rotationDeltaRand
+	{
+		curve
+		[
+			0 1 0 0
+			1 1 0 0
+		]
+
+		scale			2
+	}
+
+	velocityX
+	{
+		curve
+		[
+			0 0.1 0 0
+			1 0.1 0 0
+		]
+
+		scale			12
+	}
+
+	velocityXRand
+	{
+		curve
+		[
+			0 0.4 0 0
+			1 0.4 0 0
+		]
+
+		scale			12
+	}
+
+	velocityY
+	{
+		curve
+		[
+			0 -1 0 0
+			1 -1 0 0
+		]
+
+		scale			8
+	}
+
+	velocityYRand
+	{
+		curve
+		[
+			0 1 0 0
+			1 1 0 0
+		]
+
+		scale			8
+	}
+
+	velocityZ
+	{
+		curve
+		[
+			0 -1 0 0
+			1 -1 0 0
+		]
+
+		scale			8
+	}
+
+	velocityZRand
+	{
+		curve
+		[
+			0 1 0 0
+			1 1 0 0
+		]
+
+		scale			8
+	}
+
+	velocity2X
+	{
+		curve
+		[
+			0 0 0 0
+			1 0 0 0
+		]
+	}
+
+	velocity2XRand
+	{
+		curve
+		[
+			0 0 0 0
+			1 0 0 0
+		]
+	}
+
+	velocity2Y
+	{
+		curve
+		[
+			0 0 0 0
+			1 0 0 0
+		]
+	}
+
+	velocity2YRand
+	{
+		curve
+		[
+			0 0 0 0
+			1 0 0 0
+		]
+	}
+
+	velocity2Z
+	{
+		curve
+		[
+			0 0 0 0
+			1 0 0 0
+		]
+	}
+
+	velocity2ZRand
+	{
+		curve
+		[
+			0 0 0 0
+			1 0 0 0
+		]
+	}
+
+	shaders
+	[
+		zpam_snowman_flake
+	]
+}

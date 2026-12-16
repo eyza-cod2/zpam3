@@ -163,10 +163,10 @@ Start_Readyup_Mode(runned_in_middle_of_game)
 	// Create "Ready-up Mode", "Waiting On X Players", "Clock", "Waring: PB is off.." atd...
 	createLevelHUD();
 
-	// Birthday event (scr_event_birthday)
-	level thread maps\mp\gametypes\_party_hat::readyupStarted();
-	level thread maps\mp\gametypes\_hat_launcher::readyupStarted();
-	level thread maps\mp\gametypes\_birthday_poster::readyupStarted();
+	// Snowman event (scr_event_snowman)
+	level thread maps\mp\gametypes\_snowman_costume::readyupStarted();
+	level thread maps\mp\gametypes\_snowman_snowball::readyupStarted();
+	level thread maps\mp\gametypes\_snowman::readyupStarted();
 
 	// Enable online renaming
 	wait level.frame;
@@ -563,8 +563,15 @@ playerReadyUpThread()
 		}
 
 
-		if(self useButtonPressed() && !self.flying)
+		// Snowman event: a player wearing the snowman head throws it away by holding the key, his ready status stays
+		if(self useButtonPressed() && !self.flying && self maps\mp\gametypes\_snowman_costume::useHeld())
 		{
+			while (self useButtonPressed())
+				wait level.frame;
+		}
+		else if((self useButtonPressed() || isDefined(self.snowman_head_pressed)) && !self.flying)
+		{
+			self.snowman_head_pressed = undefined;
 			if (!self.isReady || self.pers["team"] == "streamer")
 				setReady();
 			else

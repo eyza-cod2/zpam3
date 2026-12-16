@@ -1101,8 +1101,8 @@ Watch_Grenade_Throw(is_strat)
 					self thread HUD_Grenade_Releases_In();
 			}
 
-			// Follow nade if enabled
-			if (self.flaying_enabled)
+			// Follow nade if enabled (not with the snowman head of the Snowman event on)
+			if (self.flaying_enabled && !isDefined(self.snowman_head))
 			{
 				// Loop grenades in map
 				grenades = getentarray("grenade","classname");

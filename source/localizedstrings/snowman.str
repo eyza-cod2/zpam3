@@ -1,0 +1,8 @@
+// zPAM - Snowman event (scr_event_snowman)
+VERSION             "1"
+CONFIG              "C:\trees\cod2\bin\StringEd.cfg"
+
+REFERENCE           SNOWBALL
+LANG_ENGLISH        "Snowball"
+
+ENDMARKER
