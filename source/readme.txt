@@ -1,5 +1,5 @@
-zPAM4.12
-Released 2026/11/09
+zPAM4.13
+Released 2026/12/16
 
 This mod was created by EYZA
 

@@ -7,18 +7,19 @@ The code from the previous version zPAM 2.07 was completely rewritten and ported
 Work on this PAM was initiated by me in 2015 and was never fully finished. On corona days, I decided to finish it.
 
 ❗ Note ❗ <br>
-*This page describe only actual version zPAM 4.12.<br>
+*This page describe only actual version zPAM 4.13.<br>
 To see description of previous versions, click on the links in [Version list](#version-list).*
 
 ## Download
 - #### Actual version for CoD2x 1.4
-	- 2026/11/09 - <b><a href="https://github.com/eyza-cod2/zpam3/releases/download/4.12/zpam412.zip">zPAM 4.12 - zpam412.zip</a></b> - compatible with CoD2x 1.4.6.8 and higher.
+	- 2026/12/16 - <b><a href="https://github.com/eyza-cod2/zpam3/releases/download/4.13/zpam413.zip">zPAM 4.13 - zpam413.zip</a></b> - compatible with CoD2x 1.4.6.8 and higher.
 
 - #### Compatible version for 1.3
 	- 2025/09/15 - <b><a href="https://github.com/eyza-cod2/zpam3/releases/download/3.36/zpam336.zip">zPAM 3.36 - zpam336.zip</a></b> - compatible with CoD2 1.0, 1.2 and 1.3
 
 ## Version list
-- 2026/11/09 - <b>zPAM 4.12</b>
+- 2026/12/16 - <b>zPAM 4.13</b>
+- 2026/11/09 - <b><a href="https://github.com/eyza-cod2/zpam3/tree/055380a73ce63d6e367564120849dbb81e8d12ae">zPAM 4.12</a></b>
 - 2026/11/01 - <b><a href="https://github.com/eyza-cod2/zpam3/tree/c05f226fad71c1845eee069e9cce63377507b7dc">zPAM 4.11</a></b>
 - 2026/10/31 - <b><a href="https://github.com/eyza-cod2/zpam3/tree/b56668d7452e1269f001002b97e48a2b0e013fdc">zPAM 4.10</a></b>
 - 2026/10/11 - <b><a href="https://github.com/eyza-cod2/zpam3/tree/4564703851819f9476c4eaf11891b1cf6fcdd11c">zPAM 4.09</a></b>
@@ -55,6 +56,22 @@ To see description of previous versions, click on the links in [Version list](#v
 
 
 ## Changelog
+
+
+<details><summary>zPAM 4.13 changes (click to open)</summary>
+<p>
+
+**Changes:**
+- Snowman event in ready-up: playing in the snow (enabled by default in this version, cvar scr_event_snowman 0 turns it off; only where it is winter now: in the EU and NA pam modes, not in the SA ones)
+	- a snowman on a heap of snow on the aim trainer poster in both spawns, with snow falling around
+	- the player wearing the snowman head has a snowball, and a new one right after every throw, thrown with the smoke grenade key (smokes are not given in ready-up); a snowball bursts in a splash of snow and leaves a blob of snow where it hit, a player hit by it flinches
+	- the snowman fights back: every hit (a shot or a snowball, with the hit marker) rocks it, it turns to the player who hits it, follows him and throws snowballs at him, to where he is running; a player hit by one is hurt, and a player killed by one becomes a snowman - he spawns wearing a snowman head (with a Santa hat and a scarf, he looks out of it through its two eye holes) until he is killed by something else or takes it off by holding the use key; with the head on he does not fly with his grenades
+	- only in ready-up, everything is removed when ready-up ends, nothing affects the match
+- EU competitive rules: antilag enabled by default (g_antilag 1), same as NA and SA (thanks h1z)
+- EU competitive rules: scr_smoke_type changed back to 0 (original thin smoke), NA and SA keep 2 (consistent smoke) (thanks h1z)
+- Call of Duty 2 21st birthday event of zPAM 4.12 removed
+</p>
+</details>
 
 
 <details><summary>zPAM 4.12 changes (click to open)</summary>
@@ -690,8 +707,8 @@ r_polygonOffsetScale and r_polygonOffsetBias warning appears even if they were c
 
 ## Installation
 
-- Download <b><a href="https://github.com/eyza-cod2/zpam3/releases/download/4.12/zpam412.zip">zPAM 4.12</a></b> and extract files into following locations:
-	- ./Call of Duty 2/main/zpam412.iwd
+- Download <b><a href="https://github.com/eyza-cod2/zpam3/releases/download/4.13/zpam413.zip">zPAM 4.13</a></b> and extract files into following locations:
+	- ./Call of Duty 2/main/zpam413.iwd
 	- ./Call of Duty 2/main/zpam_maps_v7.iwd <i>(*not required for 1.0 and 1.2 game version)</i>
 	- ./Call of Duty 2/main/server.cfg
 
@@ -1283,7 +1300,7 @@ Fields marked with *(v2)* were added in log version 2 at the end of existing lin
 
 | Line | Fields | Description |
 |---|---|---|
-| `LogInfo` | version; zpam; gametype; map; pam_mode; match_id; time | Printed once at the start of each map. `zpam` is the zPAM iwd name, for example `zpam412`. `match_id` is CoD2x match id (empty if not activated) |
+| `LogInfo` | version; zpam; gametype; map; pam_mode; match_id; time | Printed once at the start of each map. `zpam` is the zPAM iwd name, for example `zpam413`. `match_id` is CoD2x match id (empty if not activated) |
 | `Connected` | guid; num; name; *(v2)* uuid; hwid; time | Player connected (also printed again for every connected player after each round restart) |
 | `Disconnected` | guid; num; name; *(v2)* uuid; hwid; time | Player disconnected |
 | `Team` | guid; num; name; team; uuid; hwid; time | Player joined a team (or spectators / streamers) |
@@ -1386,7 +1403,7 @@ Round based stats (entry kills, trades, aces, multi-kills, clutches) are counted
 #### Cvar /fs_game is not empty!
 Make sure cvar /fs_game is empty (+set fs_game "") and iwd files are placed in main folder.
 
-#### Iwd file zpam412.iwd must be installed in main folder.
+#### Iwd file zpam413.iwd must be installed in main folder.
  - Since version 3.20, all iwd files have to be installed in main folder.
 This is because of bug that player's settings changed in game are not saved into the config when running a game with fs_game set.
 
