@@ -118,50 +118,14 @@ splitString(string, delimiter)
 }
 
 
-// Remove ^1 colors from string
-// may be like: "ahoj^1kokos^^25pica^^^123neco_^^^^1234_^nic^^kok^^1os^^1p2a"
-// clean:      	"ahoj^1kokos^5pica^3neco_^4_^nic^^kok^os^p2a"
-removeColorsFromString(string, keepSingleColors)
+// Remove colors from string - all color and style codes are removed by CoD2x (since 1.4.7.1 also "$1", "&1", "@1", rainbow, bold, background):
+//   "^1Eyza&2!" -> "Eyza!"
+removeColorsFromString(string)
 {
-	clean = "";
-
 	if (!isDefined(string))
-		return clean;
+		return "";
 
-	maxLevel = -1;
-	if (isDefined(keepSingleColors))
-		maxLevel = 0;
-
-	deepLevel = 0;
-	charLast = "";
-	for (j = 0; j < string.size; j++)
-	{
-		char = string[j];
-
-		if (char == "^")
-		{
-			deepLevel++;
-		}
-		else if (isDigit(char))
-		{
-			if (deepLevel > 0)
-			{
-				deepLevel--;
-				if (deepLevel == maxLevel)
-					clean += "^" + char;
-			}
-			else
-				clean += char;
-		}
-		else
-		{
-			for (; deepLevel > 0; deepLevel--)
-				clean += "^";
-			clean += char;
-		}
-	}
-
-	return clean;
+	return stripColorCodes(string);
 }
 
 // Prints second in format 00:00:00 (hours are printed only if > 0)

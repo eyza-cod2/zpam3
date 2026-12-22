@@ -110,7 +110,7 @@ callbash()
 	{
 		game["do_bash"] = false;
 
-		iprintlnbold("^9" + self.name + " ^7canceled a pistol bash");
+		iprintlnbold("@7" + self.name + " ^7canceled a pistol bash");
 
 		HUD_Bash();
 	}

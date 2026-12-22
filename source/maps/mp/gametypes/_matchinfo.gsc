@@ -780,11 +780,11 @@ printMatchDataInfo() {
 	// Show downloaded match info
 	if ((self.pers["team"] == "allies" || self.pers["team"] == "axis" || self.pers["team"] == "spectator")) // ignore streamer
 	{
-		team1_color = "^8";
-		team2_color = "^9";
+		team1_color = maps\mp\gametypes\_scoreboard::getTeamColorCode("allies");
+		team2_color = maps\mp\gametypes\_scoreboard::getTeamColorCode("axis");
 		if (self.pers["team"] == "axis") {
-			team1_color = "^9";
-			team2_color = "^8";
+			team1_color = maps\mp\gametypes\_scoreboard::getTeamColorCode("axis");
+			team2_color = maps\mp\gametypes\_scoreboard::getTeamColorCode("allies");
 		}
 
 		self iPrintLn("Match is activated and being recorded.");
@@ -2274,7 +2274,7 @@ generateMatchDescription()
 
 
 	level.match_description = 
-		"Match: [^8" + removeColorsFromString(matchGetData("team1_name")) + "^7]  vs  [^9" + removeColorsFromString(matchGetData("team2_name")) + "^7]\n";// +
+		"Match: [" + maps\mp\gametypes\_scoreboard::getTeamColorCode("allies") + removeColorsFromString(matchGetData("team1_name")) + "^7]  vs  [" + maps\mp\gametypes\_scoreboard::getTeamColorCode("axis") + removeColorsFromString(matchGetData("team2_name")) + "^7]\n";// +
 		//"Team 1: " + strPlayers1 + "^7\n" +
 		//"Team 2: " + strPlayers2 + "^7\n";
 

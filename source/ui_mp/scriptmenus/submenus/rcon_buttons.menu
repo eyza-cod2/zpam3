@@ -31,7 +31,7 @@ itemDef \
   rect				0 0 120 24 0 0 \
   origin			xy \
   type        ITEM_TYPE_BUTTON \
-  text				"RCON: ^9not logged" \
+  text				"RCON: @7not logged" \
   textscale		0.28 \
   textaligny	20 \
   textstyle		ITEM_TEXTSTYLE_SHADOWED \

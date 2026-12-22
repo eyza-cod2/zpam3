@@ -390,8 +390,8 @@ HUD_PlayerBoxes_Loop()
 			}
 		}
 
-		allies_color = "^8"; // allies
-		axis_color = "^9"; // axis
+		allies_color = "^7@4"; // allies
+		axis_color = "^7@1"; // axis
 
 
 		// Tell compass to switch teams if allies are on the right side
@@ -625,8 +625,8 @@ HUD_PlayerBoxes_Loop()
 		if (game["streamerSystem_playerProgress"].size > 0) {
 			data = game["streamerSystem_playerProgress"][game["streamerSystem_playerProgress"].size - 1];
 				
-			if (teamLeft == "allies") playerProgress = "^8" + data.allies_alive + "^7 vs " + "^9" + data.axis_alive; // blue
-			if (teamLeft == "axis")   playerProgress = "^9" + data.axis_alive + "^7 vs " + "^8" + data.allies_alive; // red
+			if (teamLeft == "allies") playerProgress = "^7@4" + data.allies_alive + "^7 vs " + "^7@1" + data.axis_alive; // blue
+			if (teamLeft == "axis")   playerProgress = "^7@1" + data.axis_alive + "^7 vs " + "^7@4" + data.allies_alive; // red
 		}
 		self setClientCvarIfChanged("ui_streamersystem_playerProgress", playerProgress);
 

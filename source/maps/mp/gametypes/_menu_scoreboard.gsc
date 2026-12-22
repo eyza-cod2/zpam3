@@ -376,7 +376,7 @@ addPlayerLine(team, stats)
 	color = "";
 	if (stats["isConnected"] == false)
 	{
-		name = "^9[-] ^7" + name;
+		name = "@7[-] ^7" + name;
 		color = "^7";
 	}
 
@@ -481,18 +481,18 @@ generatePlayerList(toggle)
 
 		// Generate team names
 		if (!isDefined(game["allies_score"]))
-			teamname["allies"] = "^8Allies";
+			teamname["allies"] = maps\mp\gametypes\_scoreboard::getTeamColorCode("allies") + "Allies";
 		else if (teamname_allies != "")
-			teamname["allies"] = "^8" + teamname_allies+"  ("+game["allies_score"]+")";
+			teamname["allies"] = maps\mp\gametypes\_scoreboard::getTeamColorCode("allies") + teamname_allies+"  ("+game["allies_score"]+")";
 		else
-			teamname["allies"] = "^8Allies  ("+game["allies_score"]+")";
+			teamname["allies"] = maps\mp\gametypes\_scoreboard::getTeamColorCode("allies") + "Allies  ("+game["allies_score"]+")";
 
 		if (!isDefined(game["axis_score"]))
-			teamname["axis"] = "^9Axis";
+			teamname["axis"] = maps\mp\gametypes\_scoreboard::getTeamColorCode("axis") + "Axis";
 		else if (teamname_axis != "")
-			teamname["axis"] = "^9" + teamname_axis+"  ("+game["axis_score"]+")";
+			teamname["axis"] = maps\mp\gametypes\_scoreboard::getTeamColorCode("axis") + teamname_axis+"  ("+game["axis_score"]+")";
 		else
-			teamname["axis"] = "^9Axis  ("+game["axis_score"]+")";
+			teamname["axis"] = maps\mp\gametypes\_scoreboard::getTeamColorCode("axis") + "Axis  ("+game["axis_score"]+")";
 
 		// Swap teams according to score
 		team1 = "allies";

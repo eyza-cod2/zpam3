@@ -44,7 +44,7 @@ updateSniperShotgunHUD()
 			    	weapon2 = player getweaponslotweapon("primaryb");
 
 				// Name the weapons
-				color = "^9";
+				color = "@7";
 				if (weapon2 != "none" && !maps\mp\gametypes\_weapons::isPistol(weapon2))
 					color = "^2";
 

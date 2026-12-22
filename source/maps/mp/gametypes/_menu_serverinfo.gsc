@@ -156,40 +156,40 @@ generateGlobalServerInfo()
 
 	title +="Consistent shotgun:\n";
 	changed = "^7"; if (maps\mp\gametypes\global\cvar_system::isCvarChangedFromRuleValue("scr_shotgun_consistent") && !game["is_public_mode"]) changed = "^3";
-	if (level.scr_shotgun_consistent) 	value += changed+"Enabled ^9Disabled^7" + "\n";
-	else					value += "^9Enabled "+changed+"Disabled^7" + "\n";
+	if (level.scr_shotgun_consistent) 	value += changed+"Enabled @7Disabled^7" + "\n";
+	else					value += "@7Enabled "+changed+"Disabled^7" + "\n";
 
 	title +="Hand hitbox fix:\n";
 	changed = "^7"; if (maps\mp\gametypes\global\cvar_system::isCvarChangedFromRuleValue("scr_hitbox_hand_fix") && !game["is_public_mode"]) changed = "^3";
-	if (level.scr_hitbox_hand_fix) 		value += changed+"Enabled ^9Disabled^7" + "\n";
-	else					value += "^9Enabled "+changed+"Disabled^7" + "\n";
+	if (level.scr_hitbox_hand_fix) 		value += changed+"Enabled @7Disabled^7" + "\n";
+	else					value += "@7Enabled "+changed+"Disabled^7" + "\n";
 
 
 	title +="Torso hitbox fix:\n";
 	changed = "^7"; if (maps\mp\gametypes\global\cvar_system::isCvarChangedFromRuleValue("scr_hitbox_torso_fix") && !game["is_public_mode"]) changed = "^3";
-	if (level.scr_hitbox_torso_fix) 	value += changed+"Enabled ^9Disabled^7" + "\n";
-	else					value += "^9Enabled "+changed+"Disabled^7" + "\n";
+	if (level.scr_hitbox_torso_fix) 	value += changed+"Enabled @7Disabled^7" + "\n";
+	else					value += "@7Enabled "+changed+"Disabled^7" + "\n";
 
 	title +="Neck hitbox kills:\n";
 	changed = "^7"; if (maps\mp\gametypes\global\cvar_system::isCvarChangedFromRuleValue("scr_hitbox_neck_kill") && !game["is_public_mode"]) changed = "^3";
-	if (level.scr_hitbox_neck_kill) 	value += changed+"Enabled ^9Disabled^7" + "\n";
-	else					value += "^9Enabled "+changed+"Disabled^7" + "\n";
+	if (level.scr_hitbox_neck_kill) 	value += changed+"Enabled @7Disabled^7" + "\n";
+	else					value += "@7Enabled "+changed+"Disabled^7" + "\n";
 
 
 	title +="Prone peek fix:\n";
 	changed = "^7"; if (maps\mp\gametypes\global\cvar_system::isCvarChangedFromRuleValue("scr_prone_peek_fix") && !game["is_public_mode"]) changed = "^3";
-	if (level.scr_prone_peek_fix) 		value += changed+"Enabled ^9Disabled^7" + "\n";
-	else					value += "^9Enabled "+changed+"Disabled^7" + "\n";
+	if (level.scr_prone_peek_fix) 		value += changed+"Enabled @7Disabled^7" + "\n";
+	else					value += "@7Enabled "+changed+"Disabled^7" + "\n";
 
 	title +="MG clip fix:\n";
 	changed = "^7"; if (maps\mp\gametypes\global\cvar_system::isCvarChangedFromRuleValue("scr_mg_peek_fix") && !game["is_public_mode"]) changed = "^3";
-	if (level.scr_mg_peek_fix) 		value += changed+"Enabled ^9Disabled^7" + "\n";
-	else					value += "^9Enabled "+changed+"Disabled^7" + "\n";
+	if (level.scr_mg_peek_fix) 		value += changed+"Enabled @7Disabled^7" + "\n";
+	else					value += "@7Enabled "+changed+"Disabled^7" + "\n";
 
 	title +="Antilag:\n";
 	changed = "^7"; if (maps\mp\gametypes\global\cvar_system::isCvarChangedFromRuleValue("g_antilag") && !game["is_public_mode"]) changed = "^3";
-	if (level.antilag) 			value += changed+"Enabled ^9Disabled^7" + "\n";
-	else					value += "^9Enabled "+changed+"Disabled^7" + "\n";
+	if (level.antilag) 			value += changed+"Enabled @7Disabled^7" + "\n";
+	else					value += "@7Enabled "+changed+"Disabled^7" + "\n";
 
 	title += "\n";
 	value += "\n";

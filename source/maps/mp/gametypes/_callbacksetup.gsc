@@ -543,7 +543,7 @@ CodeCallback_PlayerDamage(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath
 			}
 			else
 			{
-				if (level.debug_handhitbox) eAttacker iprintln("^9Hand hitbox fix - hit is outside the box");
+				if (level.debug_handhitbox) eAttacker iprintln("@7Hand hitbox fix - hit is outside the box");
 			}
 
 			/*
@@ -606,13 +606,13 @@ CodeCallback_PlayerDamage(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath
 		}
 		else if (level.debug_torsohitbox)
 		{
-			if (!correctWeapon) 			eAttacker iprintln("^9Torso hitbox fix - no fix, because this weapon is ignored");
+			if (!correctWeapon) 			eAttacker iprintln("@7Torso hitbox fix - no fix, because this weapon is ignored");
 			else if (!correctHitLoc)
 			{
-				if (sHitLoc == "torso_lower")	eAttacker iprintln("^9Torso hitbox fix - no fix, because hit location is already TORSO_LOWER");
-				else				eAttacker iprintln("^9Torso hitbox fix - no fix, because hit location is not LEG_UPPER");
+				if (sHitLoc == "torso_lower")	eAttacker iprintln("@7Torso hitbox fix - no fix, because hit location is already TORSO_LOWER");
+				else				eAttacker iprintln("@7Torso hitbox fix - no fix, because hit location is not LEG_UPPER");
 			}
-			else if (!distOk) 			eAttacker iprintln("^9Torso hitbox fix - no fix, because hit distance " + int(dist*10)/10 + " > " + distanceLimit);
+			else if (!distOk) 			eAttacker iprintln("@7Torso hitbox fix - no fix, because hit distance " + int(dist*10)/10 + " > " + distanceLimit);
 		}
 	}
 
@@ -673,7 +673,7 @@ CodeCallback_PlayerDamage(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath
 
 			if (iDamage < 1.0) iDamage = 1; // always atleast 1hp damage
 
-			if (level.debug_shotgun) eAttacker iprintln("^9Distance " + int(dist) + " | range-4 500-800 | linear " + iDamage + "hp damage");
+			if (level.debug_shotgun) eAttacker iprintln("@7Distance " + int(dist) + " | range-4 500-800 | linear " + iDamage + "hp damage");
 			if (eyza_debug) printToEyza("### Consistent shotgun: attacker:"+eAttacker.name+" | victim:"+self.name+" | distance:" + int(dist) + " | hitLoc:" + sHitLoc + " | range-4 500-800 | linear damage:" + iDamage); // EYZA_DEBUG
 			eAttacker.hitData[self_num].adjustedBy = "consistent_shotgun_4"; // Range 4
 		}

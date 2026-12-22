@@ -60,3 +60,19 @@ onStartGameType()
 
 	setcvar("g_ScoresBanner_None", "mpflag_spectator");
 }
+
+
+// Color code of the team for texts. The codes ^8 and ^9 are not used: they are the team colors of the player,
+// which he can change (cg_teamColorCustom of CoD2x, the streamer layout) - these are the colors of the nations.
+getTeamColorCode(team)
+{
+	if (team == "axis")
+		return "@7";	// grey
+
+	switch(game["allies"])
+	{
+		case "american":	return "^7@2";	// green
+		case "british":	return "^7@4";	// blue
+	}
+	return "^7@1";				// russian, red
+}

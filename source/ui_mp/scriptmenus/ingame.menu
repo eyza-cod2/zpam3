@@ -68,13 +68,13 @@
 		#include "ui_mp/scriptmenus/submenus/rcon_buttons.menu"
 
 		// Close
-		ITEM_BAR_BOTTOM_BUTTON("^9[ESC]^7 Close",	40, 70, CLOSE_ALL;)
+		ITEM_BAR_BOTTOM_BUTTON("^7@7[ESC]^7 Close",	40, 70, CLOSE_ALL;)
 		// Main menu
-		ITEM_BAR_BOTTOM_BUTTON("^9[SPACE]^7 Main Menu",	135, 120, CLOSE_ALL; open main;)
+		ITEM_BAR_BOTTOM_BUTTON("^7@7[SPACE]^7 Main Menu",	135, 120, CLOSE_ALL; open main;)
 		// Server info
-		ITEM_BAR_BOTTOM_BUTTON("^9[I]^7 Server Info",	280, 80, scriptMenuResponse "serverinfo"; /*exec "openscriptmenu ingame serverinfo";*/)
+		ITEM_BAR_BOTTOM_BUTTON("^7@7[I]^7 Server Info",	280, 80, scriptMenuResponse "serverinfo"; /*exec "openscriptmenu ingame serverinfo";*/)
 		// Match info
-		ITEM_BAR_BOTTOM_BUTTON("^9[M]^7 Match Info",	390, 80, scriptMenuResponse "matchinfo"; /*exec "openscriptmenu ingame matchinfo";*/)
+		ITEM_BAR_BOTTOM_BUTTON("^7@7[M]^7 Match Info",	390, 80, scriptMenuResponse "matchinfo"; /*exec "openscriptmenu ingame matchinfo";*/)
 	}
 
 	// Key choices has to be in different menu if we are using submenus
@@ -286,7 +286,7 @@
 		ITEM_BUTTON 				(ORIGIN_CHOICE1, "@MPUI_1_YES", ;, exec "disconnect";)
 		ITEM_BUTTON 				(ORIGIN_CHOICE2, "@MPUI_2_NO", ;, close leavegame; open ingame;)
 
-		ITEM_BAR_BOTTOM_BUTTON("^9[ESC]^7 Back",	40, 120, close leavegame; open ingame;)
+		ITEM_BAR_BOTTOM_BUTTON("^7@7[ESC]^7 Back",	40, 120, close leavegame; open ingame;)
 
 	}
 }

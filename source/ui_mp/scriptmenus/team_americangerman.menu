@@ -69,13 +69,13 @@
 
 
 		// Close
-		ITEM_BAR_BOTTOM_BUTTON("^9[ESC]^7 Close",	40, 70, close team_americangerman;)
+		ITEM_BAR_BOTTOM_BUTTON("^7@7[ESC]^7 Close",	40, 70, close team_americangerman;)
 		// Main menu
-		ITEM_BAR_BOTTOM_BUTTON("^9[SPACE]^7 Main Menu",	135, 120, close team_americangerman; open main;)
+		ITEM_BAR_BOTTOM_BUTTON("^7@7[SPACE]^7 Main Menu",	135, 120, close team_americangerman; open main;)
 		// Server info
-		ITEM_BAR_BOTTOM_BUTTON("^9[I]^7 Server Info",	280, 80, exec "openscriptmenu ingame serverinfo";)
+		ITEM_BAR_BOTTOM_BUTTON("^7@7[I]^7 Server Info",	280, 80, exec "openscriptmenu ingame serverinfo";)
 		// Match info
-		ITEM_BAR_BOTTOM_BUTTON("^9[M]^7 Match Info",	390, 80, exec "openscriptmenu ingame matchinfo";)
+		ITEM_BAR_BOTTOM_BUTTON("^7@7[M]^7 Match Info",	390, 80, exec "openscriptmenu ingame matchinfo";)
 	}
 
 	// Key choices has to be in different menu if we are using submenus

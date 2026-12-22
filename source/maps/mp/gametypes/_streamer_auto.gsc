@@ -166,9 +166,9 @@ HUD_loop()
 		{
 			teamColor = "^7"; // default white
 			if (level.streamerSystem_player.pers["team"] == "allies")
-				teamColor = "^8"; // allies
+				teamColor = "^7@4"; // allies
 			else if (level.streamerSystem_player.pers["team"] == "axis")
-				teamColor = "^9"; // axis
+				teamColor = "^7@1"; // axis
 
 			self setClientCvarIfChanged("ui_streamersystem_spectatedPlayerName", teamColor + removeColorsFromString(level.streamerSystem_player.name));
 
@@ -243,9 +243,9 @@ HUD_loop()
 					}
 					teamColor = "^7"; // default white
 					if (player.pers["team"] == "allies")
-						teamColor = "^8"; // allies
+						teamColor = "^7@4"; // allies
 					else if (player.pers["team"] == "axis")
-						teamColor = "^9"; // axis
+						teamColor = "^7@1"; // axis
 					debugString += " | NICK:" + teamColor + removeColorsFromString(player.name);
 				}
 				

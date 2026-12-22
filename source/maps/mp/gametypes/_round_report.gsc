@@ -301,15 +301,15 @@ print()
 		{
 			log = self.round_report_array[i];
 
-			string = getTimeString(log.time, log.bombPlanted) + " ^9";
+			string = getTimeString(log.time, log.bombPlanted) + " @7";
 
 			if (log.wasKilled)
 			{
 				// Kill
 				if (log.teamkill)
-					string += "^1team kill " + killNum + "^9";
+					string += "^1team kill " + killNum + "@7";
 				else
-					string += "^2kill " + killNum + "^9";
+					string += "^2kill " + killNum + "@7";
 				killNum++;
 
 				if (log.multipleDamage == false)
@@ -347,7 +347,7 @@ print()
 			if (log.multipleDamage || (!log.multipleDamage && !log.wasKilled))
 			{
 				if (log.teamkill)
-					string += "^1team^9 ";
+					string += "^1team@7 ";
 				string += "hit";
 
 				damage = int(log.firstDamageValue);

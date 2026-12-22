@@ -821,7 +821,7 @@ player_loop()
 
 			if (self.spectatorclient == -1)
 			{
-				if (level.debug_spectator) self iprintln("^1 UNABLE ^8to set self.spectatorclient="+level.streamerSystem_playerID);
+				if (level.debug_spectator) self iprintln("^1 UNABLE @4to set self.spectatorclient="+level.streamerSystem_playerID);
 
 				wait level.fps_multiplier * 1;
 
@@ -836,7 +836,7 @@ player_loop()
 		{
 			self.spectatorclient = level.streamerSystem_playerID;
 
-			if (level.debug_spectator) self iprintln("^8 set self.spectatorclient="+level.streamerSystem_playerID);
+			if (level.debug_spectator) self iprintln("^7@4 set self.spectatorclient="+level.streamerSystem_playerID);
 
 			playerChanged = true;
 		}

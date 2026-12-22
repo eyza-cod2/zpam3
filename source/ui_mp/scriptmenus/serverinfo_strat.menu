@@ -44,9 +44,9 @@
 
 
 		// Close menu
-		ITEM_BAR_BOTTOM_BUTTON("^9[ESC]^7 Close",	40, 70, scriptMenuResponse "close")
+		ITEM_BAR_BOTTOM_BUTTON("^7@7[ESC]^7 Close",	40, 70, scriptMenuResponse "close")
 		// Main menu
-		ITEM_BAR_BOTTOM_BUTTON("^9[SPACE]^7 Main Menu", 135, 120, close serverinfo_strat; open main)
+		ITEM_BAR_BOTTOM_BUTTON("^7@7[SPACE]^7 Main Menu", 135, 120, close serverinfo_strat; open main)
 
 	}
 }

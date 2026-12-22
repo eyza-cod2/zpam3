@@ -176,9 +176,9 @@ splitString(string, delimiter)
 {
 	return maps\mp\gametypes\global\string::splitString(string, delimiter);
 }
-removeColorsFromString(string, onlyDoubleColors)
+removeColorsFromString(string)
 {
-	return maps\mp\gametypes\global\string::removeColorsFromString(string, onlyDoubleColors);
+	return maps\mp\gametypes\global\string::removeColorsFromString(string);
 }
 formatTime(timeSec, separator)
 {
