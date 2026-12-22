@@ -9,7 +9,7 @@ init()
 	if(game["firstInit"])
 	{
 		// Precache
-		precacheString2("STRING_RECORDING_INFO", &"Recording will start automatically...");
+		precacheString2("STRING_RECORDING_INFO", &"ZPAM_RECORDING_INFO");
 	}
 
 
@@ -342,7 +342,7 @@ execRecording()
 
 	if (self.pers["recording_executed"])
 	{
-		self iprintln("Already recording");
+		self iprintln(&"ZPAM_RECORDING_ALREADY");
 		return;
 	}
 
@@ -372,7 +372,7 @@ execRecording()
 
 	self.pers["recording_executed"] = true;
 
-	self iprintln("Recording to 'main/demos/"+demoName+".dm_1'");
+	self iprintln(&"ZPAM_RECORDING_TO", demoName);
 
   	self hide();
 }
@@ -401,7 +401,7 @@ stopRecording()
 
 	self setClientCvar2("cl_demoAutoRecordName", ""); // CoD2x 1.4.5.1-test.12 and later
 
-	self iprintln("Recording stopped.");
+	self iprintln(&"ZPAM_RECORDING_STOPPED");
 
 	self show(); // show recording will start automaticallly again
 }

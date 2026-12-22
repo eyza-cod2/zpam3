@@ -46,14 +46,14 @@
 		ITEM_WEAPON(ORIGIN_CHOICE6, "button_mp44", 		"mp44_mp", 		"@MPUI_6_MP44", 		"ui_allow_mp44", 		"weapon_mp44", 		show weapon_mp44;, 		scriptMenuResponse "mp44_mp";, 		"steilhandgrenate_C",	"mg")
 		ITEM_WEAPON(ORIGIN_CHOICE7, "button_fg42", 		"fg42_mp", 		"7. FG42", 			"ui_allow_fg42", 		"weapon_fg42", 		show weapon_fg42;, 		scriptMenuResponse "fg42_mp";, 		"steilhandgrenate_C",	"mg")
 
-		ITEM_BUTTON_ONDVAR		(ORIGIN_CHOICE9, "9. Replace secondary with pistol", 		"ui_allow_pistol", showDvar{"1"}, ;, scriptMenuResponse "pistol")
-		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE9, "9. Replace secondary with pistol", 		"ui_allow_pistol", showDvar{"2"}, ;)
+		ITEM_BUTTON_ONDVAR		(ORIGIN_CHOICE9, "@ZPAM_WEAPONMENU_9_PISTOL", 		"ui_allow_pistol", showDvar{"1"}, ;, scriptMenuResponse "pistol")
+		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE9, "@ZPAM_WEAPONMENU_9_PISTOL", 		"ui_allow_pistol", showDvar{"2"}, ;)
 
 
 		// Close
-		ITEM_BAR_BOTTOM_BUTTON("^7@7[ESC]^7 Close",	40, 70, close weapon_german;)
+		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_ESC_CLOSE",	40, 70, close weapon_german;)
 		// Main menu
-		ITEM_BAR_BOTTOM_BUTTON("^7@7[SPACE]^7 Main Menu",	135, 120, close weapon_german; open main;)
+		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_SPACE_MAIN_MENU",	135, 120, close weapon_german; open main;)
 	}
 
 

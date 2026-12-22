@@ -89,6 +89,14 @@ setClientCvarIfChanged(cvar, value)
 {
 	return maps\mp\gametypes\global\cvar_system::setClientCvarIfChanged(cvar, value);
 }
+localizedList(parts)
+{
+	return maps\mp\gametypes\global\cvar_system::localizedList(parts);
+}
+setClientCvarLocalizedIfChanged(cvar, signature, text, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10)
+{
+	self maps\mp\gametypes\global\cvar_system::setClientCvarLocalizedIfChanged(cvar, signature, text, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10);
+}
 changeCvarQuiet(cvarName, value)
 {
 	return maps\mp\gametypes\global\cvar_system::changeCvarQuiet(cvarName, value);
@@ -183,10 +191,6 @@ removeColorsFromString(string)
 formatTime(timeSec, separator)
 {
 	return maps\mp\gametypes\global\string::formatTime(timeSec, separator);
-}
-plural_s(num, text)
-{
-	return maps\mp\gametypes\global\string::plural_s(num, text);
 }
 format_fractional(num, fixedPositions, precision)
 {

@@ -2,7 +2,7 @@
 
 Load()
 {
-	game["rules_leagueString"] = &"Search and Destroy";
+	game["rules_leagueString"] = &"ZPAM_GAMETYPE_SD";
 	game["rules_formatString"] = &"MR12"; // default
 
 	game["ruleCvars"] = GetCvars(game["ruleCvars"]);

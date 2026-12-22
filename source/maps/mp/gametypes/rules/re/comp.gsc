@@ -2,7 +2,7 @@
 
 Load()
 {
-	game["rules_leagueString"] = &"Retrieval";
+	game["rules_leagueString"] = &"ZPAM_GAMETYPE_RE";
 	game["rules_formatString"] = &"MR12"; // default
 
 	game["ruleCvars"] = GetCvars(game["ruleCvars"]);

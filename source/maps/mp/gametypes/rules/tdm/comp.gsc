@@ -2,8 +2,8 @@
 
 Load()
 {
-	game["rules_leagueString"] = &"Team Deathmatch";
-	game["rules_formatString"] = &"15 min"; // default
+	game["rules_leagueString"] = &"ZPAM_GAMETYPE_TDM";
+	game["rules_formatString"] = &"ZPAM_RULES_FORMAT_15MIN"; // default
 
 	game["ruleCvars"] = GetCvars(game["ruleCvars"]);
 }

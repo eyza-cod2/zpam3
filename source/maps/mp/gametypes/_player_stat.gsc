@@ -282,7 +282,7 @@ onConnected()
 		if (!game["is_public_mode"] && self.pers["callbacksetup_firstTime"] && isDefined(level.allPlayersConnected) &&
 			isDefined(oldPlayer) && oldPlayer != self && self getHWID() != "" && oldPlayer getHWID() == self getHWID())
 		{
-			iprintln(self.name + " ^7reconnected, dropping old connection");
+			iprintln(&"ZPAM_PLAYERSTAT_RECONNECTED", self);
 			kick(oldPlayer getEntityNumber());
 		}
 	}

@@ -589,7 +589,7 @@
 		itemDef
 		{
 			name resume
-			text "^5zPAM ^7Settings"
+			text "@ZPAM_MENU_ZPAM_SETTINGS_BUTTON"
 			type ITEM_TYPE_BUTTON
 			style WINDOW_STYLE_EMPTY
 			textstyle TEXT_ON_BG_STYLE
@@ -694,7 +694,7 @@
 			type			ITEM_TYPE_TEXT
 			origin			HEADER_ORIGIN
 			forecolor		1 1 1 1
-			text			"zPAM Settings"
+			text			"@ZPAM_MENU_ZPAM_SETTINGS"
 			textfont		UI_FONT_NORMAL
 			textscale		HEADER_SIZE
 			visible			1
@@ -708,7 +708,7 @@
 		{
 			name matchinfo
 			type ITEM_TYPE_BUTTON
-			text "Show match info on top"
+			text "@ZPAM_QUICKSETTINGS_MATCHINFO"
 			rect		0 0 1 13
 			origin 		OPTIONS_ITEM_ORIGIN
 			textstyle	OPTIONS_ITEM_TEXT_STYLE
@@ -726,7 +726,7 @@
 		{
 			name matchinfo
 			type ITEM_TYPE_BUTTON
-			text "Yes"
+			text "@ZPAM_YES"
 			rect		0 0 OPTIONS_BIND_SIZE
 			origin 		OPTIONS_ITEM_ORIGIN
 			textstyle	OPTIONS_ITEM_TEXT_STYLE
@@ -754,7 +754,7 @@
 		{
 			name matchinfo
 			type ITEM_TYPE_BUTTON
-			text "No"
+			text "@ZPAM_NO"
 			rect		0 0 OPTIONS_BIND_SIZE
 			origin 		OPTIONS_ITEM_ORIGIN
 			textstyle	OPTIONS_ITEM_TEXT_STYLE
@@ -785,7 +785,7 @@
 		{
 			name score
 			type ITEM_TYPE_BUTTON
-			text "Show score during round"
+			text "@ZPAM_QUICKSETTINGS_SCORE"
 			rect		0 15 1 13
 			origin 		OPTIONS_ITEM_ORIGIN
 			textstyle	OPTIONS_ITEM_TEXT_STYLE
@@ -803,7 +803,7 @@
 		{
 			name score
 			type ITEM_TYPE_BUTTON
-			text "Yes"
+			text "@ZPAM_YES"
 			rect		0 15 OPTIONS_BIND_SIZE
 			origin 		OPTIONS_ITEM_ORIGIN
 			textstyle	OPTIONS_ITEM_TEXT_STYLE
@@ -831,7 +831,7 @@
 		{
 			name score
 			type ITEM_TYPE_BUTTON
-			text "No"
+			text "@ZPAM_NO"
 			rect		0 15 OPTIONS_BIND_SIZE
 			origin 		OPTIONS_ITEM_ORIGIN
 			textstyle	OPTIONS_ITEM_TEXT_STYLE
@@ -862,7 +862,7 @@
 		{
 			name hitindicator
 			type ITEM_TYPE_BUTTON
-			text "Hit indicator"
+			text "@ZPAM_QUICKSETTINGS_HITINDICATOR"
 			rect		0 30 1 13
 			origin 		OPTIONS_ITEM_ORIGIN
 			textstyle	OPTIONS_ITEM_TEXT_STYLE
@@ -880,7 +880,7 @@
 		{
 			name hitindicator
 			type ITEM_TYPE_BUTTON
-			text "Old style"
+			text "@ZPAM_QUICKSETTINGS_HITINDICATOR_OLD"
 			rect		0 30 OPTIONS_BIND_SIZE
 			origin 		OPTIONS_ITEM_ORIGIN
 			textstyle	OPTIONS_ITEM_TEXT_STYLE
@@ -908,7 +908,7 @@
 		{
 			name hitindicator
 			type ITEM_TYPE_BUTTON
-			text "New with animation"
+			text "@ZPAM_QUICKSETTINGS_HITINDICATOR_NEW"
 			rect		0 30 OPTIONS_BIND_SIZE
 			origin 		OPTIONS_ITEM_ORIGIN
 			textstyle	OPTIONS_ITEM_TEXT_STYLE

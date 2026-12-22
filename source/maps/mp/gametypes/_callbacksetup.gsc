@@ -230,14 +230,14 @@ emptyName()
 		{
 			if (isDefined(self.pers["name_empty_warned"]))
 			{
-				iprintln("Player ID " + id + " kicked due to using empty name!");
+				iprintln(&"ZPAM_NAME_EMPTY_KICKED", id);
 				kick(id);
 			}
 			else
 			{
 				self.pers["name_empty_warned"] = true;
-				self iprintlnbold("^1Using empty name is not allowed!");
-				self iprintlnbold("^1Setting the name again will lead to kick!");
+				self iprintlnbold(&"ZPAM_NAME_EMPTY_NOT_ALLOWED");
+				self iprintlnbold(&"ZPAM_NAME_EMPTY_KICK_WARNING");
 			}
 			self setClientCvar("name", "Unnamed player");
 			wait level.fps_multiplier * 3; // wait untill the name is trully renamed
@@ -266,7 +266,7 @@ emptyName()
 
 		if (hasBracesPattern)
 		{
-			self iprintlnbold("^1Using [{}] in name is not allowed!");
+			self iprintlnbold(&"ZPAM_NAME_BRACES_NOT_ALLOWED");
 
 			safeName = "";
 			for (i = 0; i < self.name.size; i++)

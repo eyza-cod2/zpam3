@@ -7,15 +7,15 @@ init()
 
 	if(game["firstInit"])
 	{
-		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_PROPOSAL_KEY_MULTIKILL", &"Press ^3[F]^7 to replay ^2multi-kill ^7 of:");
-		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_PROPOSAL_KEY_MULTIKILL_2", &"Press ^3[F]^7 to replay ^22 kills ^7 of:");
-		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_PROPOSAL_KEY_MULTIKILL_3", &"Press ^3[F]^7 to replay ^23 kills ^7 of:");
-		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_PROPOSAL_KEY_MULTIKILL_4", &"Press ^3[F]^7 to replay ^24 kills ^7 of:");
-		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_PROPOSAL_KEY_MULTIKILL_5", &"Press ^3[F]^7 to replay ^25 kills ^7 of:");
-		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_PROPOSAL_KEY_NOZOOM", &"Press ^3[F]^7 to replay ^2nozoom ^7 of:");
-		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_PROPOSAL_KEY_BASH", &"Press ^3[F]^7 to replay ^2bash ^7 of:");
+		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_PROPOSAL_KEY_MULTIKILL", &"ZPAM_STREAMER_KILLCAM_PROPOSAL_MULTIKILL");
+		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_PROPOSAL_KEY_MULTIKILL_2", &"ZPAM_STREAMER_KILLCAM_PROPOSAL_2_KILLS");
+		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_PROPOSAL_KEY_MULTIKILL_3", &"ZPAM_STREAMER_KILLCAM_PROPOSAL_3_KILLS");
+		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_PROPOSAL_KEY_MULTIKILL_4", &"ZPAM_STREAMER_KILLCAM_PROPOSAL_4_KILLS");
+		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_PROPOSAL_KEY_MULTIKILL_5", &"ZPAM_STREAMER_KILLCAM_PROPOSAL_5_KILLS");
+		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_PROPOSAL_KEY_NOZOOM", &"ZPAM_STREAMER_KILLCAM_PROPOSAL_NOZOOM");
+		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_PROPOSAL_KEY_BASH", &"ZPAM_STREAMER_KILLCAM_PROPOSAL_BASH");
 
-		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_REPLAY", &"Streamer killcam replay");
+		precacheString2("STRING_STREAMERSYSTEM_KILLCAM_REPLAY", &"ZPAM_STREAMER_KILLCAM_REPLAY");
 	}
 
 
@@ -80,7 +80,7 @@ onMenuResponse(menu, response)
 				if (i < self.streamerSystem_killcam_indexes.size)
 					replayAction(self.streamerSystem_killcam_indexes[i], true);
 				else
-					self iprintln("^1Not existing record");
+					self iprintln(&"ZPAM_STREAMER_KILLCAM_NOT_EXISTING");
 
 				return true;
 			}
@@ -495,9 +495,9 @@ HUD_SetRowsInMenu()
 {
 	self.streamerSystem_killcam_indexes = [];
 
-	str = "";
-	row = 0;
-	for (i = level.streamerSystem_killcam_kills.size-1; i >= 0; i--)
+	// Translated rows, one for each key 1..9, 0
+	rows = [];
+	for (i = level.streamerSystem_killcam_kills.size-1; i >= 0 && rows.size < 10; i--)
 	{
 		record = level.streamerSystem_killcam_kills[i];
 
@@ -505,16 +505,15 @@ HUD_SetRowsInMenu()
 		if (!isDefined(record.player)) continue;
 		if ((gettime() - record.time) > 37000) continue; // 40 seconds is a maximum that killcam can replay
 
-		self.streamerSystem_killcam_indexes[row] = i;
+		self.streamerSystem_killcam_indexes[rows.size] = i;
 
-		str += (row+1) + ".   " + getTimeString(record.time, record.bombPlanted) + "  " + record.player.name + "^7   ("+record.kills+" kill)\n";
-		row++;
+		rows[rows.size] = localizedMessage(&"ZPAM_STREAMER_KILLCAM_ROW", rows.size+1, getTimeString(record.time, record.bombPlanted), record.player, record.kills);
 	}
 
-	if (str == "")
-		self setClientCvar2("ui_spectatorsystem_menu_text", "No record to play!");
+	if (rows.size == 0)
+		self setClientCvar2("ui_spectatorsystem_menu_text", "@ZPAM_STREAMER_KILLCAM_NO_RECORD");
 	else
-		self setClientCvar2("ui_spectatorsystem_menu_text", str);
+		self setClientCvar("ui_spectatorsystem_menu_text", &"ZPAM_LIST", localizedList(rows));
 }
 
 
@@ -558,19 +557,19 @@ replayAction(killId, print)
 
 	if (!isDefined(record))
 	{
-		if (print || level.debug_spectator) self iprintln("^1Invalid record");
+		if (print || level.debug_spectator) self iprintln(&"ZPAM_STREAMER_KILLCAM_INVALID_RECORD");
 		return;
 	}
 
 	if (!isDefined(record.player))
 	{
-		if (print || level.debug_spectator) self iprintln("^1Selected player disconnects!");
+		if (print || level.debug_spectator) self iprintln(&"ZPAM_STREAMER_KILLCAM_PLAYER_DISCONNECTED");
 		return;
 	}
 
 	if ((gettime() - record.timeFirst) > 40000)
 	{
-		if (print || level.debug_spectator) self iprintln("^1Record is too old and can not be replayed");
+		if (print || level.debug_spectator) self iprintln(&"ZPAM_STREAMER_KILLCAM_RECORD_TOO_OLD");
 
 		return;
 	}

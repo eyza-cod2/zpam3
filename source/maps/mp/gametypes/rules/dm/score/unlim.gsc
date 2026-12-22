@@ -2,7 +2,7 @@
 
 Load()
 {
-	game["rules_formatString"] = &"Unlimited time";
+	game["rules_formatString"] = &"ZPAM_RULES_FORMAT_UNLIMITED";
 	game["ruleCvars"] = GetCvars(game["ruleCvars"]);
 }
 

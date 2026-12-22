@@ -28,10 +28,10 @@
 		DRAW_BARS
 
 		// Header: Teams
-		ITEM_TEXT_HEADING("Strategy Planning Mode")
+		ITEM_TEXT_HEADING("@ZPAM_GAMETYPE_STRAT")
 
 		// INSTRUCTIONS
-		SERVERINFO_DRAW_OBJECTIVE("Strategy Planning Mode")
+		SERVERINFO_DRAW_OBJECTIVE("@ZPAM_GAMETYPE_STRAT")
 
 		// SERVER SETTINGS
 		SERVERINFO_DRAW_PARAMETERS
@@ -44,9 +44,9 @@
 
 
 		// Close menu
-		ITEM_BAR_BOTTOM_BUTTON("^7@7[ESC]^7 Close",	40, 70, scriptMenuResponse "close")
+		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_ESC_CLOSE",	40, 70, scriptMenuResponse "close")
 		// Main menu
-		ITEM_BAR_BOTTOM_BUTTON("^7@7[SPACE]^7 Main Menu", 135, 120, close serverinfo_strat; open main)
+		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_SPACE_MAIN_MENU", 135, 120, close serverinfo_strat; open main)
 
 	}
 }

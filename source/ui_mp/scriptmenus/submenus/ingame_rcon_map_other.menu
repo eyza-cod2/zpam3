@@ -1,6 +1,6 @@
 
 
-ITEM_MAP_OPTIONS_HEADING(3 0, 0.245, "Score allies:")
+ITEM_MAP_OPTIONS_HEADING(3 0, 0.245, "@ZPAM_RCON_MAP_HEADING_SCORE_ALLIES")
 
 ITEM_SCORE_PICKER(87 0, 13 15, "<",  "ui_rcon_map_score_enabled", exec "openscriptmenu ingame rcon_map_score_allies_-")
 ITEM_SCORE       (100 0, 12 15, "ui_rcon_map_score_allies", "ui_rcon_map_score_enabled")
@@ -8,7 +8,7 @@ ITEM_SCORE_PICKER(112 0, 13 15, ">",  "ui_rcon_map_score_enabled", exec "openscr
 
 
 
-ITEM_MAP_OPTIONS_HEADING(3 16, 0.245, "Score axis:")
+ITEM_MAP_OPTIONS_HEADING(3 16, 0.245, "@ZPAM_RCON_MAP_HEADING_SCORE_AXIS")
 
 ITEM_SCORE_PICKER(87 16, 13 15, "<",  "ui_rcon_map_score_enabled", exec "openscriptmenu ingame rcon_map_score_axis_-")
 ITEM_SCORE       (100 16, 12 15, "ui_rcon_map_score_axis", "ui_rcon_map_score_enabled")
@@ -17,9 +17,9 @@ ITEM_SCORE_PICKER(112 16, 13 15, ">",  "ui_rcon_map_score_enabled", exec "opensc
 
 
 
-ITEM_MAP_OPTIONS_HEADING(3 48, 0.245, "Changed cvars:")
-ITEM_GAMETYPE_ONDVAR(86 50, 30 15, "Keep",				"ui_rcon_map_cvars", "keep", exec "openscriptmenu ingame rcon_map_cvars_keep")
-ITEM_GAMETYPE_ONDVAR(130 50, 190 15, "Restore default values",		"ui_rcon_map_cvars", "restore", exec "openscriptmenu ingame rcon_map_cvars_restore")
+ITEM_MAP_OPTIONS_HEADING(3 48, 0.245, "@ZPAM_RCON_MAP_HEADING_CHANGED_CVARS")
+ITEM_GAMETYPE_ONDVAR(86 50, 30 15, "@ZPAM_RCON_MAP_CVARS_KEEP",				"ui_rcon_map_cvars", "keep", exec "openscriptmenu ingame rcon_map_cvars_keep")
+ITEM_GAMETYPE_ONDVAR(130 50, 190 15, "@ZPAM_RCON_MAP_CVARS_RESTORE",		"ui_rcon_map_cvars", "restore", exec "openscriptmenu ingame rcon_map_cvars_restore")
 
 itemDef
 {

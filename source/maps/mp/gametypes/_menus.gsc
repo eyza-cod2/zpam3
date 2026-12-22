@@ -344,7 +344,7 @@ onMenuResponse(menu, response)
 			self closeInGameMenu();
 			self [[level.spectator]]();
 			if(self.pers["team"] != teamBefore)
-				self thread printTeamChanged(self.name + " Joined Spectators", "");
+				self thread printTeamChanged(&"ZPAM_TEAM_JOINED_SPECTATORS", self);
 			break;
 
 		case "streamer":
@@ -352,7 +352,7 @@ onMenuResponse(menu, response)
 			self closeInGameMenu();
 			self [[level.streamer]]();
 			if(self.pers["team"] != teamBefore)
-				self thread printTeamChanged(self.name + " Joined as Streamer", "");
+				self thread printTeamChanged(&"ZPAM_TEAM_JOINED_STREAMERS", self);
 			break;
 
 		case "options":

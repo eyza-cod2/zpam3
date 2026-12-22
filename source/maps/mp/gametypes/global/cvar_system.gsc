@@ -404,6 +404,44 @@ setClientCvarIfChanged(cvar, value)
 	self.pers["cvar_" + cvar] = valueStr;
 }
 
+// Localized version of setClientCvarIfChanged: sets a cvar shown by a menu to a localized text with parameters
+// (CoD2x translates it on the player's client when the menu draws it). The cvar is sent only when the plain 'signature'
+// (the text and the values of its parameters) changed. Shares the cache with setClientCvarIfChanged.
+// An undefined parameter is left out, an array parameter gives its elements (CoD2x protocol 7).
+setClientCvarLocalizedIfChanged(cvar, signature, text, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10)
+{
+	cvar = toLower(cvar);	// Convert to lower to match same cvars
+	signature = "@localized:" + signature;	// never equal to a plain value
+	lastValue = self.pers["cvar_" + cvar]; // Get last value, may be undefined for first time
+
+	if (isDefined(lastValue) && lastValue == signature)
+		return;
+	self.pers["cvar_" + cvar] = signature;
+
+	self setClientCvar(cvar, text, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10);
+}
+
+
+// One translated message of any number of parts (texts, numbers, translated texts, localizedMessage values) shown one
+// after another, as a parameter of a localized text. A message has the placeholders &&1..&&9 (ZPAM_LIST), so a longer
+// list is nested in groups of 9 (CoD2x: at most 4 nested levels and 1023 bytes in all).
+localizedList(parts)
+{
+	while (parts.size > 9)
+	{
+		groups = [];
+		for (i = 0; i < parts.size; i += 9)
+		{
+			group = [];
+			for (j = i; j < parts.size && j < i + 9; j++)
+				group[group.size] = parts[j];
+			groups[groups.size] = localizedMessage(&"ZPAM_LIST", group);
+		}
+		parts = groups;
+	}
+	return localizedMessage(&"ZPAM_LIST", parts);
+}
+
 
 //Checks if cvar is in min and max limit and return true if value is not valid
 limitCvar(cvar, registerTime)
@@ -417,7 +455,7 @@ limitCvar(cvar, registerTime)
 	{
 		setCvar(cvar["name"], cvar["defaultValue"]);
 		if (!registerTime)
-			iprintln("^3DVAR change detected: ^2" + cvar["name"] + " ^3 was not defined");
+			iprintln(&"ZPAM_CVAR_NOT_DEFINED", cvar["name"]);
 		return false;
 	}
 	else if (cvar["type"] == "INT" || cvar["type"] == "FLOAT" || cvar["type"] == "BOOL") // string does not have min - max value
@@ -433,8 +471,8 @@ limitCvar(cvar, registerTime)
 				setCvar(cvar["name"], cvar["maxValue"]); // value before is same as before (register time)
 
 			if (!registerTime) {
-				iprintln("^3DVAR change detected: ^2" + value_now + "^3 is not a valid value for dvar ^2" + cvar["name"]);
-				iprintln("^3DVAR change detected: Domain is a value from ^2"+cvar["minValue"]+"^3 to ^2"+cvar["maxValue"]);
+				iprintln(&"ZPAM_CVAR_INVALID_VALUE", value_now, cvar["name"]);
+				iprintln(&"ZPAM_CVAR_DOMAIN", cvar["minValue"], cvar["maxValue"]);
 			} else {
 				println("Cvar " + cvar["name"] + " has value '"+value_now+"' outside limit.");
 				println("Domain is a value from ^2"+cvar["minValue"]+"^3 to ^2"+cvar["maxValue"]);
@@ -449,8 +487,8 @@ limitCvar(cvar, registerTime)
 				setCvar(cvar["name"], cvar["minValue"]); // value before is same as before (register time)
 
 			if (!registerTime) {
-				iprintln("^3DVAR change detected: ^2" + value_now + "^3 is not a valid value for dvar ^2" + cvar["name"]);
-				iprintln("^3DVAR change detected: Domain is a value from ^2"+cvar["minValue"]+"^3 to ^2"+cvar["maxValue"]);
+				iprintln(&"ZPAM_CVAR_INVALID_VALUE", value_now, cvar["name"]);
+				iprintln(&"ZPAM_CVAR_DOMAIN", cvar["minValue"], cvar["maxValue"]);
 			} else {
 				println("Cvar " + cvar["name"] + " has value '"+value_now+"' outside limit.");
 				println("Domain is a value from ^2"+cvar["minValue"]+"^3 to ^2"+cvar["maxValue"]);
@@ -530,7 +568,7 @@ monitorCvarChanges()
 						cancelCvarQuiet(cvar["name"]);
 
 					if (cvar["name"] != "pam_mode_custom")
-						iprintln("^3Server cvar ^2" + cvar["name"] + "^3 changed from ^2" + cvar["value"] + "^3 to ^2" + value_now);
+						iprintln(&"ZPAM_CVAR_SERVER_CHANGED", cvar["name"], cvar["value"], value_now);
 
 					// Update value in global struct definition
 					game["cvars"][game["cvarnames"][i]]["value"] = value_now;

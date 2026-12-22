@@ -152,14 +152,6 @@ formatTime(timeSec, separator)
 	return str;
 }
 
-// Add char 's' to the end of the string if num is > 1
-plural_s(num, text)
-{
-	if (num > 1)
-		text += "s";
-	return num + " " + text;
-}
-
 // Format the number into specified number of decimal places
 format_fractional(num, fixedPositions, precision)
 {

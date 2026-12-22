@@ -51,11 +51,11 @@ precache()
 	precacheShader("objectiveA");
 	precacheShader("objectiveB");
 
-	precacheString2("STRING_FLY_ENABLED", &"Enabled");
-	precacheString2("STRING_FLY_DISABLED", &"Disabled");
-	precacheString2("STRING_ENABLE_HOLD_SHIFT", &"Enable: Hold ^3Bash");
-	precacheString2("STRING_DISABLE_HOLD_SHIFT", &"Disable: Hold ^3Bash");
-	precacheString2("STRING_GRENADE_EXPLODES_IN", &"Grenade explodes in");
+	precacheString2("STRING_FLY_ENABLED", &"ZPAM_READYUP_KILLING_ENABLED");
+	precacheString2("STRING_FLY_DISABLED", &"ZPAM_READYUP_KILLING_DISABLED");
+	precacheString2("STRING_ENABLE_HOLD_SHIFT", &"ZPAM_ENABLE_HOLD_SHIFT");
+	precacheString2("STRING_DISABLE_HOLD_SHIFT", &"ZPAM_DISABLE_HOLD_SHIFT");
+	precacheString2("STRING_GRENADE_EXPLODES_IN", &"ZPAM_GRENADE_EXPLODES_IN");
 }
 
 // Called after the <gametype>.gsc::main() and <map>.gsc::main() scripts are called
@@ -280,7 +280,7 @@ onPlayerDamaging(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon
 		if (eAttacker == self)
 		{
 			// You inflicted 28 damage to yourself
-			self iprintln("^7You inflicted ^1" + iDamage + "^7 damage to yourself");
+			self iprintln(&"ZPAM_STRAT_DAMAGE_SELF", iDamage);
 			//self iprintln("^1Hit by-self for ^3" + iDamage + " ^1 damage^7"); // Hit Player damage notice
 		}
 		else
@@ -301,11 +301,11 @@ onPlayerDamaging(eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon
 			}
 
 			// You inflicted 28 damage to BOT1
-			eAttacker iprintln("^7Inflicted ^2" + iDamage + "^7 damage (" + dist + "m, " + sHitLoc + shogunInfo + ") to " + self.name + "");
+			eAttacker iprintln(&"ZPAM_STRAT_DAMAGE_INFLICTED", iDamage, dist + "m, " + sHitLoc + shogunInfo, self);
 			//eAttacker iprintln("^2Hit ^7" + self.name + "^2 for ^1" + iDamage + " ^2 damage^7"); // Attacker damage notice
 
 			// Bot1 inflicted 12 damage to you
-			self iprintln(eAttacker.name + "^7 inflicted ^1" + iDamage + "^7 damage to you  (" + dist + "m, " + sHitLoc + shogunInfo + ")");
+			self iprintln(&"ZPAM_STRAT_DAMAGE_RECEIVED", eAttacker, iDamage, dist + "m, " + sHitLoc + shogunInfo);
 			//self iprintln("^1Hit by ^7" + eAttacker.name + "^1 for ^3" + iDamage + " ^1 damage^7"); // Hit Player damage notice
 		}
 	}
@@ -828,7 +828,7 @@ menuWeapon(response)
 
 serverInfo()
 {
-	level.serverinfo_left1 = "No settings";
+	level.serverinfo_left1 = "@ZPAM_SERVERINFO_NO_SETTINGS";
 	level.serverinfo_left2 = "";
 }
 
@@ -896,10 +896,10 @@ Key_Toggle_FlyMode()
 			if (waittime > 1.0)
 			{
 				if (!self.flaying_enabled) {
-					self iprintln("^3Training nade fly mode turned ^1on");
+					self iprintln(&"ZPAM_STRAT_NADE_FLY_ON");
 					self.flaying_enabled = 1;
 				} else {
-					self iprintln("^3Training nade fly mode turned ^1off");
+					self iprintln(&"ZPAM_STRAT_NADE_FLY_OFF");
 					self.flaying_enabled = 0;
 				}
 				break;
@@ -1217,14 +1217,14 @@ loadPos()
 {
 	if(!isDefined(self.saved_origin))
 		{
-			self iprintln("^1There is no previous ^3position ^1to load");
+			self iprintln(&"ZPAM_STRAT_POSITION_NONE");
 			return;
 		}
 	else
 		{
 			self setPlayerAngles(self.saved_angles);
 			self setOrigin(self.saved_origin);
-			self iprintln("^3Position ^1loaded");
+			self iprintln(&"ZPAM_STRAT_POSITION_LOADED");
 		}
 
 }
@@ -1234,60 +1234,60 @@ savePos()
 {
 	self.saved_origin = self.origin;
 	self.saved_angles = self.angles;
-	self iprintln("^3Position ^1saved");
+	self iprintln(&"ZPAM_STRAT_POSITION_SAVED");
 }
 
 
 Show_HUD_Global()
 {
 	level.granade1 = addHUD(-35, 60, 1.2, (.8,1,1), "right", "top", "right");
-	level.granade1 setText(&"Grenade flying");
+	level.granade1 setText(&"ZPAM_GRENADE_FLYING");
 
 	// Enabled / Disabled
 	// Disable: Hold Shift / Enable: Hold Shift
 
 	level.granade2 = addHUD(-35, 110, .9, (.8,1,1), "right", "top", "right");
-	level.granade2 setText(&"Stop: Press ^3Left mouse");
+	level.granade2 setText(&"ZPAM_STOP_PRESS_LEFT_MOUSE");
 
 	level.granade3 = addHUD(-35, 120, .9, (.8,1,1), "right", "top", "right");
-	level.granade3 setText(&"Return: Press ^3Use");
+	level.granade3 setText(&"ZPAM_RETURN_PRESS_USE");
 
 
 
 	level.positionlogo = addHUD(-35, 150, 1.2, (.8,1,1), "right", "top", "right");
-	level.positionlogo setText(&"Position");
+	level.positionlogo setText(&"ZPAM_POSITION");
 
 	level.savelogo = addHUD(-35, 170, .9, (.8,1,1), "right", "top", "right");
-	level.savelogo setText(&"Save: Press ^3Bash ^7twice");
+	level.savelogo setText(&"ZPAM_SAVE_PRESS_BASH_TWICE");
 
 	level.loadlogo = addHUD(-35, 180, .9, (.8,1,1), "right", "top", "right");
-	level.loadlogo setText(&"Load: Press ^3Use ^7twice");
+	level.loadlogo setText(&"ZPAM_LOAD_PRESS_USE_TWICE");
 
 
 
 
 	level.trainingdummy = addHUD(-35, 210, 1.2, (.8,1,1), "right", "top", "right");
-	level.trainingdummy setText(&"Training Bot");
+	level.trainingdummy setText(&"ZPAM_TRAINING_BOT");
 
 	if (getCvarInt("sv_punkbuster") == 0)
 	{
 		level.trainingdummykey = addHUD(-35, 230, .9, (.8,1,1), "right", "top", "right");
-		level.trainingdummykey setText(&"Spawn: Hold ^3Bash ^7+ ^3Use");
+		level.trainingdummykey setText(&"ZPAM_SPAWN_HOLD_BASH_USE");
 
 		level.trainingdummyrecord = addHUD(-35, 240, .9, (.8,1,1), "right", "top", "right");
-		level.trainingdummyrecord setText(&"Record: Hold ^3Left mouse ^7+ ^3Use");
+		level.trainingdummyrecord setText(&"ZPAM_RECORD_HOLD_LEFT_MOUSE_USE");
 
 		level.trainingdummyplay = addHUD(-35, 250, .9, (.8,1,1), "right", "top", "right");
-		level.trainingdummyplay setText(&"Play: Hold ^3Use");
+		level.trainingdummyplay setText(&"ZPAM_PLAY_HOLD_USE");
 	}
 	else
 	{
 		level.trainingdummywarn = addHUD(-35, 230, .9, (1,1,0), "right", "top", "right");
-		level.trainingdummywarn setText(&"Disable Punkbuster!");
+		level.trainingdummywarn setText(&"ZPAM_DISABLE_PUNKBUSTER");
 	}
 
 	level.clock = addHUD(-35, 280, 1.2, (.8,1,1), "right", "top", "right");
-	level.clock setText(&"Clock");
+	level.clock setText(&"ZPAM_READYUP_CLOCK");
 	level.clocktimer = addHUD(-35, 295, 1, (.98, .98, .60), "right", "top", "right");
 	level.clocktimer SetTimerUp(0.1);
 }
@@ -1361,7 +1361,7 @@ add_bot()
 	bot = maps\mp\gametypes\_bots::addBot(true);
 
 	if (!isDefined(bot))
-		self iprintln("^1Bot adding failed");
+		self iprintln(&"ZPAM_STRAT_BOT_FAILED");
 	else
 	{
 		bot thread handle_bot(self); // spawn bot to actual players position
@@ -1379,7 +1379,7 @@ handle_bot(player)
 	// Wait untill player move from spawn position
 	pos = player.origin;
 	angle = player.angles;
-	player iprintlnbold("Move away to spawn a bot.");
+	player iprintlnbold(&"ZPAM_STRAT_BOT_MOVE_AWAY");
 	while (distance(pos, player.origin) < 50)
 		wait level.fps_multiplier * .1;
 
@@ -1545,15 +1545,15 @@ record(slot)
 	self.kc_bottombar.sort = 99;
 	self.kc_bottombar setShader("black", 640, 80);
 
-	self iprintlnbold("Move to start recording");
-	self iprintlnbold("^2Go Go Go!");
+	self iprintlnbold(&"ZPAM_STRAT_RECORD_MOVE_TO_START");
+	self iprintlnbold(&"ZPAM_STRAT_RECORD_GO");
 
 	origin_old = self.origin;
 	for (;;)
 	{
 		if (distance(self.origin, origin_old) > 10)
 		{
-			self iprintlnbold("^2Recording to slot " + (slot+1) + "...");
+			self iprintlnbold(&"ZPAM_STRAT_RECORD_RECORDING", slot+1);
 			break;
 		}
 		wait level.fps_multiplier * 0.1;
@@ -1585,13 +1585,13 @@ record(slot)
 			time_not_moving = 0;
 
 		if (time_not_moving == 1)
-			self iprintlnbold("Dont move to stop recording");
+			self iprintlnbold(&"ZPAM_STRAT_RECORD_STOP_HINT");
 
 		if (time_not_moving >= 4 || !isAlive(self))
 			self.recording = false;
 	}
 
-	self iprintlnbold("^2Recording saved");
+	self iprintlnbold(&"ZPAM_STRAT_RECORD_SAVED");
 
 	self.kc_topbar destroy2();
 	self.kc_bottombar destroy2();
@@ -1615,13 +1615,13 @@ playRecords()
 
 	if (self.recording)
 	{
-		self iprintlnbold("^1Cannot play record while recording!");
+		self iprintlnbold(&"ZPAM_STRAT_PLAY_WHILE_RECORDING");
 		return;
 	}
 
 	if (records == 0)
 	{
-		self iprintlnbold("^1No record to play");
+		self iprintlnbold(&"ZPAM_STRAT_PLAY_NO_RECORD");
 		return;
 	}
 
@@ -1640,7 +1640,7 @@ playRecords()
 	}
 
 
-	self iprintlnbold("Playing records...");
+	self iprintlnbold(&"ZPAM_STRAT_PLAY_PLAYING");
 	self iprintlnbold(" ");
 	self iprintlnbold(" ");
 	self iprintlnbold(" ");
@@ -1668,7 +1668,7 @@ playRecords()
 
 	self.clock setTimer(0.001);
 
-	self iprintln("Playing finished");
+	self iprintln(&"ZPAM_STRAT_PLAY_FINISHED");
 }
 
 playRecord(slotIndex, botIndex)
@@ -1680,7 +1680,7 @@ playRecord(slotIndex, botIndex)
 	self notify("end_playRecord_" + slotIndex);
 	self endon("end_playRecord_" + slotIndex);
 
-	self iprintln("Playing record " + slotIndex + " for bot " + botIndex + " size: " + self.recordSlots[slotIndex].positions.size);
+	self iprintln(&"ZPAM_STRAT_PLAY_RECORD", slotIndex, botIndex, self.recordSlots[slotIndex].positions.size);
 
 	bot = self.bots[botIndex];
 	for (i = 0; i < self.recordSlots[slotIndex].positions.size; i++)

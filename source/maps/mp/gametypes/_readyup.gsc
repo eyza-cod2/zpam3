@@ -15,51 +15,41 @@ init()
 	if(game["firstInit"])
 	{
 		// Ready-up
-		precacheString2("STRING_READYUP_WAITING_ON", &"Waiting on");
-		precacheString2("STRING_READYUP_PLAYERS", &"Players");
-		precacheString2("STRING_READYUP_MISSING_PLAYERS", &"Missing Players");
-		precacheString2("STRING_READYUP_MIXED_PLAYERS", &"Mixed Players");
-		precacheString2("STRING_READYUP_UNJOINED_PLAYERS", &"Unjoined Players");
-		precacheString2("STRING_READYUP_BADLY_NAMED_PLAYERS", &"Misnamed Players");
-		precacheString2("STRING_READYUP_YOUR_STATUS", &"Your Status");
-		precacheString2("STRING_READYUP_READY", &"Ready");
-		precacheString2("STRING_READYUP_NOT_READY", &"Not Ready");
-		precacheString2("STRING_READYUP_CLOCK", &"Clock");
+		precacheString2("STRING_READYUP_WAITING_ON", &"ZPAM_READYUP_WAITING_ON");
+		precacheString2("STRING_READYUP_PLAYERS", &"ZPAM_READYUP_PLAYERS");
+		precacheString2("STRING_READYUP_MISSING_PLAYERS", &"ZPAM_READYUP_MISSING_PLAYERS");
+		precacheString2("STRING_READYUP_MIXED_PLAYERS", &"ZPAM_READYUP_MIXED_PLAYERS");
+		precacheString2("STRING_READYUP_UNJOINED_PLAYERS", &"ZPAM_READYUP_UNJOINED_PLAYERS");
+		precacheString2("STRING_READYUP_BADLY_NAMED_PLAYERS", &"ZPAM_READYUP_BADLY_NAMED_PLAYERS");
+		precacheString2("STRING_READYUP_YOUR_STATUS", &"ZPAM_READYUP_YOUR_STATUS");
+		precacheString2("STRING_READYUP_READY", &"ZPAM_READYUP_READY");
+		precacheString2("STRING_READYUP_NOT_READY", &"ZPAM_READYUP_NOT_READY");
+		precacheString2("STRING_READYUP_CLOCK", &"ZPAM_READYUP_CLOCK");
 
-		precacheString2("STRING_READYUP_MODE", &"Ready-Up Mode");
-		precacheString2("STRING_READYUP_MODE_HALF", &"Half-Time Ready-Up Mode");
-		precacheString2("STRING_READYUP_MODE_TIMEOUT", &"Time-Out Ready-Up Mode");
-		precacheString2("STRING_READYUP_MODE_OVERTIME", &"Overtime Ready-Up Mode");
+		precacheString2("STRING_READYUP_MODE", &"ZPAM_READYUP_MODE");
+		precacheString2("STRING_READYUP_MODE_HALF", &"ZPAM_READYUP_MODE_HALF");
+		precacheString2("STRING_READYUP_MODE_TIMEOUT", &"ZPAM_READYUP_MODE_TIMEOUT");
+		precacheString2("STRING_READYUP_MODE_OVERTIME", &"ZPAM_READYUP_MODE_OVERTIME");
 
-		// Strings (problem with precache...)
-		game["STRING_READYUP_KEY_ACTIVATE_PRESS"] = 		"Press the ^3[{+activate}] ^7button to Ready-Up.";
-		game["STRING_READYUP_KEY_MELEE_DOUBLEPRESS"] = 		"Double press ^3[{+melee_breath}] ^7to disable killing.";
-		game["STRING_READYUP_KEY_MELEE_DOUBLEPRESS_TRAINER"] = 	"Double press ^3[{+melee_breath}] ^7to disable killing or aim trainer.";
-		game["STRING_READYUP_KEY_MELEE_HOLD"] = 		"Hold ^3[{+melee_breath}] ^7to switch aim trainer modes.";
-		game["STRING_READYUP_ALL_PLAYERS_ARE_READY"] = 		"All players are ready.";
-		game["STRING_READYUP_TIME_EXPIRED"] = 			"Time to Ready-Up is over.";
-		game["STRING_READYUP_TIME_EXPIRED_SKIP"] = 		"Set your team as ready to skip the Ready-Up.";
+		precacheString2("STRING_READYUP_SELECT_TEAM", &"ZPAM_READYUP_SELECT_TEAM");
 
-
-		precacheString2("STRING_READYUP_SELECT_TEAM", &"Select team!");
-
-		precacheString2("STRING_READYUP_RESUMING_IN", &"Resuming In");
-		precacheString2("STRING_READYUP_KILLING_DISABLED", &"Disabled");
-		precacheString2("STRING_READYUP_KILLING_ENABLED", &"Enabled");
-		precacheString2("STRING_READYUP_KILLING", &"Killing");
-		precacheString2("STRING_READYUP_AIM_TRAINER", &"Aim Trainer");
-		precacheString2("STRING_READYUP_AIM_TRAINER_NOT_SUPPORTED", &"Not supported");
-		precacheString2("STRING_READYUP_AIM_TRAINER_AVAIBLE", &"Available");
-		precacheString2("STRING_READYUP_AIM_TRAINER_ACTIVE", &"Active");
+		precacheString2("STRING_READYUP_RESUMING_IN", &"ZPAM_READYUP_RESUMING_IN");
+		precacheString2("STRING_READYUP_KILLING_DISABLED", &"ZPAM_READYUP_KILLING_DISABLED");
+		precacheString2("STRING_READYUP_KILLING_ENABLED", &"ZPAM_READYUP_KILLING_ENABLED");
+		precacheString2("STRING_READYUP_KILLING", &"ZPAM_READYUP_KILLING");
+		precacheString2("STRING_READYUP_AIM_TRAINER", &"ZPAM_READYUP_AIM_TRAINER");
+		precacheString2("STRING_READYUP_AIM_TRAINER_NOT_SUPPORTED", &"ZPAM_READYUP_AIM_TRAINER_NOT_SUPPORTED");
+		precacheString2("STRING_READYUP_AIM_TRAINER_AVAIBLE", &"ZPAM_READYUP_AIM_TRAINER_AVAIBLE");
+		precacheString2("STRING_READYUP_AIM_TRAINER_ACTIVE", &"ZPAM_READYUP_AIM_TRAINER_ACTIVE");
 		precacheString2("STRING_READYUP_DASH", &"-");
 
 		// HUD: Half_Start
-		precacheString2("STRING_READYUP_MATCH_BEGINS_IN", &"Match begins in:");
-		precacheString2("STRING_READYUP_MATCH_CONTINUES_IN", &"Match continues in:");
-		precacheString2("STRING_READYUP_MATCH_RESUMES_IN", &"Match resumes in:");
+		precacheString2("STRING_READYUP_MATCH_BEGINS_IN", &"ZPAM_READYUP_MATCH_BEGINS_IN");
+		precacheString2("STRING_READYUP_MATCH_CONTINUES_IN", &"ZPAM_READYUP_MATCH_CONTINUES_IN");
+		precacheString2("STRING_READYUP_MATCH_RESUMES_IN", &"ZPAM_READYUP_MATCH_RESUMES_IN");
 
 		// Time to readyup expired
-		precacheString2("STRING_READYUP_SET_YOUR_TEAM_AS_READY", &"Time is over. Setting one team ready will skip the Ready-up.");
+		precacheString2("STRING_READYUP_SET_YOUR_TEAM_AS_READY", &"ZPAM_READYUP_SET_YOUR_TEAM_AS_READY");
 
 		precacheStatusIcon("party_ready");
 		precacheStatusIcon("party_notready");
@@ -600,7 +590,7 @@ playerReadyUpThread()
 				{
 					if (self.aimTrainerMode == 0)
 					{
-						self iprintln("Killing was disabled");
+						self iprintln(&"ZPAM_READYUP_KILLING_WAS_DISABLED");
 					}
 					else
 					{
@@ -649,7 +639,7 @@ playerReadyUpThread()
 	}
 
 	//self iprintlnbold("Playing ^2"+level.pam_mode+"^7 mode");
-    	self iprintlnbold(game["STRING_READYUP_ALL_PLAYERS_ARE_READY"]);
+    	self iprintlnbold(&"ZPAM_READYUP_ALL_PLAYERS_ARE_READY");
 
 
 	//self.statusicon = "party_ready";
@@ -829,18 +819,18 @@ PrintTeamAndHowToUse()
 	in_mapswitch = !in_halftime && (game["scr_matchinfo"] == 2 && game["match_exists"]);
 
 	if (in_timeout)
-		self iprintlnbold("Timeout Ready-Up Mode");
+		self iprintlnbold(&"ZPAM_READYUP_MODE_TIMEOUT");
 	else if (in_halftime)
 	{
 		if (game["overtime_active"])
-			self iprintlnbold("Half-time Overtime Ready-Up Mode");
+			self iprintlnbold(&"ZPAM_READYUP_MODE_OVERTIME");
 		else
-			self iprintlnbold("Half-time Ready-Up Mode");
+			self iprintlnbold(&"ZPAM_READYUP_MODE_HALF");
 	}
 	//else if (in_mapswitch)
 	//	self iprintlnbold("Ready-Up Mode");
 	else
-		self iprintlnbold("Ready-Up Mode");
+		self iprintlnbold(&"ZPAM_READYUP_MODE");
 
 
 	// Dont print more for streamers
@@ -848,17 +838,17 @@ PrintTeamAndHowToUse()
 		return;
 
 	// Press F for readyup
-	self iprintlnbold(game["STRING_READYUP_KEY_ACTIVATE_PRESS"]);
+	self iprintlnbold(&"ZPAM_READYUP_KEY_ACTIVATE_PRESS");
 
 	// Double Press Shift to disable killing
 	if ((self.pers["team"] == "allies" || self.pers["team"] == "axis") && level.in_timeout == false)
 	{
 		if (level.aimTargets.size == 0)
-			self iprintlnbold(game["STRING_READYUP_KEY_MELEE_DOUBLEPRESS"]);
+			self iprintlnbold(&"ZPAM_READYUP_KEY_MELEE_DOUBLEPRESS");
 		else
 		{
-			self iprintlnbold(game["STRING_READYUP_KEY_MELEE_DOUBLEPRESS_TRAINER"]);
-			self iprintlnbold(game["STRING_READYUP_KEY_MELEE_HOLD"]);
+			self iprintlnbold(&"ZPAM_READYUP_KEY_MELEE_DOUBLEPRESS_TRAINER");
+			self iprintlnbold(&"ZPAM_READYUP_KEY_MELEE_HOLD");
 		}
 	}
 
@@ -866,18 +856,15 @@ PrintTeamAndHowToUse()
 	// Length of readyup
 	if (in_timeout && level.scr_timeout_length != 0)
 	{
-		text = "Timeout length: ^1" + level.scr_timeout_length + " ^7min"; if (level.scr_timeout_length >= 2) text += "s";
-		self iprintlnbold(text);
+		self iprintlnbold(&"ZPAM_READYUP_LENGTH_TIMEOUT", level.scr_timeout_length);
 	}
 	else if (in_halftime && level.scr_readyup_autoresume_half > 0)
 	{
-		text = "Half-time length: ^1" + level.scr_readyup_autoresume_half + " ^7min"; if (level.scr_readyup_autoresume_half >= 2) text += "s";
-		self iprintlnbold(text);
+		self iprintlnbold(&"ZPAM_READYUP_LENGTH_HALFTIME", level.scr_readyup_autoresume_half);
 	}
 	else if (in_mapswitch && level.scr_readyup_autoresume_map > 0)
 	{
-		text = "Ready-Up length: ^1" + level.scr_readyup_autoresume_map + " ^7min"; if (level.scr_readyup_autoresume_map >= 2) text += "s";
-		self iprintlnbold(text);
+		self iprintlnbold(&"ZPAM_READYUP_LENGTH_READYUP", level.scr_readyup_autoresume_map);
 	}
 }
 
@@ -1397,8 +1384,8 @@ HUD_ReadyUp_ResumingIn_ExtraTime()
         level.setYourTeamAsReady.color = (1, 0, 0);
 	level.setYourTeamAsReady setText(game["STRING_READYUP_SET_YOUR_TEAM_AS_READY"]);
 
-	iprintlnbold(game["STRING_READYUP_TIME_EXPIRED"]);
-	iprintlnbold(game["STRING_READYUP_TIME_EXPIRED_SKIP"]);
+	iprintlnbold(&"ZPAM_READYUP_TIME_EXPIRED");
+	iprintlnbold(&"ZPAM_READYUP_TIME_EXPIRED_SKIP");
 
 	// Red extra time
 	level.ht_resume_clock_extra = newHudElem2();

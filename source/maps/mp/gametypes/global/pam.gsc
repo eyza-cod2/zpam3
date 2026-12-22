@@ -151,7 +151,7 @@ CheckInstallation()
 	// If fs_mode is set
 	if (tolower(level.fs_game) != "")
 	{
-		level thread printTextInLoop("Cvar /fs_game = '" + level.fs_game + "'. It needs to be empty", "Make sure IWD files are installed in main folder, not in mod folder.");
+		level thread printTextInLoop("/fs_game = '" + level.fs_game + "'", "Cvar /fs_game needs to be empty.", "Make sure IWD files are installed in main folder, not in mod folder.");
 
 		setError(game["STRING_PAM_FS_GAME"]);
 		return;
@@ -210,52 +210,47 @@ CheckInstallation()
 		return;
 	}
 
-	isLatestPatchOrCoD2x = getCvar("shortversion") == "1.3" || getCvarInt("g_cod2x") > 0;
-
-	if (isLatestPatchOrCoD2x && (getCvarInt("sv_wwwDownload") == 0 || getCvar("sv_wwwBaseURL") == ""))
+	if (getCvarInt("sv_wwwDownload") == 0 || getCvar("sv_wwwBaseURL") == "")
 	{
 		setError(game["STRING_PAM_WWW_DOWNLOADING"]);
 		return;
 	}
 
-	if (isLatestPatchOrCoD2x && !arrayContains(nameArray, level.pam_map_iwd))
+	if (!arrayContains(nameArray, level.pam_map_iwd))
 	{
 		setError(game["STRING_PAM_MAPS_MISSING"]);
 		return;
 	}
 
-	if (isLatestPatchOrCoD2x)
+	maps = [];
+
+	maps[maps.size] = "mp_toujane_fix";
+	maps[maps.size] = "mp_burgundy_fix";
+	maps[maps.size] = "mp_dawnville_fix";
+	maps[maps.size] = "mp_matmata_fix";
+	maps[maps.size] = "mp_carentan_fix";
+	maps[maps.size] = "mp_chelm_fix";
+	maps[maps.size] = "mp_breakout_tls";
+	maps[maps.size] = "mp_dawnville_sun";
+	maps[maps.size] = "mp_leningrad_tls";
+	maps[maps.size] = "mp_vallente_fix";
+	maps[maps.size] = "mp_trainstation_fix";
+	maps[maps.size] = "mp_trainstation_bhg";
+	maps[maps.size] = "mp_carentan_bal";
+	maps[maps.size] = "mp_railyard_mjr";
+	maps[maps.size] = "mp_leningrad_mjr";
+	maps[maps.size] = "wawa_3daim";
+
+
+	for(i = 0; i < maps.size; i++)
 	{
-		maps = [];
-
-		maps[maps.size] = "mp_toujane_fix";
-		maps[maps.size] = "mp_burgundy_fix";
-		maps[maps.size] = "mp_dawnville_fix";
-		maps[maps.size] = "mp_matmata_fix";
-		maps[maps.size] = "mp_carentan_fix";
-		maps[maps.size] = "mp_chelm_fix";
-		maps[maps.size] = "mp_breakout_tls";
-		maps[maps.size] = "mp_dawnville_sun";
-		maps[maps.size] = "mp_leningrad_tls";
-		maps[maps.size] = "mp_vallente_fix";
-		maps[maps.size] = "mp_trainstation_fix";
-		maps[maps.size] = "mp_trainstation_bhg";
-		maps[maps.size] = "mp_carentan_bal";
-		maps[maps.size] = "mp_railyard_mjr";
-		maps[maps.size] = "mp_leningrad_mjr";
-		maps[maps.size] = "wawa_3daim";
-
-
-		for(i = 0; i < maps.size; i++)
+		if (!MapExists(maps[i]))
 		{
-			if (!MapExists(maps[i]))
-			{
-				setError(game["STRING_PAM_MAPS_LOAD_ERROR"]);
+			setError(game["STRING_PAM_MAPS_LOAD_ERROR"]);
 
-				level thread printTextInLoop(maps[i]);
+			level thread printTextInLoop(maps[i]);
 
-				return;
-			}
+			return;
 		}
 	}
 
@@ -365,27 +360,18 @@ CheckInstallation()
 		}
 	}
 
+	// CoD2x protocol 7 is needed (translated texts with parameters, localizedMessage, HUD texts with parameters, kick reasons)
+	// Older CoD2x versions don't load these scripts at all (unknown functions); this is for a server running a lower protocol
+	if (getCvarInt("g_cod2x") < 7)
+	{
+		setError(game["STRING_PAM_COD2X_BLACKLIST"], "g_cod2x " + getCvarInt("g_cod2x"));
+
+		level thread printTextInLoop("g_cod2x = " + getCvarInt("g_cod2x") + " (7 is needed)");
+
+		return;
+	}
+
 	cod2x_blacklist = [];
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.5.1-test.1";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.5.1-test.2";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.5.1-test.3";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.5.1-test.4";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.5.1-test.5";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.5.1-test.6";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.5.1-test.7";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.5.1-test.8";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.5.1-test.9";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.5.1-test.10";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.5.1-test.11";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.5.1-test.12";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.5.1-test.13";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.6.1";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.6.2";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.6.3";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.6.4";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.6.5";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.6.6";
-	cod2x_blacklist[cod2x_blacklist.size] = "1.4.6.7";
 	// ZPAM_RENAME - ^ add incompatible versions ^
 
 	for(i = 0; i < cod2x_blacklist.size; i++)
@@ -444,8 +430,8 @@ ChangeTo(mode)
 	// Will disable all comming map-restrat (so pam_mode can be changed correctly)
 	level.pam_mode_change = true;
 
-	iprintlnbold("^3zPAM mode changing to ^2" + mode);
-	iprintlnbold("^3Please wait...");
+	iprintlnbold(&"ZPAM_PAM_MODE_CHANGING", mode);
+	iprintlnbold(&"ZPAM_PAM_PLEASE_WAIT");
 
 	wait level.fps_multiplier * 3;
 

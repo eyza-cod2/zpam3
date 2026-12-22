@@ -91,7 +91,7 @@
 			forecolor		1 1 1 1
 			backcolor		0 0 0 0.7975
 			type			ITEM_TYPE_TEXT
-			text			"Mouse settings"
+			text			"@ZPAM_MOUSE_TITLE"
 			textfont		UI_FONT_NORMAL
 			textscale		.24
 			textalignx		112
@@ -112,7 +112,7 @@
 
 		//48
 
-		QUICKMESSAGE_LINE_TEXT(20, "1. [-]   Sensitivity:", 1 1 1 1)
+		QUICKMESSAGE_LINE_TEXT(20, "@ZPAM_MOUSE_1_SENSITIVITY", 1 1 1 1)
 		QUICKMESSAGE_LINE_TEXT(33, "2. [+]  @7/sensitivity", 1 1 1 1)
 		ITEM_DVAR("sensitivity", 133, 297, .25, ITEM_ALIGN_LEFT, 0 1 1 1)
 
@@ -122,7 +122,7 @@
 
 
 
-		QUICKMESSAGE_LINE_TEXT(51, "3. [-]   MG sensitivity:", 1 1 1 1)
+		QUICKMESSAGE_LINE_TEXT(51, "@ZPAM_MOUSE_3_SENSITIVITY_MG", 1 1 1 1)
 		QUICKMESSAGE_LINE_TEXT(64, "4. [+]  @7/sensitivity_mg", 1 1 1 1)
 		ITEM_DVAR("sensitivity_mg", 155, 328, .25, ITEM_ALIGN_LEFT, 0 1 1 1)
 
@@ -131,10 +131,10 @@
 
 
 
-		QUICKMESSAGE_LINE_TEXT_DVAR(82, "5. [-]   Vertical sensitivity", 							1 1 1 1, "m_pitch", hideDvar { "0"; "0.011"; "0.017"; "0.022"; "0.028"; "0.033" })
-		QUICKMESSAGE_LINE_TEXT_DVAR(82, "5. [-]   Vertical sensitivity  @7(default)", 				1 1 1 1, "m_pitch", showDvar { "0.022" })
-		QUICKMESSAGE_LINE_TEXT_DVAR(82, "5. [-]   Vertical sensitivity  @7(high)", 	            1 1 1 1, "m_pitch", showDvar { "0.028"; "0.033"; })
-		QUICKMESSAGE_LINE_TEXT_DVAR(82, "5. [-]   Vertical sensitivity  @7(low)", 	                1 1 1 1, "m_pitch", showDvar { "0.011"; "0.017"; })
+		QUICKMESSAGE_LINE_TEXT_DVAR(82, "@ZPAM_MOUSE_5_PITCH", 							1 1 1 1, "m_pitch", hideDvar { "0"; "0.011"; "0.017"; "0.022"; "0.028"; "0.033" })
+		QUICKMESSAGE_LINE_TEXT_DVAR(82, "@ZPAM_MOUSE_5_PITCH_DEFAULT", 				1 1 1 1, "m_pitch", showDvar { "0.022" })
+		QUICKMESSAGE_LINE_TEXT_DVAR(82, "@ZPAM_MOUSE_5_PITCH_HIGH", 	            1 1 1 1, "m_pitch", showDvar { "0.028"; "0.033"; })
+		QUICKMESSAGE_LINE_TEXT_DVAR(82, "@ZPAM_MOUSE_5_PITCH_LOW", 	                1 1 1 1, "m_pitch", showDvar { "0.011"; "0.017"; })
 		QUICKMESSAGE_LINE_TEXT(95, "6. [+]  @7/m_pitch", 1 1 1 1)
 		ITEM_DVAR("ui_m_pitch", 123, 359, .25, ITEM_ALIGN_LEFT, 0 1 1 1)
 
@@ -143,9 +143,9 @@
 
 
 
-		QUICKMESSAGE_LINE_TEXT_DVAR(113, "7. [-]   Acceleration", 									1 1 1 1, "cl_mouseAccel", hideDvar { "0"; "0.01"; "0.02"; "0.03"; "0.04"  })
-		QUICKMESSAGE_LINE_TEXT_DVAR(113, "7. [-]   Acceleration  @7(off)", 							1 1 1 1, "cl_mouseAccel", showDvar { "0" })
-		QUICKMESSAGE_LINE_TEXT_DVAR(113, "7. [-]   Acceleration  @7(on)", 	                        1 1 1 1, "cl_mouseAccel", showDvar { "0.01"; "0.02"; "0.03"; "0.04" })
+		QUICKMESSAGE_LINE_TEXT_DVAR(113, "@ZPAM_MOUSE_7_ACCEL", 									1 1 1 1, "cl_mouseAccel", hideDvar { "0"; "0.01"; "0.02"; "0.03"; "0.04"  })
+		QUICKMESSAGE_LINE_TEXT_DVAR(113, "@ZPAM_MOUSE_7_ACCEL_OFF", 							1 1 1 1, "cl_mouseAccel", showDvar { "0" })
+		QUICKMESSAGE_LINE_TEXT_DVAR(113, "@ZPAM_MOUSE_7_ACCEL_ON", 	                        1 1 1 1, "cl_mouseAccel", showDvar { "0.01"; "0.02"; "0.03"; "0.04" })
 		QUICKMESSAGE_LINE_TEXT(126, "8. [+]  @7/cl_mouseAccel", 1 1 1 1)
 		ITEM_DVAR("cl_mouseAccel", 153, 390, .25, ITEM_ALIGN_LEFT, 0 1 1 1)
 
@@ -155,10 +155,10 @@
 
 
 
-		QUICKMESSAGE_LINE_TEXT_DVAR(144, "9. [-]   Raw input:", 							        1 1 1 1, "m_rinput", hideDvar { "0"; "1"; "2" })
-		QUICKMESSAGE_LINE_TEXT_DVAR(144, "9. [-]   Raw input:  @7(off)", 							1 1 1 1, "m_rinput", showDvar { "0" })
-		QUICKMESSAGE_LINE_TEXT_DVAR(144, "9. [-]   Raw input:  @7(on - in separated thread)", 		1 1 1 1, "m_rinput", showDvar { "1" })
-		QUICKMESSAGE_LINE_TEXT_DVAR(144, "9. [-]   Raw input:  @7(on - in main thread)",			1 1 1 1, "m_rinput", showDvar { "2" })
+		QUICKMESSAGE_LINE_TEXT_DVAR(144, "@ZPAM_MOUSE_9_RINPUT", 							        1 1 1 1, "m_rinput", hideDvar { "0"; "1"; "2" })
+		QUICKMESSAGE_LINE_TEXT_DVAR(144, "@ZPAM_MOUSE_9_RINPUT_OFF", 							1 1 1 1, "m_rinput", showDvar { "0" })
+		QUICKMESSAGE_LINE_TEXT_DVAR(144, "@ZPAM_MOUSE_9_RINPUT_THREAD", 		1 1 1 1, "m_rinput", showDvar { "1" })
+		QUICKMESSAGE_LINE_TEXT_DVAR(144, "@ZPAM_MOUSE_9_RINPUT_MAIN",			1 1 1 1, "m_rinput", showDvar { "2" })
 		QUICKMESSAGE_LINE_TEXT(157, "0. [+]  @7/m_rinput", 1 1 1 1)
 		ITEM_DVAR("m_rinput", 130, 421, .25, ITEM_ALIGN_LEFT, 0 1 1 1)
 

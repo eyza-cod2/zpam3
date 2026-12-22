@@ -8,11 +8,11 @@ init()
 
 	if(game["firstInit"])
 	{
-		precacheString2("STRING_ALLIES_LEFT", &"Allies Left");
-		precacheString2("STRING_AXIS_LEFT", &"Axis Left");
+		precacheString2("STRING_ALLIES_LEFT", &"ZPAM_ALLIES_LEFT");
+		precacheString2("STRING_AXIS_LEFT", &"ZPAM_AXIS_LEFT");
 
-		precacheString2("STRING_ALLIES_ELIMINATED", &"Allies Eliminated");
-		precacheString2("STRING_AXIS_ELIMINATED", &"Axis Eliminated");
+		precacheString2("STRING_ALLIES_ELIMINATED", &"ZPAM_ALLIES_ELIMINATED");
+		precacheString2("STRING_AXIS_ELIMINATED", &"ZPAM_AXIS_ELIMINATED");
 	}
 
 
@@ -244,7 +244,7 @@ updateHUD(alliesChanged, axisChanged)
 		{
 			self.playersLeft_enemy setText(game["STRING_ALLIES_ELIMINATED"]);
 			self.playersLeft_enemy_num.alpha = 0;
-			self.playersLeft_enemy.x = level.playersLeft_enemy_X - 20;
+			self.playersLeft_enemy.x = level.playersLeft_enemy_X - 10; // the own team text before it may have 15 characters (translations)
 		}
 
 		self.playersLeft_myTeam_num setValue(level.axis_alive);
@@ -275,7 +275,7 @@ updateHUD(alliesChanged, axisChanged)
 		{
 			self.playersLeft_enemy setText(game["STRING_AXIS_ELIMINATED"]);
 			self.playersLeft_enemy_num.alpha = 0;
-			self.playersLeft_enemy.x = level.playersLeft_enemy_X - 20;
+			self.playersLeft_enemy.x = level.playersLeft_enemy_X - 10; // the own team text before it may have 15 characters (translations)
 		}
 
 		self.playersLeft_myTeam_num setValue(level.allies_alive);

@@ -57,15 +57,43 @@ updateCvarsForPlayer()
 	motd = level.motd;
 
 	self setClientCvarIfChanged("ui_motd", motd);
-	self setClientCvarIfChanged("ui_serverversion", level.serverversion);
+	self setServerInfoCvar("ui_serverversion", level.serverversion, level.serverversion_params, level.serverversion_signature);
 
 	// These are set from gametype
-	self setClientCvarIfChanged("ui_serverinfo_left1", level.serverinfo_left1);
-	self setClientCvarIfChanged("ui_serverinfo_left2", level.serverinfo_left2);
+	self setServerInfoCvar("ui_serverinfo_left1", level.serverinfo_left1, level.serverinfo_left1_params, level.serverinfo_left1_signature);
+	self setServerInfoCvar("ui_serverinfo_left2", level.serverinfo_left2, level.serverinfo_left2_params, level.serverinfo_left2_signature);
 
 	// These are global
-	self setClientCvarIfChanged("ui_serverinfo_right1", level.serverinfo_right1);
-	self setClientCvarIfChanged("ui_serverinfo_right2", level.serverinfo_right2);
+	self setServerInfoCvar("ui_serverinfo_right1", level.serverinfo_right1, level.serverinfo_right1_params, level.serverinfo_right1_signature);
+	self setServerInfoCvar("ui_serverinfo_right2", level.serverinfo_right2, level.serverinfo_right2_params, level.serverinfo_right2_signature);
+}
+
+// value: plain string (may be "@ZPAM_KEY"), or a localized string (&"ZPAM_KEY") with parameters
+// params: undefined for a plain string, otherwise array of the parameters of the localized string
+// signature: plain string that changes when the text changes (the cvar is sent only if it changed)
+setServerInfoCvar(cvar, value, params, signature)
+{
+	if (!isDefined(params))
+	{
+		self setClientCvarIfChanged(cvar, value);
+		return;
+	}
+
+	self setClientCvarLocalizedIfChanged(cvar, signature, value, params);
+}
+
+// Called from gametype serverInfo() - settings of the gametype (left columns)
+// labels, values: localized strings, labelParams, valueParams: arrays of their parameters
+// signature: plain string that changes when the settings change
+setGametypeServerInfo(labels, labelParams, values, valueParams, signature)
+{
+	level.serverinfo_left1 = labels;
+	level.serverinfo_left1_params = labelParams;
+	level.serverinfo_left1_signature = signature;
+
+	level.serverinfo_left2 = values;
+	level.serverinfo_left2_params = valueParams;
+	level.serverinfo_left2_signature = signature;
 }
 
 updateCvarsForAllPlayers()
@@ -140,59 +168,49 @@ generateGlobalServerInfo()
 	if (sys_gpu != "")
 		level.serverversion += " (GPU " + sys_gpu + ")";
 
-	level.serverversion += " (" + getcvarint("sv_maxclients") + " slots)"; // (14 slots)
+	// ZPAM_SERVERINFO_GLOBAL_SERVER_VERSION = "&&1 (&&2 slots)&&3&&4"
+	params = [];
+	params[0] = level.serverversion;
+	params[1] = getcvarint("sv_maxclients"); // (14 slots)
+	params[2] = "";
+	params[3] = "";
 
 	if (contains(level.serverversion, "win"))
-		level.serverversion += " (Windows server)";
+		params[2] = &"ZPAM_SERVERINFO_GLOBAL_WINDOWS_SERVER";
 	else if (contains(level.serverversion, "linux"))
-		level.serverversion += " (Linux server)";
+		params[2] = &"ZPAM_SERVERINFO_GLOBAL_LINUX_SERVER";
 
 	if (getCvarInt("sv_cracked"))
-		level.serverversion += " ^3(Cracked)^7";
+		params[3] = &"ZPAM_SERVERINFO_GLOBAL_CRACKED";
+
+	level.serverversion_signature = level.serverversion + ";" + params[1] + ";" + getCvarInt("sv_cracked");
+	level.serverversion_params = params;
+	level.serverversion = &"ZPAM_SERVERINFO_GLOBAL_SERVER_VERSION";
 
 
-	title = "PAM mode:\n";
-	value = level.pam_mode + "\n";
+	// Titles: localized text, values: ZPAM_SERVERINFO_GLOBAL_VALUES = "&&1\n&&2\n...&&8\n\n&&9"
+	// (pam mode, 7x enabled / disabled, changed cvars)
+	cvars = [];		values = [];
+	cvars[0] = "scr_shotgun_consistent";	values[0] = level.scr_shotgun_consistent;
+	cvars[1] = "scr_hitbox_hand_fix";	values[1] = level.scr_hitbox_hand_fix;
+	cvars[2] = "scr_hitbox_torso_fix";	values[2] = level.scr_hitbox_torso_fix;
+	cvars[3] = "scr_hitbox_neck_kill";	values[3] = level.scr_hitbox_neck_kill;
+	cvars[4] = "scr_prone_peek_fix";	values[4] = level.scr_prone_peek_fix;
+	cvars[5] = "scr_mg_peek_fix";		values[5] = level.scr_mg_peek_fix;
+	cvars[6] = "g_antilag";			values[6] = level.antilag;
 
-	title +="Consistent shotgun:\n";
-	changed = "^7"; if (maps\mp\gametypes\global\cvar_system::isCvarChangedFromRuleValue("scr_shotgun_consistent") && !game["is_public_mode"]) changed = "^3";
-	if (level.scr_shotgun_consistent) 	value += changed+"Enabled @7Disabled^7" + "\n";
-	else					value += "@7Enabled "+changed+"Disabled^7" + "\n";
+	params = [];
+	params[0] = level.pam_mode;
+	signature = level.pam_mode; // plain text of the values, to send the cvar only if changed
+	for (i = 0; i < cvars.size; i++)
+	{
+		changed = maps\mp\gametypes\global\cvar_system::isCvarChangedFromRuleValue(cvars[i]) && !game["is_public_mode"];
+		params[i+1] = enabledDisabled(values[i], changed);
+		signature += ";" + values[i] + changed;
+	}
+	params[8] = "";
 
-	title +="Hand hitbox fix:\n";
-	changed = "^7"; if (maps\mp\gametypes\global\cvar_system::isCvarChangedFromRuleValue("scr_hitbox_hand_fix") && !game["is_public_mode"]) changed = "^3";
-	if (level.scr_hitbox_hand_fix) 		value += changed+"Enabled @7Disabled^7" + "\n";
-	else					value += "@7Enabled "+changed+"Disabled^7" + "\n";
-
-
-	title +="Torso hitbox fix:\n";
-	changed = "^7"; if (maps\mp\gametypes\global\cvar_system::isCvarChangedFromRuleValue("scr_hitbox_torso_fix") && !game["is_public_mode"]) changed = "^3";
-	if (level.scr_hitbox_torso_fix) 	value += changed+"Enabled @7Disabled^7" + "\n";
-	else					value += "@7Enabled "+changed+"Disabled^7" + "\n";
-
-	title +="Neck hitbox kills:\n";
-	changed = "^7"; if (maps\mp\gametypes\global\cvar_system::isCvarChangedFromRuleValue("scr_hitbox_neck_kill") && !game["is_public_mode"]) changed = "^3";
-	if (level.scr_hitbox_neck_kill) 	value += changed+"Enabled @7Disabled^7" + "\n";
-	else					value += "@7Enabled "+changed+"Disabled^7" + "\n";
-
-
-	title +="Prone peek fix:\n";
-	changed = "^7"; if (maps\mp\gametypes\global\cvar_system::isCvarChangedFromRuleValue("scr_prone_peek_fix") && !game["is_public_mode"]) changed = "^3";
-	if (level.scr_prone_peek_fix) 		value += changed+"Enabled @7Disabled^7" + "\n";
-	else					value += "@7Enabled "+changed+"Disabled^7" + "\n";
-
-	title +="MG clip fix:\n";
-	changed = "^7"; if (maps\mp\gametypes\global\cvar_system::isCvarChangedFromRuleValue("scr_mg_peek_fix") && !game["is_public_mode"]) changed = "^3";
-	if (level.scr_mg_peek_fix) 		value += changed+"Enabled @7Disabled^7" + "\n";
-	else					value += "@7Enabled "+changed+"Disabled^7" + "\n";
-
-	title +="Antilag:\n";
-	changed = "^7"; if (maps\mp\gametypes\global\cvar_system::isCvarChangedFromRuleValue("g_antilag") && !game["is_public_mode"]) changed = "^3";
-	if (level.antilag) 			value += changed+"Enabled @7Disabled^7" + "\n";
-	else					value += "@7Enabled "+changed+"Disabled^7" + "\n";
-
-	title += "\n";
-	value += "\n";
+	title = "@ZPAM_SERVERINFO_GLOBAL_TITLES";
 
 
 	if (game["is_public_mode"] == false)
@@ -219,12 +237,38 @@ generateGlobalServerInfo()
 		}
 		if (str != "")
 		{
-			title += "^3Changed cvars:"+"\n";
-			value += str;
+			// Limit the size: the whole message (with the other parameters, about 350 bytes) can have 1023 bytes
+			if (str.size > 500)
+			{
+				str = getsubstr(str, 0, 500);
+				for (i = str.size - 1; i > 0 && str[i] != "\n"; i--) {}
+				str = getsubstr(str, 0, i + 1) + "...\n";
+			}
+
+			title = "@ZPAM_SERVERINFO_GLOBAL_TITLES_CHANGED";
+			params[8] = str;
 		}
 	}
+	signature += ";" + params[8];
 
 	level.serverinfo_right1 = title;
-	level.serverinfo_right2 = value;
+	level.serverinfo_right2 = &"ZPAM_SERVERINFO_GLOBAL_VALUES";
+	level.serverinfo_right2_params = params;
+	level.serverinfo_right2_signature = signature;
+}
+
+// Text "Enabled Disabled" with the active value highlighted (yellow if the value is changed from the rule value)
+enabledDisabled(enabled, changed)
+{
+	if (enabled)
+	{
+		if (changed)	return &"ZPAM_SERVERINFO_GLOBAL_ENABLED_CHANGED";
+		else		return &"ZPAM_SERVERINFO_GLOBAL_ENABLED";
+	}
+	else
+	{
+		if (changed)	return &"ZPAM_SERVERINFO_GLOBAL_DISABLED_CHANGED";
+		else		return &"ZPAM_SERVERINFO_GLOBAL_DISABLED";
+	}
 }
 

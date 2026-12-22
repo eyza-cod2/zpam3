@@ -39,7 +39,7 @@ restartIfEmpty()
 				return;
 			}
 
-			iprintln("Restarting server...");
+			iprintln(&"ZPAM_SERVER_RESTARTING");
 			// Will disable all comming map-restrat (so map can be changed correctly)
 			level.pam_mode_change = true;
 			maps\mp\gametypes\_log::logServerRestart();

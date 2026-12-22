@@ -12,7 +12,7 @@ init()
 
 	if(game["firstInit"])
 	{
-		precacheString2("STRING_BASH_MODE", &"Pistol bash");
+		precacheString2("STRING_BASH_MODE", &"ZPAM_BASH_MODE");
 	}
 
 	if(game["firstInit"])
@@ -68,7 +68,7 @@ onSpawned()
 		if (isDefined(self.bashPrinted))
 			return;
 
-		self iprintlnbold("^3Pistol bash");
+		self iprintlnbold(&"ZPAM_BASH_PISTOL_BASH");
 		self iprintlnbold("^7 ");
 		self iprintlnbold("^7 ");
 
@@ -110,7 +110,7 @@ callbash()
 	{
 		game["do_bash"] = false;
 
-		iprintlnbold("@7" + self.name + " ^7canceled a pistol bash");
+		iprintlnbold(&"ZPAM_BASH_CANCELED", self);
 
 		HUD_Bash();
 	}
@@ -125,11 +125,11 @@ callbash()
 		game[self.pers["team"] + "_called_bashes"]++;
 
 		//iprintln(self.name + " ^7called a pistol bash");
-		iprintln("Pistol bash called by " + self.name);
-		iprintln("Going to pistol bash after the Ready-Up");
+		iprintln(&"ZPAM_BASH_CALLED_BY", self);
+		iprintln(&"ZPAM_BASH_AFTER_READYUP");
 
 		//iprintlnbold("^3" + self.name + " ^7called a pistol bash");
-		iprintlnbold("Pistol bash called by " + self.name);
+		iprintlnbold(&"ZPAM_BASH_CALLED_BY", self);
 
 		logPrint("BASH_CALL;" + self.pers["team"] + ";" + self.name + "\n");
 
@@ -165,15 +165,6 @@ HUD_Bash()
 	}
 }
 
-getTeamName(team)
-{
-	if (team == "allies") return "Allies";
-	if (team == "axis") return "Axis";
-	return team;
-}
-
-
-
 Validate_bash(print)
 {
   // 0 = "" (invisible)
@@ -185,14 +176,14 @@ Validate_bash(print)
 	// Only for Allies and Axis
 	if (self.pers["team"] != "axis" && self.pers["team"] != "allies")
 	{
-		if (print) { self iprintln("Pistol bash can be called only for allies or axis"); return "notallowed"; }
+		if (print) { self iprintln(&"ZPAM_BASH_ONLY_ALLIES_AXIS"); return "notallowed"; }
 		else return 0; // 0 - invisible
 	}
 
 	// We are in bash
 	if (level.in_bash == true)
 	{
-		if (print) { self iprintln("Already in pistol bash"); return "notallowed"; }
+		if (print) { self iprintln(&"ZPAM_BASH_ALREADY"); return "notallowed"; }
 		else return 3; // In bash (disabled)
 	}
 
@@ -202,35 +193,35 @@ Validate_bash(print)
 		// Is is supported game type
 		if (!(level.gametype == "sd"))
 		{
-			if (print) { self iprintln("Pistol bash is not supported in this gametype"); return "notallowed"; }
+			if (print) { self iprintln(&"ZPAM_BASH_NOT_IN_GAMETYPE"); return "notallowed"; }
 			else return 0; // Invisible
 		}
 
 		// Is allowed by rules?
 		if(!level.scr_bash)
 		{
-			if (print) { self iprintln("Pistol bash is not supported by the rules"); return "notallowed"; }
+			if (print) { self iprintln(&"ZPAM_BASH_NOT_IN_RULES"); return "notallowed"; }
 			else return 0; // Invisible
 		}
 
 		// If is readyup
 		if (!level.in_readyup)
 		{
-			if (print) { self iprintln("Pistol bash can be called only in Ready-Up"); return "notallowed"; }
+			if (print) { self iprintln(&"ZPAM_BASH_ONLY_READYUP"); return "notallowed"; }
 			else return 2; // Call bash (disabled)
 		}
 
 		// If is first readyup
 		if (!game["readyup_first_run"])
 		{
-			if (print) { self iprintln("Pistol bash can be called only in first Ready-Up"); return "notallowed"; }
+			if (print) { self iprintln(&"ZPAM_BASH_ONLY_FIRST_READYUP"); return "notallowed"; }
 			else return 2; // Call bash (disabled)
 		}
 
 		// Check calls
 		if (game[self.pers["team"] + "_called_bashes"] >= 2) // team can call bash mode only twice to avoid spam
 		{
-      			if (print) { self iprintln(getTeamName(self.pers["team"]) + " cannot call a pistol bash anymore"); return "notallowed"; }
+      			if (print) { if (self.pers["team"] == "allies") self iprintln(&"ZPAM_BASH_NO_MORE_ALLIES"); else self iprintln(&"ZPAM_BASH_NO_MORE_AXIS"); return "notallowed"; }
 			else return 2; // Call bash (disabled)
 		}
 
@@ -242,7 +233,7 @@ Validate_bash(print)
 	// bash was called by enemy team
 	else
 	{
-		if (print) { iprintln(self.name + " ^7canceled pistol bash"); return "cancel"; }
+		if (print) { iprintln(&"ZPAM_BASH_CANCELED_LINE", self); return "cancel"; }
 		else return 4; // Cancel bash
 	}
 

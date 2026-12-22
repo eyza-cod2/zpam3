@@ -238,7 +238,7 @@ restartMap()
 	if (!maps\mp\gametypes\_matchinfo::canMapBeChanged())
 		return;
 		
-	iprintln("Restarting map...");
+	iprintln(&"ZPAM_MAP_RESTARTING");
 	wait level.fps_multiplier * 2;
 	map(level.mapname, false);
 }
@@ -1041,7 +1041,7 @@ getWeaponName(weapon)
 		break;
         
 	case "bar_buffed_mp":
-		weaponname = "BAR (buffed)";
+		weaponname = &"ZPAM_WEAPON_NAME_BAR_BUFFED";
 		break;
 	  
 	case "springfield_mp":
@@ -1070,7 +1070,7 @@ getWeaponName(weapon)
 		break;
 
 	case "bren_buffed_mp":
-		weaponname = "Bren LMG (buffed)";
+		weaponname = &"ZPAM_WEAPON_NAME_BREN_BUFFED";
 		break;
 
 	case "enfield_scope_mp":
@@ -1096,7 +1096,7 @@ getWeaponName(weapon)
 
 	// PPSH_CHANGE
 	case "ppsh_stick30_mp":
-		weaponname = "PPSh-41 (Stick)";
+		weaponname = &"ZPAM_WEAPON_NAME_PPSH_STICK";
 		break;
 
 	case "mosin_nagant_sniper_mp":
@@ -1138,6 +1138,7 @@ getWeaponName(weapon)
 }
 
 
+// Short weapon name: plain string (weapon model name) or localized string (generic name like Scope, Shotgun, Pistol)
 getWeaponName2(weapon)
 {
 	switch(weapon)
@@ -1164,7 +1165,7 @@ getWeaponName2(weapon)
 		break;
         
 	case "springfield_mp":
-		weaponname = "Scope";
+		weaponname = &"ZPAM_WEAPON_SHORT_SCOPE";
 		break;
 
 	case "greasegun_mp":
@@ -1172,7 +1173,7 @@ getWeaponName2(weapon)
 		break;
 
 	case "shotgun_mp":
-		weaponname = "Shotgun";
+		weaponname = &"ZPAM_WEAPON_SHORT_SHOTGUN";
 		break;
 
 	// British
@@ -1193,7 +1194,7 @@ getWeaponName2(weapon)
 		break;
 
 	case "enfield_scope_mp":
-		weaponname = "Scope";
+		weaponname = &"ZPAM_WEAPON_SHORT_SCOPE";
 		break;
 
 	// Russian
@@ -1215,11 +1216,11 @@ getWeaponName2(weapon)
 
 	// PPSH_CHANGE
 	case "ppsh_stick30_mp":
-		weaponname = "PPSh-41 (Stick)";
+		weaponname = &"ZPAM_WEAPON_NAME_PPSH_STICK";
 		break;
 
 	case "mosin_nagant_sniper_mp":
-		weaponname = "Scope";
+		weaponname = &"ZPAM_WEAPON_SHORT_SCOPE";
 		break;
 
 	//German
@@ -1244,7 +1245,7 @@ getWeaponName2(weapon)
 		break;
 
 	case "kar98k_sniper_mp":
-		weaponname = "Scope";
+		weaponname = &"ZPAM_WEAPON_SHORT_SCOPE";
 		break;
 
 	// Pistols
@@ -1252,7 +1253,7 @@ getWeaponName2(weapon)
 	case "webley_mp":
 	case "luger_mp":
 	case "TT30_mp":
-		weaponname = "Pistol";
+		weaponname = &"ZPAM_WEAPON_SHORT_PISTOL";
 		break;
 
 	default:

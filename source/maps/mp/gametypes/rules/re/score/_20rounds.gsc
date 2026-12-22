@@ -2,7 +2,7 @@
 
 Load()
 {
-	game["rules_formatString"] = &"Classic";
+	game["rules_formatString"] = &"ZPAM_RULES_FORMAT_CLASSIC";
 	game["ruleCvars"] = GetCvars(game["ruleCvars"]);
 }
 

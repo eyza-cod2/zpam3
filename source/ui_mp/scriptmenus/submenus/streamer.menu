@@ -175,28 +175,28 @@ menuDef
 
 	// Keys welcome
 	ITEM_STREAMERSYSTEM_BG(23 205 210 40 HORIZONTAL_ALIGN_CENTER 0, 0 0 0 0.7975, "ui_spectatorsystem_keysWelcome", showDvar { "1" })
-	ITEM_STREAMERSYSTEM_KEY("Streamer menu", 					28, 223, 0.3, HORIZONTAL_ALIGN_CENTER, "ui_spectatorsystem_keysWelcome")
-	ITEM_STREAMERSYSTEM_KEY("Press ^3[Space]^7 to confirm (and to toggle help).", 	28, 240, 0.22, HORIZONTAL_ALIGN_CENTER, "ui_spectatorsystem_keysWelcome")
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_MENU_TITLE", 					28, 223, 0.3, HORIZONTAL_ALIGN_CENTER, "ui_spectatorsystem_keysWelcome")
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_MENU_CONFIRM", 	28, 240, 0.22, HORIZONTAL_ALIGN_CENTER, "ui_spectatorsystem_keysWelcome")
 
 
 	// Keys help
-	ITEM_STREAMERSYSTEM_BG(-52 24 175 125 HORIZONTAL_ALIGN_RIGHT 0, 0 0 0 0.9, "ui_spectatorsystem_keys", showDvar { "1" })
-	ITEM_STREAMERSYSTEM_KEY("Press ^3[Left Mouse]^7 to follow next player", 	-48, 35, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
-	ITEM_STREAMERSYSTEM_KEY("Press ^3[Right Mouse]^7 to follow previous player", 	-48, 45, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
-	ITEM_STREAMERSYSTEM_KEY("Press ^3[Middle Mouse]^7 to toggle Auto-Spectating", 	-48, 55, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
-	ITEM_STREAMERSYSTEM_KEY("Press ^3[R]^7 to toggle replay menu", 			-48, 65, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
-	ITEM_STREAMERSYSTEM_KEY("Press ^3[X]^7 to toggle XRAY", 			-48, 75, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
-	ITEM_STREAMERSYSTEM_KEY("Press ^3[H]^7 to toggle hit damage", 			-48, 85, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
-	ITEM_STREAMERSYSTEM_KEY("Press ^3[C]^7 to toggle layout color", 		-48, 95, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
-	ITEM_STREAMERSYSTEM_KEY("Press ^3[1,2,3,4,5]^7 to follow player from Team 1", 	-48, 105, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
-	ITEM_STREAMERSYSTEM_KEY("Press ^3[6,7,8,9,0]^7 to follow player from Team 2", 	-48, 115, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
-	ITEM_STREAMERSYSTEM_KEY("Press ^3[TAB]^7 to toggle scoreboard", 		-48, 125, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
-	ITEM_STREAMERSYSTEM_KEY("Press ^3[ESC]^7 to close streamer menu", 		-48, 135, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
-	ITEM_STREAMERSYSTEM_KEY("Press ^3[Space]^7 to toggle help", 			-48, 145, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
+	ITEM_STREAMERSYSTEM_BG(-97 24 220 125 HORIZONTAL_ALIGN_RIGHT 0, 0 0 0 0.9, "ui_spectatorsystem_keys", showDvar { "1" })
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_KEY_NEXT_PLAYER", 	-93, 35, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_KEY_PREVIOUS_PLAYER", 	-93, 45, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_KEY_AUTO_SPECTATING", 	-93, 55, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_KEY_REPLAY_MENU", 			-93, 65, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_KEY_XRAY", 			-93, 75, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_KEY_HIT_DAMAGE", 			-93, 85, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_KEY_LAYOUT_COLOR", 		-93, 95, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_KEY_FOLLOW_TEAM1", 	-93, 105, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_KEY_FOLLOW_TEAM2", 	-93, 115, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_KEY_SCOREBOARD", 		-93, 125, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_KEY_CLOSE_MENU", 		-93, 135, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_KEY_HELP", 			-93, 145, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
 
-	ITEM_STREAMERSYSTEM_BG(-52 148 175 25 HORIZONTAL_ALIGN_RIGHT 0, 0 0 0 0.9, "ui_spectatorsystem_keys", showDvar { "1" })
-	ITEM_STREAMERSYSTEM_KEY("Your binds are not working in streamer mode.", 	-48, 160, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
-	ITEM_STREAMERSYSTEM_KEY("To use binds, close streamer menu via ^3[ESC]^7 key.", -48, 170, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
+	ITEM_STREAMERSYSTEM_BG(-97 148 220 25 HORIZONTAL_ALIGN_RIGHT 0, 0 0 0 0.9, "ui_spectatorsystem_keys", showDvar { "1" })
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_BINDS_NOT_WORKING", 	-93, 160, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
+	ITEM_STREAMERSYSTEM_KEY("@ZPAM_STREAMER_BINDS_CLOSE_MENU", -93, 170, 0.18, HORIZONTAL_ALIGN_RIGHT, "ui_spectatorsystem_keys")
 
 
 
@@ -224,7 +224,7 @@ menuDef
 		textscale		0.28
 		textstyle 		ITEM_TEXTSTYLE_BLINK
 		textalign		ITEM_ALIGN_CENTER
-		text			"Set Aspect Ratio to 16:9 in your video settings."
+		text			"@ZPAM_STREAMER_ASPECT_RATIO_WARNING"
 		dvartest		"r_aspectRatio"
 		hideDvar 		{ "wide 16:9"; "auto" }
 		decoration
@@ -335,11 +335,11 @@ menuDef
 		decoration
 	}
 
-	ITEM_TEXT("Actions to replay:", 170, 270, 0.25, ITEM_ALIGN_LEFT, 1 1 1 1)
+	ITEM_TEXT("@ZPAM_STREAMER_KILLCAM_ACTIONS", 170, 270, 0.25, ITEM_ALIGN_LEFT, 1 1 1 1)
 
 	ITEM_DVAR("ui_spectatorsystem_menu_text", 170, 285, .2, ITEM_ALIGN_LEFT, 1 1 1 1)
 
-	ITEM_TEXT("(only 40 seconds of history can be saved)", 170, 405, 0.18, ITEM_ALIGN_LEFT, 1 1 1 0.5)
+	ITEM_TEXT("@ZPAM_STREAMER_KILLCAM_HISTORY_LIMIT", 170, 405, 0.18, ITEM_ALIGN_LEFT, 1 1 1 0.5)
 
 	ITEM_TEXT("@QUICKMESSAGE_ESC_EXIT", 170, 415, 0.2, ITEM_ALIGN_LEFT, 1 1 1 1)
 }

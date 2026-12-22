@@ -2,7 +2,7 @@
 
 Load()
 {
-	game["rules_formatString"] = &"15 min";
+	game["rules_formatString"] = &"ZPAM_RULES_FORMAT_15MIN";
 	game["ruleCvars"] = GetCvars(game["ruleCvars"]);
 }
 

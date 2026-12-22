@@ -237,7 +237,7 @@ restartMap()
 	if (!maps\mp\gametypes\_matchinfo::canMapBeChanged())
 		return;
 		
-	iprintln("Restarting map...");
+	iprintln(&"ZPAM_CVAR_RESTARTING_MAP");
 	wait level.fps_multiplier * 2;
 	map(level.mapname, false);
 }

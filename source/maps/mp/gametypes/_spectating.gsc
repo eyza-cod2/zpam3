@@ -35,7 +35,7 @@ onCvarChanged(cvar, value, isRegisterTime)
 			if (isRegisterTime)
 				level.streamerSystem = value;
 			else
-				iprintln("Map needs to be restarted to apply the changes.");
+				iprintln(&"ZPAM_MAP_RESTART_NEEDED");
 			return true;
 
 	}

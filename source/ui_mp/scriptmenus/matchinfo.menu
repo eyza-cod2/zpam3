@@ -26,7 +26,7 @@
 		DRAW_BARS
 
 		// Header: Teams
-		ITEM_TEXT_HEADING("Match info")
+		ITEM_TEXT_HEADING("@ZPAM_MATCHINFO_MENU_TITLE")
 
 		// Clickable quit button all over the screen
 		SERVERINFO_DRAW_QUIT
@@ -118,9 +118,9 @@
 
 
 		// Close menu
-		ITEM_BAR_BOTTOM_BUTTON("^7@7[ESC]^7 Close",	40, 70, scriptMenuResponse "close")
+		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MATCHINFO_MENU_CLOSE",	40, 70, scriptMenuResponse "close")
 		// Main menu
-		ITEM_BAR_BOTTOM_BUTTON("^7@7[SPACE]^7 Main Menu", 135, 120, close matchinfo; open main)
+		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MATCHINFO_MENU_MAIN_MENU", 135, 120, close matchinfo; open main)
 
 	}
 

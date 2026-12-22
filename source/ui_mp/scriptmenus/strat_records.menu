@@ -30,7 +30,7 @@
 		}
 
 
-		ITEM_TEXT("Select slot where to save the record", 170, 145, 0.3, ITEM_ALIGN_LEFT, 1 1 1 1)
+		ITEM_TEXT("@ZPAM_STRAT_RECORDS_SELECT_SLOT", 170, 145, 0.3, ITEM_ALIGN_LEFT, 1 1 1 1)
 
 
 
@@ -41,6 +41,7 @@
 		#define STRAT_RECORDS_H	19
 
 		#define STRAT_RECORDS_NAME_X 175
+		#define STRAT_RECORDS_TEXT_X 18
 		#define STRAT_RECORDS_DELETE_X 440
 
 		#define STRAT_RECORDS_NEUTRAL_BACKGROUND_COLOR			0 0 0 0.8
@@ -64,12 +65,26 @@
 		} \
 		itemDef \
 		{ \
-			text 			"#" #line_id " Replace record " #line_id \
+			text 			"#" #line_id \
+			textfont		UI_FONT_BIG \
+			textscale		0.25 \
+			textstyle		ITEM_TEXTSTYLE_SHADOWED \
+			textaligny		15 \
+			visible			1 \
+			origin			STRAT_RECORDS_NAME_X y_offset \
+			dvartest		"ui_strat_records_line_" #line_id "" \
+			showDvar		{ "1"; "2" } \
+			decoration \
+		} \
+		itemDef \
+		{ \
+			text 			"@ZPAM_STRAT_RECORDS_REPLACE" \
 			rect			0 0 STRAT_RECORDS_W STRAT_RECORDS_H 0 0 \
 			type			ITEM_TYPE_BUTTON \
 			textfont		UI_FONT_BIG \
 			textscale		0.25 \
 			textstyle		ITEM_TEXTSTYLE_SHADOWED \
+			textalignx		STRAT_RECORDS_TEXT_X \
 			textaligny		15 \
 			visible			1 \
 			origin			STRAT_RECORDS_NAME_X y_offset \
@@ -87,12 +102,13 @@
 		} \
 		itemDef \
 		{ \
-			text 			"#" #line_id " <new record> " \
+			text 			"@ZPAM_STRAT_RECORDS_NEW" \
 			rect			0 0 STRAT_RECORDS_W STRAT_RECORDS_H 0 0 \
 			type			ITEM_TYPE_BUTTON \
 			textfont		UI_FONT_BIG \
 			textscale		0.25 \
 			textstyle		ITEM_TEXTSTYLE_SHADOWED \
+			textalignx		STRAT_RECORDS_TEXT_X \
 			textaligny		15 \
 			visible			1 \
 			origin			STRAT_RECORDS_NAME_X y_offset \
@@ -124,7 +140,7 @@
 		} \
 		itemDef  \
 		{ \
-			text			"Delete" \
+			text			"@ZPAM_STRAT_RECORDS_DELETE" \
 			visible			1 \
 			rect			0 0 30 18 0 0 \
 			origin			STRAT_RECORDS_DELETE_X y_offset \

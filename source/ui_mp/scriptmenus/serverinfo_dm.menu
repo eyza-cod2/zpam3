@@ -44,9 +44,9 @@
 
 
 		// Close menu
-		ITEM_BAR_BOTTOM_BUTTON("^7@7[ESC]^7 Close",	40, 70, scriptMenuResponse "close")
+		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_ESC_CLOSE",	40, 70, scriptMenuResponse "close")
 		// Main menu
-		ITEM_BAR_BOTTOM_BUTTON("^7@7[SPACE]^7 Main Menu", 135, 120, close serverinfo_dm; open main)
+		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_SPACE_MAIN_MENU", 135, 120, close serverinfo_dm; open main)
 
 	}
 }

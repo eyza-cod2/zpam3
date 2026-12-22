@@ -100,7 +100,7 @@ PAM_ShowPamHUD(fadein)
 
 	self.pam_mode3 = addHUDClient(self, 50, 17, 0.8, game["rules_stringColor"], "left", "top", "left");
 	if (fadein) self.pam_mode3 showHUDSmooth(.5);
-	self.pam_mode3 setText(game["leagueOptionsString"]);
+	self.pam_mode3 setText(&"ZPAM_LIST", game["leagueOptionsParts"]);
 	self.pam_mode3.archived = false;
 
 	self.pam_version = addHUDClient(self, -20, 25, 1.2, (0.8,1,1), "right", "top", "right");

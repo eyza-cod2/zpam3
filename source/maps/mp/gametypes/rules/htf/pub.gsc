@@ -1,6 +1,6 @@
 Load()
 {
-	game["rules_leagueString"] = &"Hold the Flag - Public";
+	game["rules_leagueString"] = &"ZPAM_GAMETYPE_HTF_PUBLIC";
 	game["rules_formatString"] = &""; // default
 	game["rules_stringColor"] = (1, 1, 0); // yellow
 }

@@ -33,8 +33,8 @@ init()
 {
 	if (game["firstInit"])
 	{
-		precacheString2("STRING_READY_TIMEOUT_CANCEL_IN", &"Match will be canceled in");
-		precacheString2("STRING_READY_TIMEOUT_DO_NOT_LEAVE", &"Do not leave the server");
+		precacheString2("STRING_READY_TIMEOUT_CANCEL_IN", &"ZPAM_READY_TIMEOUT_CANCEL_IN");
+		precacheString2("STRING_READY_TIMEOUT_DO_NOT_LEAVE", &"ZPAM_READY_TIMEOUT_DO_NOT_LEAVE");
 	}
 
 	if (!isDefined(game["readyup_first_run"]) || !game["readyup_first_run"])
@@ -184,8 +184,8 @@ onConnected()
 	if (!isDefined(level.ready_timeout_seconds) || isDefined(level.ready_timeout_expired))
 		return;
 
-	self iprintln("^3Ready-up time limit: ^7" + formatTime(level.ready_timeout_seconds) + " ^3(Clock)");
-	self iprintln("^3Ready-up in time and do not leave the server until the match starts.");
+	self iprintln(&"ZPAM_READY_TIMEOUT_LIMIT", formatTime(level.ready_timeout_seconds));
+	self iprintln(&"ZPAM_READY_TIMEOUT_INFO");
 }
 
 
@@ -252,7 +252,7 @@ getRosterStatus()
 }
 
 
-// Max 5 names, so the line is not too long
+// Max 5 names, so the line is not too long (number of other names is printed by printNames)
 joinNames(names)
 {
 	text = "";
@@ -261,9 +261,20 @@ joinNames(names)
 		if (i > 0) text += ", ";
 		text += removeColorsFromString(names[i]);
 	}
-	if (names.size > 5)
-		text += " +" + (names.size - 5) + " more";
 	return text;
+}
+
+// Prints line with names of players, max 5 names
+// text has placeholder for names, textMore has also placeholder for number of other players ("+3 more")
+// count is optional first parameter (number of players)
+printNames(names, text, textMore, count)
+{
+	namesString = joinNames(names);
+	// count is optional (undefined parameter is left out)
+	if (names.size > 5)
+		iprintln(textMore, count, namesString, names.size - 5);
+	else
+		iprintln(text, count, namesString);
 }
 
 
@@ -326,9 +337,9 @@ printBlockingPlayers()
 		}
 
 		if (notJoined.size > 0)
-			iprintln("^1Waiting for: ^7" + joinNames(notJoined));
+			printNames(notJoined, &"ZPAM_READY_TIMEOUT_WAITING_FOR", &"ZPAM_READY_TIMEOUT_WAITING_FOR_MORE");
 		else if (notReady.size > 0)
-			iprintln("^1Not ready: ^7" + joinNames(notReady));
+			printNames(notReady, &"ZPAM_READY_TIMEOUT_NOT_READY", &"ZPAM_READY_TIMEOUT_NOT_READY_MORE");
 
 		wait level.fps_multiplier * 1;
 	}
@@ -404,10 +415,19 @@ cancelMatch()
 		uuidsString += uuids[i];
 	}
 
-	iprintlnbold("^1Match canceled: " + text);
-	namesString = joinNames(names);
-	if (namesString != "")
-		iprintln("^1" + text + ": ^7" + namesString);
+	// text is English reason for matchCancel(), players see localized messages
+	if (reason == "not_joined")
+	{
+		iprintlnbold(&"ZPAM_READY_TIMEOUT_CANCELED_NOT_JOINED", uuids.size);
+		printNames(names, &"ZPAM_READY_TIMEOUT_NOT_JOINED_NAMES", &"ZPAM_READY_TIMEOUT_NOT_JOINED_NAMES_MORE", uuids.size);
+	}
+	else if (uuids.size > 0)
+	{
+		iprintlnbold(&"ZPAM_READY_TIMEOUT_CANCELED_NOT_READY", uuids.size);
+		printNames(names, &"ZPAM_READY_TIMEOUT_NOT_READY_NAMES", &"ZPAM_READY_TIMEOUT_NOT_READY_NAMES_MORE", uuids.size);
+	}
+	else
+		iprintlnbold(&"ZPAM_READY_TIMEOUT_CANCELED_NOT_STARTED");
 
 	logStatus(reason, uuids.size, status);
 

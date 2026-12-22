@@ -250,29 +250,29 @@ print()
 {
 	self endon("disconnect");
 
-	hitLocTexts["head"] = "Head";
-	hitLocTexts["neck"] = "Neck";
+	// Translated names of the hit locations
+	hitLocTexts["head"] = &"ZPAM_ROUND_REPORT_HITLOC_HEAD";
+	hitLocTexts["neck"] = &"ZPAM_ROUND_REPORT_HITLOC_NECK";
 
-	hitLocTexts["torso_upper"] = "Torso Upper";
-	hitLocTexts["torso_lower"] = "Torso Lower";
+	hitLocTexts["torso_upper"] = &"ZPAM_ROUND_REPORT_HITLOC_TORSO_UPPER";
+	hitLocTexts["torso_lower"] = &"ZPAM_ROUND_REPORT_HITLOC_TORSO_LOWER";
 
-	hitLocTexts["left_arm_upper"] = "Shoulder";
-	hitLocTexts["left_arm_lower"] = "Arm";
-	hitLocTexts["left_hand"] = "Hand";
+	hitLocTexts["left_arm_upper"] = &"ZPAM_ROUND_REPORT_HITLOC_SHOULDER";
+	hitLocTexts["left_arm_lower"] = &"ZPAM_ROUND_REPORT_HITLOC_ARM";
+	hitLocTexts["left_hand"] = &"ZPAM_ROUND_REPORT_HITLOC_HAND";
 
-	hitLocTexts["right_arm_upper"] = "Shoulder";
-	hitLocTexts["right_arm_lower"] = "Arm";
-	hitLocTexts["right_hand"] = "Hand";
+	hitLocTexts["right_arm_upper"] = &"ZPAM_ROUND_REPORT_HITLOC_SHOULDER";
+	hitLocTexts["right_arm_lower"] = &"ZPAM_ROUND_REPORT_HITLOC_ARM";
+	hitLocTexts["right_hand"] = &"ZPAM_ROUND_REPORT_HITLOC_HAND";
 
-	hitLocTexts["left_leg_upper"] = "Leg";
-	hitLocTexts["left_leg_lower"] = "Leg";
-	hitLocTexts["left_foot"] = "Foot";
+	hitLocTexts["left_leg_upper"] = &"ZPAM_ROUND_REPORT_HITLOC_LEG";
+	hitLocTexts["left_leg_lower"] = &"ZPAM_ROUND_REPORT_HITLOC_LEG";
+	hitLocTexts["left_foot"] = &"ZPAM_ROUND_REPORT_HITLOC_FOOT";
 
-	hitLocTexts["right_leg_upper"] = "Leg";
-	hitLocTexts["right_leg_lower"] = "Leg";
-	hitLocTexts["right_foot"] = "Foot";
-
-
+	hitLocTexts["right_leg_upper"] = &"ZPAM_ROUND_REPORT_HITLOC_LEG";
+	hitLocTexts["right_leg_lower"] = &"ZPAM_ROUND_REPORT_HITLOC_LEG";
+	hitLocTexts["right_foot"] = &"ZPAM_ROUND_REPORT_HITLOC_FOOT";
+	self.round_report_hitLocTexts = hitLocTexts;
 
 
 	wait level.fps_multiplier * 1;
@@ -290,135 +290,148 @@ print()
 		self iprintln(" ");
 		self iprintln(" ");
 		self iprintln(" ");
-		self iprintln("Round report:");
+		self iprintln(&"ZPAM_ROUND_REPORT");
 	}
 
 
+	// Each line is a translated message made of translated parts (ZPAM_ROUND_REPORT_LINE = "&&1 @7&&2&&3&&4"):
+	// time, kill, hit, mark of a hit adjusted by a fix
 	killNum = 1;
 	for (i = 0; i < self.round_report_array.size; i++)
 	{
-		//if (isDefined(self.round_report_array[i].enemy))
+		log = self.round_report_array[i];
+
+		killPart = "";
+		if (log.wasKilled)
 		{
-			log = self.round_report_array[i];
+			// Damage of a single hit
+			damage = "";
+			if (log.multipleDamage == false)
+				damage = " " + damageValue(log.firstDamageValue) + "hp";
 
-			string = getTimeString(log.time, log.bombPlanted) + " @7";
+			// Pellets of the shotgun or the hit location
+			target = "";
+			if (log.sWeapon == "shotgun_mp" && log.sMeansOfDeath == "MOD_PISTOL_BULLET")
+				target = localizedMessage(&"ZPAM_ROUND_REPORT_WITH_PELLETS", pelletsText(log.pellets));
+			else
+				target = self hitLocPart(log.hitLoc);
 
-			if (log.wasKilled)
-			{
-				// Kill
-				if (log.teamkill)
-					string += "^1team kill " + killNum + "@7";
-				else
-					string += "^2kill " + killNum + "@7";
-				killNum++;
+			// Separate hit part in case of multiple damage
+			first = "";
+			if (log.multipleDamage)
+				first = &"ZPAM_ROUND_REPORT_FIRST";
 
-				if (log.multipleDamage == false)
-				{
-					damage = int(log.firstDamageValue);
-					if (damage == 0) damage = 1;
-					string += " " + damage + "hp";
-				}
-
-				// To
-				if (log.sWeapon == "shotgun_mp" && log.sMeansOfDeath == "MOD_PISTOL_BULLET")
-				{
-					string += " with " + log.pellets + " pellet";
-					if (log.pellets > 1) string += "s";
-				}
-				else
-				{
-					if (isDefined(hitLocTexts[log.hitLoc]))
-						string += " to " + hitLocTexts[log.hitLoc];
-					else if (log.hitLoc != "none")
-						string += " to " + log.hitLoc;
-				}
-
-				// [Weapon]
-				weapon = getWeapon(log.sMeansOfDeath, log.sWeapon);
-				if (weapon != "")
-					string += " ("+weapon+")";
-
-				// Separate hit part in case of multiple damage
-				if (log.multipleDamage)
-					string += ", first ";
-			}
-
-			// Mutiple hit (damage+damage; damage+kill) | single damage without kill
-			if (log.multipleDamage || (!log.multipleDamage && !log.wasKilled))
-			{
-				if (log.teamkill)
-					string += "^1team@7 ";
-				string += "hit";
-
-				damage = int(log.firstDamageValue);
-				if (damage == 0) damage = 1;
-				string += " " + damage + "hp";
-
-				if (log.sFirstWeapon == "shotgun_mp" && log.sFirstMeansOfDeath == "MOD_PISTOL_BULLET")
-				{
-					string += " " + log.pellets + " pellet";
-					if (log.pellets > 1) string += "s";
-
-					if (log.shotgun_distance > 0)
-					{
-						string += " " + (int(int(log.shotgun_distance) / 10) / 10) + "m";
-					}
-
-					if (log.adjustedBy == "consistent_shotgun_1_kill" || log.adjustedBy == "consistent_shotgun_1_hit")
-						string += " range-1";
-					else if (log.adjustedBy == "consistent_shotgun_2")
-						string += " range-2";
-					else if (log.adjustedBy == "consistent_shotgun_3")
-						string += " range-3";
-					else if (log.adjustedBy == "consistent_shotgun_4")
-						string += " range-4";
-				}
-
-				if (log.sFirstWeapon != "shotgun_mp")
-				{
-					if (isDefined(hitLocTexts[log.firstHitLoc]))
-						string += " to " + hitLocTexts[log.firstHitLoc];
-					else if (log.firstHitLoc != "none")
-						string += " to " + log.firstHitLoc;
-				}
-
-				// Show weapon if only hit is showed or weapons are different
-				if (!log.wasKilled || log.sWeapon != log.sFirstWeapon)
-				{
-					weapon = getWeapon(log.sFirstMeansOfDeath, log.sFirstWeapon);
-					if (weapon != "")
-						string += " ("+weapon+")";
-				}
-
-			}
-
-			// Hit was adjusted by fixes
-			if (log.adjustedBy == "hand_hitbox_fix" || log.adjustedBy == "torso_hitbox_fix")
-			{
-				string += " ^1*";
-			}
-
-
-			self iprintln(string);
+			text = &"ZPAM_ROUND_REPORT_KILL";
+			if (log.teamkill)
+				text = &"ZPAM_ROUND_REPORT_TEAMKILL";
+			killPart = localizedMessage(text, killNum, damage, target, weaponPart(log.sMeansOfDeath, log.sWeapon), first);
+			killNum++;
 		}
+
+		// Mutiple hit (damage+damage; damage+kill) | single damage without kill
+		hitPart = "";
+		if (log.multipleDamage || (!log.multipleDamage && !log.wasKilled))
+		{
+			damage = " " + damageValue(log.firstDamageValue) + "hp";
+
+			shotgun = "";
+			if (log.sFirstWeapon == "shotgun_mp" && log.sFirstMeansOfDeath == "MOD_PISTOL_BULLET")
+			{
+				// Distance and range of the consistent shotgun (technical, not translated)
+				detail = "";
+				if (log.shotgun_distance > 0)
+					detail += " " + (int(int(log.shotgun_distance) / 10) / 10) + "m";
+
+				if (log.adjustedBy == "consistent_shotgun_1_kill" || log.adjustedBy == "consistent_shotgun_1_hit")
+					detail += " range-1";
+				else if (log.adjustedBy == "consistent_shotgun_2")
+					detail += " range-2";
+				else if (log.adjustedBy == "consistent_shotgun_3")
+					detail += " range-3";
+				else if (log.adjustedBy == "consistent_shotgun_4")
+					detail += " range-4";
+
+				shotgun = localizedMessage(&"ZPAM_ROUND_REPORT_PELLETS", pelletsText(log.pellets), detail);
+			}
+
+			target = "";
+			if (log.sFirstWeapon != "shotgun_mp")
+				target = self hitLocPart(log.firstHitLoc);
+
+			// Show weapon if only hit is showed or weapons are different
+			weapon = "";
+			if (!log.wasKilled || log.sWeapon != log.sFirstWeapon)
+				weapon = weaponPart(log.sFirstMeansOfDeath, log.sFirstWeapon);
+
+			text = &"ZPAM_ROUND_REPORT_HIT";
+			if (log.teamkill)
+				text = &"ZPAM_ROUND_REPORT_TEAM_HIT";
+			hitPart = localizedMessage(text, damage, shotgun, target, weapon);
+		}
+
+		// Hit was adjusted by fixes
+		adjusted = "";
+		if (log.adjustedBy == "hand_hitbox_fix" || log.adjustedBy == "torso_hitbox_fix")
+			adjusted = " ^1*";
+
+		self iprintln(&"ZPAM_ROUND_REPORT_LINE", getTimeString(log.time, log.bombPlanted), killPart, hitPart, adjusted);
 	}
 
 	if (self.round_report_array.size > 0 && isDefined(self.round_report_myKill))
 	{
-		string = getTimeString(self.round_report_myKill.time, self.round_report_myKill.bombPlanted) + " ^1killed";
+		myKill = self.round_report_myKill;
 
-		if (isDefined(hitLocTexts[self.round_report_myKill.hitLoc]))
-			string += " to " + hitLocTexts[self.round_report_myKill.hitLoc];
-		else if (self.round_report_myKill.hitLoc != "none")
-			string += " to " + self.round_report_myKill.hitLoc;
+		weapon = getWeapon(myKill.sMeansOfDeath, myKill.sWeapon);
+		via = "";
+		if (isDefined(weapon))
+			via = localizedMessage(&"ZPAM_ROUND_REPORT_VIA", weapon);
 
-		weapon = getWeapon(self.round_report_myKill.sMeansOfDeath, self.round_report_myKill.sWeapon);
-		if (weapon != "")
-			string += " via "+weapon+"";
-
-		self iprintln(string);
+		self iprintln(&"ZPAM_ROUND_REPORT_KILLED", getTimeString(myKill.time, myKill.bombPlanted), self hitLocPart(myKill.hitLoc), via);
 	}
 
+}
+
+damageValue(value)
+{
+	damage = int(value);
+	if (damage == 0) damage = 1;
+	return damage;
+}
+
+// "1 pellet", "2 pellets"... (translated with the right plural form)
+pelletsText(pellets)
+{
+	switch (pellets)
+	{
+		case 1: return &"ZPAM_STREAMER_HIT_PELLETS_1";
+		case 2: return &"ZPAM_STREAMER_HIT_PELLETS_2";
+		case 3: return &"ZPAM_STREAMER_HIT_PELLETS_3";
+		case 4: return &"ZPAM_STREAMER_HIT_PELLETS_4";
+		case 5: return &"ZPAM_STREAMER_HIT_PELLETS_5";
+		case 6: return &"ZPAM_STREAMER_HIT_PELLETS_6";
+		case 7: return &"ZPAM_STREAMER_HIT_PELLETS_7";
+		case 8: return &"ZPAM_STREAMER_HIT_PELLETS_8";
+	}
+	return pellets; // the shotgun has 8 pellets, just safety
+}
+
+// " to <hit location>", "" if there is none
+hitLocPart(hitLoc)
+{
+	if (isDefined(self.round_report_hitLocTexts[hitLoc]))
+		return localizedMessage(&"ZPAM_ROUND_REPORT_TO", self.round_report_hitLocTexts[hitLoc]);
+	else if (hitLoc != "none")
+		return localizedMessage(&"ZPAM_ROUND_REPORT_TO", hitLoc);
+	return "";
+}
+
+// " (<weapon>)", "" if the weapon is not known
+weaponPart(sMeansOfDeath, sWeapon)
+{
+	weapon = getWeapon(sMeansOfDeath, sWeapon);
+	if (!isDefined(weapon))
+		return "";
+	return localizedMessage(&"ZPAM_ROUND_REPORT_WEAPON", weapon);
 }
 
 getTimeString(time, bombPlanted)
@@ -432,9 +445,9 @@ getTimeString(time, bombPlanted)
 getWeapon(sMeansOfDeath, sWeapon)
 {
 	if (sMeansOfDeath == "MOD_MELEE")
-		return "Bash";
+		return &"ZPAM_ROUND_REPORT_WEAPON_BASH";
 	if (sMeansOfDeath == "MOD_GRENADE_SPLASH")
-		return "Grenade";
+		return &"ZPAM_ROUND_REPORT_WEAPON_GRENADE";
 
 	weaponsTexts["m1carbine_mp"] = "Carbine";
 	weaponsTexts["m1garand_mp"] = "M1 Garand";
@@ -461,16 +474,14 @@ getWeapon(sMeansOfDeath, sWeapon)
 	weaponsTexts["mp44_mp"] = "MP44";
 	weaponsTexts["fg42_mp"] = "FG42";
 	weaponsTexts["kar98k_sniper_mp"] = "Kar98k Scoped";
-	weaponsTexts["colt_mp"] = "Pistol";
-	weaponsTexts["webley_mp"] = "Pistol";
-	weaponsTexts["luger_mp"] = "Pistol";
-	weaponsTexts["TT30_mp"] = "Pistol";
+	weaponsTexts["colt_mp"] = &"ZPAM_WEAPON_SHORT_PISTOL";
+	weaponsTexts["webley_mp"] = &"ZPAM_WEAPON_SHORT_PISTOL";
+	weaponsTexts["luger_mp"] = &"ZPAM_WEAPON_SHORT_PISTOL";
+	weaponsTexts["TT30_mp"] = &"ZPAM_WEAPON_SHORT_PISTOL";
 	weaponsTexts["mg42_bipod_stand_mp"] = "MG";
 	weaponsTexts["30cal_stand_mp"] = "MG";
 
 
 
-	if (isDefined(weaponsTexts[sWeapon]))
-		return weaponsTexts[sWeapon];
-	return "";
+	return weaponsTexts[sWeapon];	// undefined if not known
 }

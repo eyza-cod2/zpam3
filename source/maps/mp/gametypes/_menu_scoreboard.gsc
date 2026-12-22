@@ -304,15 +304,61 @@ addEmptyLine()
 	addLine();
 }
 
+// teamname is a plain string or "@ZPAM_..." string
 addTeamLine(teamname)
 {
 	// 0=hide; 1=show line odd; 2=show line even; 3=show line hightlighted; "string"=show team name
 	self setClientCvarIfChanged("ui_scoreboard_line_"+self.scoreboard.i, teamname);
+	addTeamLineEnd();
+}
+
+// Team line with localized text with parameters p1, p2, ... or an array of them (signature identifies the text, see setClientCvarLocalizedIfChanged)
+// (localized text never equals the numbers, so it's always shown as team name)
+addTeamLineLocalized(signature, text, p1, p2, p3, p4, p5, p6)
+{
+	self setClientCvarLocalizedIfChanged("ui_scoreboard_line_"+self.scoreboard.i, signature, text, p1, p2, p3, p4, p5, p6);
+	addTeamLineEnd();
+}
+
+addTeamLineEnd()
+{
 	addLine();
 
 	// Space after heading (we must skip 2 lines)
 	addEmptyLine();
 	addEmptyLine();
+}
+
+// Heading of team allies / axis: "Allies  (5)" or "<team name>  (5)"
+addTeamHeading(team, customName)
+{
+	color = maps\mp\gametypes\_scoreboard::getTeamColorCode(team);
+
+	name = &"ZPAM_TEAM_AXIS";
+	if (team == "allies")
+		name = &"ZPAM_TEAM_ALLIES";
+	nameSignature = team;
+
+	if (!isDefined(game[team + "_score"]))
+	{
+		addTeamLineLocalized("team|" + color + "|" + nameSignature, &"ZPAM_SCOREBOARD_TEAM", color, name);
+		return;
+	}
+
+	if (customName != "")
+	{
+		nameSignature = "custom|" + customName;
+		name = customName;
+
+		// Matchinfo without team names, game["match_teamX_name"] is in English
+		if (game["scr_matchinfo"] == 1 && customName == game["match_team1_name"])
+			name = &"ZPAM_MATCHINFO_TEAM_1";
+		else if (game["scr_matchinfo"] == 1 && customName == game["match_team2_name"])
+			name = &"ZPAM_MATCHINFO_TEAM_2";
+	}
+
+	score = game[team + "_score"];
+	addTeamLineLocalized("teamscore|" + color + "|" + nameSignature + "|" + score, &"ZPAM_SCOREBOARD_TEAM_SCORE", color, name, score);
 }
 
 addPlayerLine(team, stats)
@@ -479,20 +525,9 @@ generatePlayerList(toggle)
 			}
 		}
 
-		// Generate team names
-		if (!isDefined(game["allies_score"]))
-			teamname["allies"] = maps\mp\gametypes\_scoreboard::getTeamColorCode("allies") + "Allies";
-		else if (teamname_allies != "")
-			teamname["allies"] = maps\mp\gametypes\_scoreboard::getTeamColorCode("allies") + teamname_allies+"  ("+game["allies_score"]+")";
-		else
-			teamname["allies"] = maps\mp\gametypes\_scoreboard::getTeamColorCode("allies") + "Allies  ("+game["allies_score"]+")";
-
-		if (!isDefined(game["axis_score"]))
-			teamname["axis"] = maps\mp\gametypes\_scoreboard::getTeamColorCode("axis") + "Axis";
-		else if (teamname_axis != "")
-			teamname["axis"] = maps\mp\gametypes\_scoreboard::getTeamColorCode("axis") + teamname_axis+"  ("+game["axis_score"]+")";
-		else
-			teamname["axis"] = maps\mp\gametypes\_scoreboard::getTeamColorCode("axis") + "Axis  ("+game["axis_score"]+")";
+		// Team names
+		teamname["allies"] = teamname_allies;
+		teamname["axis"] = teamname_axis;
 
 		// Swap teams according to score
 		team1 = "allies";
@@ -504,12 +539,12 @@ generatePlayerList(toggle)
 		}
 
 		// Fill allies and axis team
-		addTeamLine(teamname[team1]);
+		self addTeamHeading(team1, teamname[team1]);
 		for(p = teamplayers[team1].size-1; p >= 0; p--)
 		{
 			self addPlayerLine(team1, teamplayers[team1][p]);
 		}
-		addTeamLine(teamname[team2]);
+		self addTeamHeading(team2, teamname[team2]);
 		for(p = teamplayers[team2].size-1; p >= 0; p--)
 		{
 			self addPlayerLine(team2, teamplayers[team2][p]);
@@ -518,7 +553,7 @@ generatePlayerList(toggle)
 		// Spectator
 		if (teamplayers["spectator"].size > 0)
 		{
-			addTeamLine("Spectators");
+			addTeamLine("@ZPAM_TEAM_SPECTATORS");
 			for(p = teamplayers["spectator"].size-1; p >= 0; p--)
 			{
 				self addPlayerLine("spectator", teamplayers["spectator"][p]);
@@ -528,7 +563,7 @@ generatePlayerList(toggle)
 		// None
 		if (teamplayers["none"].size > 0)
 		{
-			addTeamLine("None team");
+			addTeamLine("@ZPAM_SCOREBOARD_TEAM_NONE");
 			for(p = teamplayers["none"].size-1; p >= 0; p--)
 			{
 				self addPlayerLine("none", teamplayers["none"][p]);
@@ -638,17 +673,18 @@ generatePlayerList(toggle)
 		}
 
 
-		toptext = "";
-		if (topplayer != "")
-			toptext = "^7Top player:        ^7" + topplayer + "\n^7";
-		if (topplanter != "")
-			toptext += "^7Bomb expert:      ^7" + topplanter + "\n^7";
-		if (topgrenader != "")
-			toptext += "^7Grenade expert:   ^7" + topgrenader;
+		// Top players - a translated line with the name for each one found
+		top = [];
+		if (topplayer != "")	top[top.size] = localizedMessage(&"ZPAM_SCOREBOARD_TOP_PLAYER", topplayer);
+		if (topplanter != "")	top[top.size] = localizedMessage(&"ZPAM_SCOREBOARD_BOMB_EXPERT", topplanter);
+		if (topgrenader != "")	top[top.size] = localizedMessage(&"ZPAM_SCOREBOARD_GRENADE_EXPERT", topgrenader);
 
 		addEmptyLine();
 		addEmptyLine();
-		addTeamLine(toptext);
+		if (top.size == 0)
+			addTeamLine("");
+		else
+			addTeamLineLocalized("top|" + topplayer + "|" + topplanter + "|" + topgrenader, &"ZPAM_SCOREBOARD_TOP_PLAYERS", top);
 
 
 		// Fill empty lines

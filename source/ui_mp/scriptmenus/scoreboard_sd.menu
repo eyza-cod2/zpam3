@@ -133,7 +133,7 @@
 			rect			11 380 380 15
 			type			ITEM_TYPE_BUTTON
 			forecolor		1 1 1 1
-			text			"^7@7[Enter]^7 Take Screenshot"
+			text			"@ZPAM_SCOREBOARD_TAKE_SCREENSHOT"
 			textfont		UI_FONT_NORMAL
 			textscale		0.23
 			textalign		ITEM_ALIGN_LEFT

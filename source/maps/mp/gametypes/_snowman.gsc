@@ -590,7 +590,7 @@ throwHit(spot, player, point, dir)
 	if (player.health <= level.snowman_throwDamage)
 	{
 		player.snowman_kill = true;
-		iprintln(player.name + "^7 was knocked out by the snowman and became one");
+		iprintln(&"ZPAM_SNOWMAN_KNOCKED_OUT", player);
 		// Ready-up handles (and respawns) only the players who killed themselves, see _readyup::onPlayerKilling
 		means = "MOD_SUICIDE";
 	}

@@ -7,8 +7,8 @@ init()
 
 	if(game["firstInit"])
 	{
-		precacheString2("STRING_STREAMERSYSTEM_PRESS_ATTACT_TO_ENABLE", &"Press ^3[{+attack}]^7 to open streamer menu");
-		precacheString2("STRING_STREAMERSYSTEM_PRESS_ESC_WARNING", &"Press ^3[ESC]^7 to close streamer menu\n(binds are not working when streamer menu is opened)");
+		precacheString2("STRING_STREAMERSYSTEM_PRESS_ATTACT_TO_ENABLE", &"ZPAM_STREAMER_PRESS_ATTACK_TO_OPEN");
+		precacheString2("STRING_STREAMERSYSTEM_PRESS_ESC_WARNING", &"ZPAM_STREAMER_PRESS_ESC_WARNING");
 	}
 
 	if (!isDefined(game["streamerSystem_scoreProgress"]))
@@ -329,24 +329,23 @@ settingsChangedForPlayer(what) // "", auto, xray, damage
 	self notify("streamer_settingsChangedForPlayer");
 	self endon("streamer_settingsChangedForPlayer");
 
-	settingsStatus = "";
-	if (self.pers["streamerSystem_keysVisible"] || what == "auto")
-	{
-		if (level.streamerSystem_auto_turnedOn)		settingsStatus += "Auto-spectator: ^2ON    ^7";
-		else						settingsStatus += "Auto-spectator: ^1OFF   ^7";
-	}
-	if (self.pers["streamerSystem_keysVisible"] || what == "xray")
-	{
-		if (self.pers["streamerSystem_XRAY"])		settingsStatus += "XRAY: ^2ON    ^7";
-		else						settingsStatus += "XRAY: ^1OFF   ^7";
-	}
-	if (self.pers["streamerSystem_keysVisible"] || what == "damage")
-	{
-		if (self.pers["streamerSystem_damageInfo"])	settingsStatus += "Hits: ^2ON    ^7";
-		else						settingsStatus += "Hits: ^1OFF   ^7";
-	}
+	autoStatus = &"ZPAM_STREAMER_SETTING_OFF";	autoCache = "0";
+	xrayStatus = &"ZPAM_STREAMER_SETTING_OFF";	xrayCache = "0";
+	hitsStatus = &"ZPAM_STREAMER_SETTING_OFF";	hitsCache = "0";
+	if (level.streamerSystem_auto_turnedOn)		{ autoStatus = &"ZPAM_STREAMER_SETTING_ON"; autoCache = "1"; }
+	if (self.pers["streamerSystem_XRAY"])		{ xrayStatus = &"ZPAM_STREAMER_SETTING_ON"; xrayCache = "1"; }
+	if (self.pers["streamerSystem_damageInfo"])	{ hitsStatus = &"ZPAM_STREAMER_SETTING_ON"; hitsCache = "1"; }
 
-	self setClientCvarIfChanged("ui_streamersystem_settings", settingsStatus);
+	if (self.pers["streamerSystem_keysVisible"])
+		self setClientCvarLocalizedIfChanged("ui_streamersystem_settings", "&settings_all|" + autoCache + xrayCache + hitsCache, &"ZPAM_STREAMER_SETTINGS_ALL", autoStatus, xrayStatus, hitsStatus);
+	else if (what == "auto")
+		self setClientCvarLocalizedIfChanged("ui_streamersystem_settings", "&settings_auto|" + autoCache, &"ZPAM_STREAMER_SETTINGS_AUTO", autoStatus);
+	else if (what == "xray")
+		self setClientCvarLocalizedIfChanged("ui_streamersystem_settings", "&settings_xray|" + xrayCache, &"ZPAM_STREAMER_SETTINGS_XRAY", xrayStatus);
+	else if (what == "damage")
+		self setClientCvarLocalizedIfChanged("ui_streamersystem_settings", "&settings_hits|" + hitsCache, &"ZPAM_STREAMER_SETTINGS_HITS", hitsStatus);
+	else
+		self setClientCvarIfChanged("ui_streamersystem_settings", "");
 
 	if (self.pers["streamerSystem_keysVisible"] == false && (what == "auto" || what == "xray" || what == "damage"))
 	{
@@ -493,8 +492,9 @@ HUD_PlayerBoxes_Loop()
 		// Server name
 		heading = getCvar("sv_hostname");
 		if (game["match_totaltime_text"] != "")
-			heading += "  |  " + "Match time:   " + game["match_totaltime_text"];
-		self setClientCvarIfChanged("ui_streamersystem_heading", heading); // server name
+			self setClientCvarLocalizedIfChanged("ui_streamersystem_heading", "&heading|" + heading + "|" + game["match_totaltime_text"], &"ZPAM_STREAMER_HEADING_MATCH_TIME", heading, game["match_totaltime_text"]);
+		else
+			self setClientCvarIfChanged("ui_streamersystem_heading", heading); // server name
 
 
 
@@ -644,9 +644,9 @@ HUD_PlayerBoxes_Loop()
 				{
 					message1 = removeColorsFromString(players[i].name);
 					if (level.bombplanted)
-						message2 = "^1is defusing the bomb"; // red
+						message2 = "@ZPAM_STREAMER_BOMB_DEFUSING"; // red
 					else
-						message2 = "^3is planting the bomb"; // yellow
+						message2 = "@ZPAM_STREAMER_BOMB_PLANTING"; // yellow
 					break;
 				}
 			}
@@ -677,7 +677,7 @@ HUD_PlayerBoxes_Loop()
 
 			if (isDefined(playerMaxKills) && playerMaxKills.pers["round_kills"] >= 4)
 			{
-				self iprintlnbold(playerMaxKills.name + "^7 with ^2" + playerMaxKills.pers["round_kills"] + "^7 kills in this round!");
+				self iprintlnbold(&"ZPAM_STREAMER_ROUND_KILLS", playerMaxKills, playerMaxKills.pers["round_kills"]);
 			}
 
 			round_kills_printed = true;
@@ -715,7 +715,7 @@ followPlayerByNum(num)
 		//	self iprintln("^3Player " + num + " is not alive");
 	}
 	else
-		self iprintln("^3Player " + num + " does not exists");
+		self iprintln(&"ZPAM_STREAMER_PLAYER_NOT_EXISTS", num);
 }
 
 
@@ -789,23 +789,16 @@ fill_box(index, barSide, teamname, player)
 	// Weapon names
 	weapon1 = player getweaponslotweapon("primary");
     	weapon2 = player getweaponslotweapon("primaryb");
-	weapon1 = maps\mp\gametypes\_weapons::getWeaponName2(weapon1);
-	weapon2 = maps\mp\gametypes\_weapons::getWeaponName2(weapon2);
-	weapon_text = "";
+	showWeapons = false;
+	showWeapon2 = weapon2 != "none" && !maps\mp\gametypes\_weapons::isPistol(weapon2);
+	stats = undefined;
 	if (inStatsMode)
 	{
 		stats = player maps\mp\gametypes\_menu_scoreboard::getPlayerStats();
-		if (isDefined(stats))
-		{
-			weapon_text = "Assists: " + stats["assists"] + "   Plants: " + stats["plants"] + "   Defuses: " + stats["defuses"];
-		}
 	}
 	else if (player.health > 0)
 	{
-		if (weapon2 == "none" || weapon2 == "Pistol")
-			weapon_text = weapon1;
-		else
-			weapon_text = weapon1 + " | " + weapon2;
+		showWeapons = true;
 	}
 
 
@@ -870,10 +863,20 @@ fill_box(index, barSide, teamname, player)
 	self setClientCvarIfChanged("ui_streamersystem_team"+teamNum+"_player"+index+"_health",		health);
 	self setClientCvarIfChanged("ui_streamersystem_team"+teamNum+"_player"+index+"_name",		name);
 	self setClientCvarIfChanged("ui_streamersystem_team"+teamNum+"_player"+index+"_score",		player.score + " / " + player.deaths);
-	self setClientCvarIfChanged("ui_streamersystem_team"+teamNum+"_player"+index+"_weapon",		weapon_text);
+	if (isDefined(stats))
+		self setClientCvarLocalizedIfChanged("ui_streamersystem_team"+teamNum+"_player"+index+"_weapon", "&stats|" + stats["assists"] + "|" + stats["plants"] + "|" + stats["defuses"], &"ZPAM_STREAMER_PLAYER_STATS", stats["assists"], stats["plants"], stats["defuses"]);
+	else if (showWeapons && showWeapon2) // weapon names may be localized (Scope, Shotgun, ...)
+		self setClientCvarLocalizedIfChanged("ui_streamersystem_team"+teamNum+"_player"+index+"_weapon", "&weapons|" + weapon1 + "|" + weapon2, &"ZPAM_STREAMER_WEAPON_TWO", maps\mp\gametypes\_weapons::getWeaponName2(weapon1), maps\mp\gametypes\_weapons::getWeaponName2(weapon2));
+	else if (showWeapons)
+		self setClientCvarLocalizedIfChanged("ui_streamersystem_team"+teamNum+"_player"+index+"_weapon", "&weapons|" + weapon1, &"ZPAM_STREAMER_WEAPON_ONE", maps\mp\gametypes\_weapons::getWeaponName2(weapon1));
+	else
+		self setClientCvarIfChanged("ui_streamersystem_team"+teamNum+"_player"+index+"_weapon",		"");
 	self setClientCvarIfChanged("ui_streamersystem_team"+teamNum+"_player"+index+"_round_kills",	kills_added);
 	self setClientCvarIfChanged("ui_streamersystem_team"+teamNum+"_player"+index+"_icons",		icons);
 }
+
+
+
 
 
 unfill_box(index, barSide)

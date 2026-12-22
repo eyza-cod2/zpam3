@@ -2,8 +2,8 @@
 
 Load()
 {
-	game["rules_leagueString"] = &"Deathmatch - Warmup";
-	game["rules_formatString"] = &"Unlimited time"; // default
+	game["rules_leagueString"] = &"ZPAM_GAMETYPE_DM_WARMUP";
+	game["rules_formatString"] = &"ZPAM_RULES_FORMAT_UNLIMITED"; // default
 
 	game["ruleCvars"] = GetCvars(game["ruleCvars"]);
 }

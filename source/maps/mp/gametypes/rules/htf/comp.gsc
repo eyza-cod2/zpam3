@@ -2,8 +2,8 @@
 
 Load()
 {
-	game["rules_leagueString"] = &"Hold the Flag";
-	game["rules_formatString"] = &"15 min"; // default
+	game["rules_leagueString"] = &"ZPAM_GAMETYPE_HTF";
+	game["rules_formatString"] = &"ZPAM_RULES_FORMAT_15MIN"; // default
 
 	game["ruleCvars"] = GetCvars(game["ruleCvars"]);
 }

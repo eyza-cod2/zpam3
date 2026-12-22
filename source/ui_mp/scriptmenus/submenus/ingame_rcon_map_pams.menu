@@ -1,8 +1,8 @@
 
 
-ITEM_MAP_OPTIONS_HEADING(3 0, 0.245, "PAM Mode:")
-ITEM_MAP_OPTIONS_HEADING(3 14, 0.20, "score mode:")
-ITEM_MAP_OPTIONS_HEADING(3 30, 0.20, "options:")
+ITEM_MAP_OPTIONS_HEADING(3 0, 0.245, "@ZPAM_RCON_MAP_HEADING_PAM_MODE")
+ITEM_MAP_OPTIONS_HEADING(3 14, 0.20, "@ZPAM_RCON_MAP_HEADING_SCORE_MODE")
+ITEM_MAP_OPTIONS_HEADING(3 30, 0.20, "@ZPAM_RCON_MAP_HEADING_OPTIONS")
 
 
 // SD
@@ -76,7 +76,7 @@ ITEM_GAMETYPE_ONDVAR(177 16, 30 15, "mr15",		"ui_rcon_map_pam_re_gamesettings", 
 ITEM_GAMETYPE_ONDVAR(212 16, 46 15, "20 rounds",	"ui_rcon_map_pam_re_gamesettings", "20rounds", 	exec "openscriptmenu ingame rcon_map_pam_20rounds")
 
 // Strat
-ITEM_GAMETYPE_ONDVAR(86 0, 0 15, "- ignored -",	"ui_rcon_map_pam_strat", "start", 	;)
+ITEM_GAMETYPE_ONDVAR(86 0, 0 15, "@ZPAM_RCON_MAP_PAM_IGNORED",	"ui_rcon_map_pam_strat", "start", 	;)
 
 
 

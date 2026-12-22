@@ -11,9 +11,9 @@ init()
 
 	if(game["firstInit"])
 	{
-		precacheString2("STRING_TIMEOUT", &"Time-out");
-		precacheString2("STRING_GOING_TO_TIMEOUT", &"Going to Time-out");
-		precacheString2("STRING_GOING_TO_TIMEOUT_IN", &"Going to Time-out in");
+		precacheString2("STRING_TIMEOUT", &"ZPAM_TIMEOUT");
+		precacheString2("STRING_GOING_TO_TIMEOUT", &"ZPAM_GOING_TO_TIMEOUT");
+		precacheString2("STRING_GOING_TO_TIMEOUT_IN", &"ZPAM_GOING_TO_TIMEOUT_IN");
 
 
 		game["timeout_called_team"] = "";
@@ -105,14 +105,6 @@ onMenuResponse(menu, response)
 }
 
 
-getTeamName(team)
-{
-	if (team == "allies") return "Allies";
-	if (team == "axis") return "Axis";
-	return team;
-}
-
-
 callTimeout()
 {
 
@@ -125,14 +117,15 @@ callTimeout()
 	{
 		game["timeout_called_team"] = self.pers["team"];
 
-		iprintln(self.name + " ^7called a time-out for team " + getTeamName(self.pers["team"]));
+		if (self.pers["team"] == "allies")	iprintln(&"ZPAM_TIMEOUT_CALLED_ALLIES", self);
+		else					iprintln(&"ZPAM_TIMEOUT_CALLED_AXIS", self);
 
 		if (level.gametype == "sd" || level.gametype == "re")
 		{
-			if (level.in_timeout)
-				iprintln("Going to time-out mode now.");
-			else if(game["do_timeout"])
-				iprintln("Going to time-out mode in the next round.");
+			if (action == "run_now")
+				iprintln(&"ZPAM_TIMEOUT_GOING_NOW");
+			else if (action == "run_next_round")
+				iprintln(&"ZPAM_TIMEOUT_GOING_NEXT_ROUND");
 		}
 
 		logPrint("TO_CALL;" + self.pers["team"] + ";" + self.name + "\n");
@@ -172,7 +165,8 @@ callTimeout()
 
 		Cancel();
 
-		iprintln(self.name + " ^7canceled time-out for team " + getTeamName(self.pers["team"]));
+		if (self.pers["team"] == "allies")	iprintln(&"ZPAM_TIMEOUT_CANCELED_ALLIES", self);
+		else					iprintln(&"ZPAM_TIMEOUT_CANCELED_AXIS", self);
 
 		logPrint("TO_CANCEL;" + self.pers["team"] + ";" + self.name + "\n");
 	}
@@ -206,14 +200,14 @@ Validate_Timeout(print)
 	// Only for Allies and Axis
 	if (self.pers["team"] != "axis" && self.pers["team"] != "allies")
 	{
-		if (print) { self iprintln("Time-out can be called only for Allies or Axis"); return "notallowed"; }
+		if (print) { self iprintln(&"ZPAM_TIMEOUT_ONLY_ALLIES_AXIS"); return "notallowed"; }
 		else return 0; // 0 - invisible
 	}
 
 	// We are in timeout
 	if (level.in_timeout == true)
 	{
-		if (print) { self iprintln("Already in time-out"); return "notallowed"; }
+		if (print) { self iprintln(&"ZPAM_TIMEOUT_ALREADY_IN"); return "notallowed"; }
 		else return 4; // In timeout (disabled)
 	}
 
@@ -223,28 +217,28 @@ Validate_Timeout(print)
 		// Is is supported game type
 		if (!(level.gametype == "sd" || level.gametype == "ctf" || level.gametype == "tdm" || level.gametype == "dm" || level.gametype == "hq" || level.gametype == "htf" || level.gametype == "re"))
 		{
-			if (print) { self iprintln("Time-out is not supported in this gametype"); return "notallowed"; }
+			if (print) { self iprintln(&"ZPAM_TIMEOUT_NOT_SUPPORTED_GAMETYPE"); return "notallowed"; }
 			else return 0; // Invisible
 		}
 
 		// Is allowed by rules?
 		if(level.scr_timeouts < 1)
 		{
-			if (print) { self iprintln("Time-out is not supported by the rules"); return "notallowed"; }
+			if (print) { self iprintln(&"ZPAM_TIMEOUT_NOT_SUPPORTED_RULES"); return "notallowed"; }
 			else return 0; // Invisible
 		}
 
 		// If is readyup
 		if (level.in_readyup)
 		{
-			if (print) { self iprintln("Time-out can not be called in Ready-Up mode"); return "notallowed"; }
+			if (print) { self iprintln(&"ZPAM_TIMEOUT_NOT_IN_READYUP"); return "notallowed"; }
 			else return 2; // Call timeout (disabled)
 		}
 
 		// If is bash mode
 		if (level.in_bash)
 		{
-			if (print) { self iprintln("Time-out can not be called in pistol bash"); return "notallowed"; }
+			if (print) { self iprintln(&"ZPAM_TIMEOUT_NOT_IN_BASH"); return "notallowed"; }
 			else return 2; // Call timeout (disabled)
 		}
 
@@ -253,13 +247,13 @@ Validate_Timeout(print)
 		{
 			if (game[self.pers["team"] + "_called_timeouts_half"] >= level.scr_timeouts_half)
 			{
-				if (print) { self iprintln("No more time-outs permitted for "+getTeamName(self.pers["team"])+" in this half"); return "notallowed"; }
+				if (print) { if (self.pers["team"] == "allies") self iprintln(&"ZPAM_TIMEOUT_NO_MORE_HALF_ALLIES"); else self iprintln(&"ZPAM_TIMEOUT_NO_MORE_HALF_AXIS"); return "notallowed"; }
 				else return 2; // Call timeout (disabled)
 			}
 		}
 		else
 		{
-			if (print) { self iprintln("No more time-outs permitted for "+getTeamName(self.pers["team"])); return "notallowed"; }
+			if (print) { if (self.pers["team"] == "allies") self iprintln(&"ZPAM_TIMEOUT_NO_MORE_ALLIES"); else self iprintln(&"ZPAM_TIMEOUT_NO_MORE_AXIS"); return "notallowed"; }
 			else return 2; // Call timeout (disabled)
 		}
 
@@ -278,14 +272,14 @@ Validate_Timeout(print)
 			// Last half round
 			if (level.halfround > 0 && !game["is_halftime"] && game["round"] >= level.halfround)
 			{
-				if (print) { self iprintln("Time-out can not be called before half-time"); return "notallowed"; }
+				if (print) { self iprintln(&"ZPAM_TIMEOUT_NOT_BEFORE_HALFTIME"); return "notallowed"; }
 				else return 2; // Call timeout (disabled)
 			}
 
 			// Last match round
 			if (level.matchround > 0 && game["is_halftime"] && game["round"] >= level.matchround)
 			{
-				if (print) { self iprintln("Time-out can not be called in last round"); return "notallowed"; }
+				if (print) { self iprintln(&"ZPAM_TIMEOUT_NOT_IN_LAST_ROUND"); return "notallowed"; }
 				else return 2; // Call timeout (disabled)
 			}
 
@@ -306,7 +300,7 @@ Validate_Timeout(print)
 			}
 			if (level.mapended)
 			{
-				if (print) { self iprintln("Time-out can not be called"); return "notallowed"; }
+				if (print) { self iprintln(&"ZPAM_TIMEOUT_CAN_NOT_BE_CALLED"); return "notallowed"; }
 				else return 2; // Call timeout (disabled)
 			}
 
@@ -322,13 +316,13 @@ Validate_Timeout(print)
 	// Timeout was already called, so check if i can cancel it
 	else if (game["timeout_called_team"] == self.pers["team"])
 	{
-		if (print) { /*iprintln(self.name + " ^7canceled time-out for " + getTeamName(self.pers["team"]));*/ return "cancel"; }
+		if (print) { return "cancel"; }
 		else return 5; // Cancel timeout
 	}
 
 	// Timeout called, but we are not able to cancel it
 	else {
-		if (print) { self iprintln("Time-out already called."); return "notallowed"; }
+		if (print) { self iprintln(&"ZPAM_TIMEOUT_ALREADY_CALLED"); return "notallowed"; }
 		else return 3; // Timeout called (disabled)
 	}
 
@@ -418,17 +412,15 @@ Update_Player_HUD_Cvar()
 
 
 
+	// Text of the button "4. Call timeout (2)" with the time-outs left in this half
 	if (number == 1 && (self.pers["team"] == "axis" || self.pers["team"] == "allies"))
 	{
+		left = 0;
 		if (game[self.pers["team"] + "_called_timeouts"] < level.scr_timeouts)
-			str = "(" + (level.scr_timeouts_half - game[self.pers["team"] + "_called_timeouts_half"]) + ")";
-		else
-			str = "(0)";
+			left = level.scr_timeouts_half - game[self.pers["team"] + "_called_timeouts_half"];
 
-		self setClientCvarIfChanged("ui_timeout_info", str);
+		self setClientCvarLocalizedIfChanged("ui_timeout_call", "call " + left, &"ZPAM_INGAME_4_TIMEOUT_CALL_LEFT", left);
 	}
-	else
-		self setClientCvarIfChanged("ui_timeout_info", "");
 }
 
 

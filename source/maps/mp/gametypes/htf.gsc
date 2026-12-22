@@ -116,7 +116,7 @@ precache()
 	precacheString(&"PLATFORM_PRESS_TO_SPAWN");
 
 	// HUD: Strattime
-	precacheString2("STRING_STRAT_TIME", &"Strat Time");
+	precacheString2("STRING_STRAT_TIME", &"ZPAM_STRAT_TIME");
 }
 
 
@@ -246,7 +246,7 @@ onStartGameType()
 
 				if (allies > 0 && axis > 0)
 				{
-					iprintln("Match is starting");
+					iprintln(&"ZPAM_MATCH_IS_STARTING");
 
 					wait level.fps_multiplier * 8;
 
@@ -1585,19 +1585,6 @@ playSoundOnPlayers(sound, team, streamersound)
 }
 
 
-printOnTeam(text, team)
-{
-	//PAM
-	text = self.name + text;
-
-	players = getentarray("player", "classname");
-	for(i = 0; i < players.size; i++)
-	{
-		if((isdefined(players[i].pers["team"])) && (players[i].pers["team"] == team))
-			players[i] iprintln(text);
-	}
-}
-
 
 
 
@@ -2140,50 +2127,53 @@ serverInfo()
 {
 	waittillframeend; // wait untill all other server change functions are processed
 
-	title = "";
-	value = "";
+	// Labels and values are localized texts, first 3 lines are set here (parameter "" if the line is not used)
+	title = [];
+	value = [];
+	valueText = &"ZPAM_SERVERINFO_HTF_VALUES";
 
-
+	if (!level.halftime_enabled)	title[0] = &"ZPAM_SERVERINFO_LINE_TIME_LIMIT";
+	else				title[0] = &"ZPAM_SERVERINFO_LINE_TIME_LIMIT_HALF";
 	if (level.timelimit > 0)
 	{
-		if (!level.halftime_enabled)	title +="Time limit:\n";
-		else				title +="Time limit per half:\n";
-		value += plural_s(level.timelimit, "minute") + "\n";
+		value[0] = level.timelimit; // minutes
+		valueText = &"ZPAM_SERVERINFO_HTF_VALUES_TIME";
 	}
 	else
 	{
-		title +="Time limit\n";
-		value += "-" + "\n";
+		title[0] = &"ZPAM_SERVERINFO_LINE_TIME_LIMIT";
+		value[0] = "-\n";
 	}
 
 
 	// There is no halftime
 	if (!level.halftime_enabled)
 	{
-		title +="Score limit:\n";
-		if (level.scorelimit != 0)	value += level.scorelimit + " points\n";
-		else				value += "-" + "\n";
+		title[1] = &"ZPAM_SERVERINFO_LINE_SCORE_LIMIT";
+		if (level.scorelimit != 0)	value[1] = level.scorelimit + "\n";
+		else				value[1] = "-\n";
+
+		title[2] = "";
+		value[2] = "";
 	}
 	else
 	{
-		title +="Score limit 1st half:\n";
-		if (level.halfscore != 0) 	value += level.halfscore + " points\n";
-		else				value += "-" + "\n";
+		title[1] = &"ZPAM_SERVERINFO_LINE_SCORE_LIMIT_1ST";
+		if (level.halfscore != 0) 	value[1] = level.halfscore + "\n";
+		else				value[1] = "-\n";
 
-		title +="Score limit 2nd half:\n";
-		if (level.scorelimit != 0)	value += level.scorelimit + " points\n";
-		else				value += "-" + "\n";
+		title[2] = &"ZPAM_SERVERINFO_LINE_SCORE_LIMIT_2ND";
+		if (level.scorelimit != 0)	value[2] = level.scorelimit + "\n";
+		else				value[2] = "-\n";
 	}
 
 
-	title += "Strat time:\n";
-	value += plural_s(level.strat_time, "second") + "\n";
+	value[3] = level.strat_time; // seconds
+	value[4] = level.respawndelay; // seconds
 
-	title +="Respawn delay:\n";
-	value += plural_s(level.respawndelay, "second") + "\n";
+	signature = "htf;" + level.timelimit + ";" + level.halftime_enabled + ";" + level.halfscore + ";" + level.scorelimit + ";" +
+		level.strat_time + ";" + level.respawndelay;
 
-
-
-	level.serverinfo_left1 = title;
-	level.serverinfo_left2 = value;
+	titleText = &"ZPAM_SERVERINFO_HTF_LABELS";
+	maps\mp\gametypes\_menu_serverinfo::setGametypeServerInfo(titleText, title, valueText, value, signature);
 }

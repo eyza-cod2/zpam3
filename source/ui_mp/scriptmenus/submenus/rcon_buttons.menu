@@ -31,7 +31,7 @@ itemDef \
   rect				0 0 120 24 0 0 \
   origin			xy \
   type        ITEM_TYPE_BUTTON \
-  text				"RCON: @7not logged" \
+  text				"@ZPAM_RCON_STATUS_NOT_LOGGED" \
   textscale		0.28 \
   textaligny	20 \
   textstyle		ITEM_TEXTSTYLE_SHADOWED \
@@ -52,7 +52,7 @@ itemDef \
 itemDef \
 { \
   origin			xy \
-  text				"RCON: ^2logged in" \
+  text				"@ZPAM_RCON_STATUS_LOGGED_IN" \
   textscale		0.28 \
   textaligny	20 \
   textstyle		ITEM_TEXTSTYLE_SHADOWED \
@@ -64,8 +64,8 @@ itemDef \
 
 
 ITEM_RCON_STATUS	(60 277)
-ITEM_RCON_BUTTON 	(60 300, "RCON - Change Map", ;, 		open rcon_map;)
-ITEM_RCON_BUTTON 	(60 318, "RCON - Settings", ;, 			open rcon_settings;)
-ITEM_RCON_BUTTON 	(60 336, "RCON - Kick Player", ;, 		open rcon_kick;)
-ITEM_RCON_BUTTON 	(60 354, "PAM Modes", ;, 			open pammodes;)
-ITEM_RCON_BUTTON 	(60 372, "About PAM", ;, 			open aboutpam;)
+ITEM_RCON_BUTTON 	(60 300, "@ZPAM_RCON_BUTTON_CHANGE_MAP", ;, 		open rcon_map;)
+ITEM_RCON_BUTTON 	(60 318, "@ZPAM_RCON_BUTTON_SETTINGS", ;, 			open rcon_settings;)
+ITEM_RCON_BUTTON 	(60 336, "@ZPAM_RCON_BUTTON_KICK_PLAYER", ;, 		open rcon_kick;)
+ITEM_RCON_BUTTON 	(60 354, "@ZPAM_RCON_BUTTON_PAM_MODES", ;, 			open pammodes;)
+ITEM_RCON_BUTTON 	(60 372, "@ZPAM_RCON_BUTTON_ABOUT_PAM", ;, 			open aboutpam;)

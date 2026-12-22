@@ -44,22 +44,20 @@
 		ITEM_TEXT_HEADING("@MENU_OPTIONS")
 
 
-		ITEM_BUTTON_ONDVAR		(ORIGIN_CHOICE1, "1. Change Weapon", 		"ui_allow_weaponchange", showDvar{"1"}, ;, scriptMenuResponse "changeweapon")
-		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE1, "1. Change Weapon", 		"ui_allow_weaponchange", hideDvar{"1"}, ;)
-		ITEM_BUTTON_ONDVAR		(ORIGIN_CHOICE2, "2. Change Team", 		"ui_allow_changeteam", showDvar{"1"}, ;, scriptMenuResponse "changeteam")
-		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE2, "2. Change Team", 		"ui_allow_changeteam", hideDvar{"1"}, ;)
-		ITEM_BUTTON_ONDVAR		(ORIGIN_CHOICE3, "3. Call Vote", 		"ui_allowvote", showDvar{"1"}, ;, scriptMenuResponse "callvote")
-		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE3, "3. Call Vote", 		"ui_allowvote", hideDvar{"1"}, ;)
+		ITEM_BUTTON_ONDVAR		(ORIGIN_CHOICE1, "@ZPAM_INGAME_1_CHANGE_WEAPON", 		"ui_allow_weaponchange", showDvar{"1"}, ;, scriptMenuResponse "changeweapon")
+		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE1, "@ZPAM_INGAME_1_CHANGE_WEAPON", 		"ui_allow_weaponchange", hideDvar{"1"}, ;)
+		ITEM_BUTTON_ONDVAR		(ORIGIN_CHOICE2, "@ZPAM_INGAME_2_CHANGE_TEAM", 		"ui_allow_changeteam", showDvar{"1"}, ;, scriptMenuResponse "changeteam")
+		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE2, "@ZPAM_INGAME_2_CHANGE_TEAM", 		"ui_allow_changeteam", hideDvar{"1"}, ;)
+		ITEM_BUTTON_ONDVAR		(ORIGIN_CHOICE3, "@ZPAM_INGAME_3_CALL_VOTE", 		"ui_allowvote", showDvar{"1"}, ;, scriptMenuResponse "callvote")
+		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE3, "@ZPAM_INGAME_3_CALL_VOTE", 		"ui_allowvote", hideDvar{"1"}, ;)
 
-		ITEM_DVAR("ui_timeout_info", 158, 175, GLOBAL_TEXT_SIZE, ITEM_ALIGN_LEFT, GLOBAL_UNFOCUSED_COLOR)
-
-		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE4, "4. Call timeout",		"ui_allow_timeout", showDvar { "0" }, ;) // Disabled
-		ITEM_BUTTON_ONDVAR		(ORIGIN_CHOICE4, "4. Call timeout",		"ui_allow_timeout", showDvar { "1" }, ;, scriptMenuResponse "timeout"; CLOSE_ALL;) // Enabled
-		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE4, "4. Call timeout",		"ui_allow_timeout", showDvar { "2" }, ;) // Disabled
-		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE4, "4. Timeout called",		"ui_allow_timeout", showDvar { "3" }, ;) // Already called
-		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE4, "4. Already in timeout",	"ui_allow_timeout", showDvar { "4" }, ;) // In timeout
-		ITEM_BUTTON_ONDVAR		(ORIGIN_CHOICE4, "4. Cancel timeout",		"ui_allow_timeout", showDvar { "5" }, ;, scriptMenuResponse "timeout"; CLOSE_ALL;) // Cancel timeout
-		ITEM_BUTTON 			(ORIGIN_CHOICE5, "5. Leave Game", ;, CLOSE_ALL; open leavegame;)
+		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE4, "@ZPAM_INGAME_4_TIMEOUT_CALL",		"ui_allow_timeout", showDvar { "0" }, ;) // Disabled
+		ITEM_BUTTON_DVAR_ONDVAR	(ORIGIN_CHOICE4, "ui_timeout_call",			"ui_allow_timeout", showDvar { "1" }, ;, scriptMenuResponse "timeout"; CLOSE_ALL;) // Enabled, with the time-outs left
+		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE4, "@ZPAM_INGAME_4_TIMEOUT_CALL",		"ui_allow_timeout", showDvar { "2" }, ;) // Disabled
+		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE4, "@ZPAM_INGAME_4_TIMEOUT_CALLED",		"ui_allow_timeout", showDvar { "3" }, ;) // Already called
+		ITEM_BUTTON_ONDVAR_DISABLED	(ORIGIN_CHOICE4, "@ZPAM_INGAME_4_TIMEOUT_ALREADY",	"ui_allow_timeout", showDvar { "4" }, ;) // In timeout
+		ITEM_BUTTON_ONDVAR		(ORIGIN_CHOICE4, "@ZPAM_INGAME_4_TIMEOUT_CANCEL",		"ui_allow_timeout", showDvar { "5" }, ;, scriptMenuResponse "timeout"; CLOSE_ALL;) // Cancel timeout
+		ITEM_BUTTON 			(ORIGIN_CHOICE5, "@ZPAM_INGAME_5_LEAVE_GAME", ;, CLOSE_ALL; open leavegame;)
 
 		ITEM_BUTTON_ONDVAR		(ORIGIN_CHOICE7, "^1Debug", "debug", showDvar{"1"}, ;, scriptMenuResponse "debug")
 
@@ -68,13 +66,13 @@
 		#include "ui_mp/scriptmenus/submenus/rcon_buttons.menu"
 
 		// Close
-		ITEM_BAR_BOTTOM_BUTTON("^7@7[ESC]^7 Close",	40, 70, CLOSE_ALL;)
+		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_ESC_CLOSE",	40, 70, CLOSE_ALL;)
 		// Main menu
-		ITEM_BAR_BOTTOM_BUTTON("^7@7[SPACE]^7 Main Menu",	135, 120, CLOSE_ALL; open main;)
+		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_SPACE_MAIN_MENU",	135, 120, CLOSE_ALL; open main;)
 		// Server info
-		ITEM_BAR_BOTTOM_BUTTON("^7@7[I]^7 Server Info",	280, 80, scriptMenuResponse "serverinfo"; /*exec "openscriptmenu ingame serverinfo";*/)
+		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_I_SERVER_INFO",	280, 80, scriptMenuResponse "serverinfo"; /*exec "openscriptmenu ingame serverinfo";*/)
 		// Match info
-		ITEM_BAR_BOTTOM_BUTTON("^7@7[M]^7 Match Info",	390, 80, scriptMenuResponse "matchinfo"; /*exec "openscriptmenu ingame matchinfo";*/)
+		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_M_MATCH_INFO",	390, 80, scriptMenuResponse "matchinfo"; /*exec "openscriptmenu ingame matchinfo";*/)
 	}
 
 	// Key choices has to be in different menu if we are using submenus
@@ -242,8 +240,8 @@
 			decoration
 		}
 
-		ITEM_TEXT("Score:     Kill +1   |   Teamkill -1   |   Assist plant defuse +0.5",  9, 311, .20, ITEM_ALIGN_LEFT, 1 1 1 .25)
-		ITEM_TEXT("Hits:        Scope/Rifle +1   |   Semi/Automatic/Shotgun +0.5",  9, 322, .20, ITEM_ALIGN_LEFT, 1 1 1 .25)
+		ITEM_TEXT("@ZPAM_INGAME_SCOREBOARD_SCORE_INFO",  9, 311, .20, ITEM_ALIGN_LEFT, 1 1 1 .25)
+		ITEM_TEXT("@ZPAM_INGAME_SCOREBOARD_HITS_INFO",  9, 322, .20, ITEM_ALIGN_LEFT, 1 1 1 .25)
 
 		ITEM_SCOREBOARD(0, 0)
 	}
@@ -286,7 +284,7 @@
 		ITEM_BUTTON 				(ORIGIN_CHOICE1, "@MPUI_1_YES", ;, exec "disconnect";)
 		ITEM_BUTTON 				(ORIGIN_CHOICE2, "@MPUI_2_NO", ;, close leavegame; open ingame;)
 
-		ITEM_BAR_BOTTOM_BUTTON("^7@7[ESC]^7 Back",	40, 120, close leavegame; open ingame;)
+		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_ESC_BACK",	40, 120, close leavegame; open ingame;)
 
 	}
 }

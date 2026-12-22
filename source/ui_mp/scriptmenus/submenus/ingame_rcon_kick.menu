@@ -112,7 +112,7 @@ itemDef \
 \
 itemDef  \
 { \
-	text			"Kick player" \
+	text			"@ZPAM_RCON_KICK_KICK" \
 	visible			1 \
 	rect			0 0 60 PLAYERLIST_H 0 0 \
 	origin			PLAYERLIST_KICK_X y_offset \
@@ -137,7 +137,7 @@ itemDef  \
 } \
 itemDef  \
 { \
-	text			"Ban" \
+	text			"@ZPAM_RCON_KICK_BAN" \
 	visible			1 \
 	rect			0 0 30 PLAYERLIST_H 0 0 \
 	origin			PLAYERLIST_BAN_X y_offset \
@@ -192,7 +192,7 @@ itemDef
 	visible			1
 	rect			0 327 300 18 0 0
 	forecolor		1 0 0 1
-	text			"You have to log in with '/rcon login <password>' before using this menu."
+	text			"@ZPAM_RCON_LOGIN_WARNING"
 	textfont		UI_FONT_NORMAL
 	textscale		0.195
 	textstyle		ITEM_TEXTSTYLE_SHADOWED

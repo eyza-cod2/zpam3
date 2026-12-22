@@ -9,9 +9,8 @@ Works in SD and DM.
 
 Player in team (allies / axis) who is alive and does not move, does not turn the view and does not press
 attack / use / melee for afkTimeout seconds of live time is kicked from the server.
-The reason is shown to the player 3 seconds before the kick and passed to kick() - newer CoD2x shows it
-in the disconnect dialog and does not ban the player. Older CoD2x ignores the reason and bans the player
-for sv_kickBanTime seconds (0 in all competitive rulesets).
+The player is told 3 seconds before the kick; the reason passed to kick() is shown in the disconnect dialog and to all
+players, each in their language (CoD2x does not ban a player kicked with a reason).
 Only live time is counted (same as leaver detection):
  - SD: from the end of strat time to the end of the round
  - DM: from the end of strat time to the end of the map
@@ -111,7 +110,7 @@ onConnected()
 		if (active)
 		{
 			if (lastWarning != 0)
-				self iprintlnbold("^2AFK kick canceled");
+				self iprintlnbold(&"ZPAM_AFK_KICK_CANCELED");
 			self.pers["afk_time"] = 0;
 			lastWarning = 0;
 			continue;
@@ -133,7 +132,7 @@ onConnected()
 			if (lastWarning != -1)
 			{
 				lastWarning = -1;
-				self iprintlnbold("^1You are being kicked for being AFK");
+				self iprintlnbold(&"ZPAM_AFK_BEING_KICKED");
 			}
 		}
 
@@ -144,7 +143,7 @@ onConnected()
 			if (warning != lastWarning)
 			{
 				lastWarning = warning;
-				self iprintlnbold("^1You are AFK!^7 Move or you will be kicked in " + remaining + " seconds");
+				self iprintlnbold(&"ZPAM_AFK_WARNING", remaining);
 			}
 		}
 	}
@@ -155,13 +154,12 @@ kickAfk(timeout)
 {
 	uuid = self matchPlayerGetData("uuid");
 
-	iprintln(self.name + "^7 was kicked: ^1AFK for " + timeout + " seconds");
 	logprint("AFK: " + uuid + " (" + self.name + ") was kicked after " + timeout + " seconds of inactivity\n");
 
 	self.pers["afk_time"] = 0;
 
-	// Reason is shown in disconnect dialog and to all players as "<name> <reason>" (CoD2x with kick reason support - callofduty2x/CoD2x#45, older versions ignore it)
-	kick(self getEntityNumber(), "^1was kicked for being AFK^7 (no activity for " + timeout + " seconds)");
+	// The reason is shown in the disconnect dialog and to all players as "<name> <reason>", each in their language
+	kick(self getEntityNumber(), &"ZPAM_AFK_KICK_REASON", timeout);
 }
 
 

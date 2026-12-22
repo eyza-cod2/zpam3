@@ -72,7 +72,7 @@ generatePlayerList()
 
 	// Allies heading
 	self setClientCvarIfChanged("ui_rcon_kick_line_"+i+"_team", "4");
-	self setClientCvarIfChanged("ui_rcon_kick_line_"+i+"_name", "Allies");
+	self setClientCvarIfChanged("ui_rcon_kick_line_"+i+"_name", "@ZPAM_TEAM_ALLIES");
 	i++;
 	if (allies.size > 0)
 	{
@@ -97,7 +97,7 @@ generatePlayerList()
 
 	// Axis heading
 	self setClientCvarIfChanged("ui_rcon_kick_line_"+i+"_team", "4");
-	self setClientCvarIfChanged("ui_rcon_kick_line_"+i+"_name", "Axis");
+	self setClientCvarIfChanged("ui_rcon_kick_line_"+i+"_name", "@ZPAM_TEAM_AXIS");
 	i++;
 	if (i > max_lines) return;
 
@@ -125,7 +125,7 @@ generatePlayerList()
 
 		// Spectator heading
 		self setClientCvarIfChanged("ui_rcon_kick_line_"+i+"_team", "4");
-		self setClientCvarIfChanged("ui_rcon_kick_line_"+i+"_name", "Spectators");
+		self setClientCvarIfChanged("ui_rcon_kick_line_"+i+"_name", "@ZPAM_TEAM_SPECTATORS");
 		i++;
 		if (i > max_lines) return;
 
@@ -152,7 +152,7 @@ generatePlayerList()
 
 		// None heading
 		self setClientCvarIfChanged("ui_rcon_kick_line_"+i+"_team", "4");
-		self setClientCvarIfChanged("ui_rcon_kick_line_"+i+"_name", "Selecting team");
+		self setClientCvarIfChanged("ui_rcon_kick_line_"+i+"_name", "@ZPAM_RCON_KICK_SELECTING_TEAM");
 		i++;
 		if (i > max_lines) return;
 

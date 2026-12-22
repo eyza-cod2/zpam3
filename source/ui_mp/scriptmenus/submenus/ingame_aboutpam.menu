@@ -3,7 +3,7 @@ itemDef
 	visible			1
 	origin			0 21
 	forecolor		GLOBAL_UNFOCUSED_COLOR
-	text			"You are playing on zPAM mod"
+	text			"@ZPAM_ABOUTPAM_PLAYING_ON"
 	textfont		UI_FONT_NORMAL
 	textscale		0.3
 	textstyle		ITEM_TEXTSTYLE_SHADOWED
@@ -16,7 +16,7 @@ itemDef
 	visible			1
 	origin			0 36
 	forecolor		GLOBAL_UNFOCUSED_COLOR
-	text			"Created in 2020 with love <3"
+	text			"@ZPAM_ABOUTPAM_CREATED"
 	textfont		UI_FONT_NORMAL
 	textscale		0.25
 	textstyle		ITEM_TEXTSTYLE_SHADOWED
@@ -29,7 +29,7 @@ itemDef
 	visible			1
 	origin			0 51
 	forecolor		GLOBAL_UNFOCUSED_COLOR
-	text			"Check changes on @7github.com/eyza-cod2/zpam3"
+	text			"@ZPAM_ABOUTPAM_CHECK_CHANGES"
 	textfont		UI_FONT_NORMAL
 	textscale		0.25
 	textstyle		ITEM_TEXTSTYLE_SHADOWED
@@ -43,7 +43,7 @@ itemDef
 	visible			1
 	origin			0 86
 	forecolor		GLOBAL_UNFOCUSED_COLOR
-	text			"Creators:   eyza, Fjozek"
+	text			"@ZPAM_ABOUTPAM_CREATORS"
 	textfont		UI_FONT_NORMAL
 	textscale		0.25
 	textstyle		ITEM_TEXTSTYLE_SHADOWED
@@ -56,7 +56,7 @@ itemDef
 	visible			1
 	origin			0 101
 	forecolor		GLOBAL_UNFOCUSED_COLOR
-	text			"Supporters:"
+	text			"@ZPAM_ABOUTPAM_SUPPORTERS"
 	textfont		UI_FONT_NORMAL
 	textscale		0.25
 	textstyle		ITEM_TEXTSTYLE_SHADOWED
@@ -67,7 +67,7 @@ itemDef
 itemDef
 {
 	visible			1
-	origin			60 101
+	origin			10 116
 	forecolor		GLOBAL_UNFOCUSED_COLOR
 	text			"askeslav, tomik, cokY, Sk1lzZ, YctN, kebit, foxbuster, shady, craven"
 	textfont		UI_FONT_NORMAL
@@ -79,7 +79,7 @@ itemDef
 itemDef
 {
 	visible			1
-	origin			60 116
+	origin			10 131
 	forecolor		GLOBAL_UNFOCUSED_COLOR
 	text			"hubertgruber / dutch, excel, jza, Saber, jansen"
 	textfont		UI_FONT_NORMAL
@@ -91,23 +91,9 @@ itemDef
 itemDef
 {
 	visible			1
-	origin			60 131
+	origin			10 146
 	forecolor		GLOBAL_UNFOCUSED_COLOR
-	text			"^7@7<==^3Mustang@7==>^2Clan  from Hungary"
-	textfont		UI_FONT_NORMAL
-	textscale		0.25
-	textstyle		ITEM_TEXTSTYLE_SHADOWED
-	textalign		ITEM_ALIGN_LEFT
-	decoration
-}
-
-
-itemDef
-{
-	visible			1
-	origin			0 161
-	forecolor		GLOBAL_UNFOCUSED_COLOR
-	text			"Join us on discord @7TLS CoD2 Community ^7in @7#zpam3-chat ^7channel."
+	text			"@ZPAM_ABOUTPAM_MUSTANG_CLAN"
 	textfont		UI_FONT_NORMAL
 	textscale		0.25
 	textstyle		ITEM_TEXTSTYLE_SHADOWED
@@ -120,6 +106,20 @@ itemDef
 {
 	visible			1
 	origin			0 176
+	forecolor		GLOBAL_UNFOCUSED_COLOR
+	text			"@ZPAM_ABOUTPAM_DISCORD"
+	textfont		UI_FONT_NORMAL
+	textscale		0.25
+	textstyle		ITEM_TEXTSTYLE_SHADOWED
+	textalign		ITEM_ALIGN_LEFT
+	decoration
+}
+
+
+itemDef
+{
+	visible			1
+	origin			0 191
 	forecolor		GLOBAL_UNFOCUSED_COLOR
 	text			"discord.gg/HDsC6u5k6y"
 	textfont		UI_FONT_NORMAL

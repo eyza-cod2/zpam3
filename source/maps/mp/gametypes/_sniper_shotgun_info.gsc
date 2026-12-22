@@ -26,10 +26,11 @@ updateSniperShotgunHUD()
 		//exit = false;
 
 
-		allies_sniper = "";
-		axis_sniper = "";
-		allies_shotgun = "";
-		axis_shotgun = "";
+		// Info texts (undefined = empty), see getInfo()
+		allies_sniper = undefined;
+		axis_sniper = undefined;
+		allies_shotgun = undefined;
+		axis_shotgun = undefined;
 
 		players = getentarray("player", "classname");
 
@@ -43,22 +44,7 @@ updateSniperShotgunHUD()
 				weapon1 = player getweaponslotweapon("primary");
 			    	weapon2 = player getweaponslotweapon("primaryb");
 
-				// Name the weapons
-				color = "@7";
-				if (weapon2 != "none" && !maps\mp\gametypes\_weapons::isPistol(weapon2))
-					color = "^2";
-
-				weapon1 = maps\mp\gametypes\_weapons::getWeaponName2(weapon1);
-				if (weapon2 == "none" || maps\mp\gametypes\_weapons::isPistol(weapon2))
-					weapon2 = "-";
-				else
-					weapon2 = maps\mp\gametypes\_weapons::getWeaponName2(weapon2);
-
-				// Create HUD text lines
-				if (player.sessionstate == "playing")
-					text = removeColorsFromString(player.name) + "\n" + color + weapon1 + " / " + weapon2;
-				else
-					text =  removeColorsFromString(player.name) + "\n" + color + "-";
+				text = getInfo(player, weapon1, weapon2);
 
 
 				if (maps\mp\gametypes\_weapons::isSniper(player.pers["weapon"]))
@@ -93,13 +79,13 @@ updateSniperShotgunHUD()
 			{
 				if (player.pers["team"] == "allies")
 				{
-					player setClientCvarIfChanged("ui_sniper_info", allies_sniper);
-					player setClientCvarIfChanged("ui_shotgun_info", allies_shotgun);
+					player setInfoCvar("ui_sniper_info", allies_sniper);
+					player setInfoCvar("ui_shotgun_info", allies_shotgun);
 				}
 				else if (player.pers["team"] == "axis")
 				{
-					player setClientCvarIfChanged("ui_sniper_info", axis_sniper);
-					player setClientCvarIfChanged("ui_shotgun_info", axis_shotgun);
+					player setInfoCvar("ui_sniper_info", axis_sniper);
+					player setInfoCvar("ui_shotgun_info", axis_shotgun);
 				}
 				else // leaved team
 				{
@@ -114,4 +100,53 @@ updateSniperShotgunHUD()
 
 		wait level.fps_multiplier * 0.5;
 	}
+}
+
+
+// Info text of a player: array with "text" (plain string or localized string), "params" (parameters of a localized string),
+// "signature" (plain string that changes when the text changes)
+getInfo(player, weapon1, weapon2)
+{
+	info = [];
+
+	// Has the player two primary weapons (not a pistol in the second slot)
+	twoPrimary = weapon2 != "none" && !maps\mp\gametypes\_weapons::isPistol(weapon2);
+
+	if (player.sessionstate != "playing")
+	{
+		color = "@7";
+		if (twoPrimary)
+			color = "^2";
+		info["text"] = removeColorsFromString(player.name) + "\n" + color + "-";
+		return info;
+	}
+
+	weapon1Name = maps\mp\gametypes\_weapons::getWeaponName2(weapon1);
+	if (twoPrimary)
+		weapon2Name = maps\mp\gametypes\_weapons::getWeaponName2(weapon2);
+	else
+		weapon2Name = "-";
+
+	// ZPAM_SNIPER_SHOTGUN_INFO = "&&1\n@7&&2 / &&3"
+	if (twoPrimary)
+		info["text"] = &"ZPAM_SNIPER_SHOTGUN_INFO_TWO_PRIMARY";
+	else
+		info["text"] = &"ZPAM_SNIPER_SHOTGUN_INFO";
+	info["params"] = [];
+	info["params"][0] = player;
+	info["params"][1] = weapon1Name;
+	info["params"][2] = weapon2Name;
+	info["signature"] = player.name + ";" + twoPrimary + ";" + weapon1 + ";" + weapon2;
+
+	return info;
+}
+
+setInfoCvar(cvar, info)
+{
+	if (!isDefined(info))
+		self setClientCvarIfChanged(cvar, "");
+	else if (!isDefined(info["params"]))
+		self setClientCvarIfChanged(cvar, info["text"]);
+	else
+		self setClientCvarLocalizedIfChanged(cvar, info["signature"], info["text"], info["params"][0], info["params"][1], info["params"][2]);
 }

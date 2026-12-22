@@ -141,7 +141,7 @@ giveSnowballs(players)
 			if (!isDefined(player.pers["snowman_snowball_hint"]))
 			{
 				player.pers["snowman_snowball_hint"] = true;
-				player iprintlnbold("^2Snowballs! ^7Throw them with the smoke grenade key");
+				player iprintlnbold(&"ZPAM_SNOWMAN_SNOWBALLS_HINT");
 			}
 		}
 		if (!has || ammo != level.snowman_snowball_count)

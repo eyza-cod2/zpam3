@@ -245,7 +245,7 @@ move_to_streamers()
 	// This will make sure it will be hided
 	self thread maps\mp\gametypes\_menu_scoreboard::hide_scoreboard(true); // true = distributed
 
-	self iprintlnbold("Streamer team auto-join...");
+	self iprintlnbold(&"ZPAM_STREAMER_AUTO_JOIN");
 	self iprintlnbold(" ");
 	self iprintlnbold(" ");
 
@@ -663,7 +663,7 @@ openStreamerMenu()
 
 		if (retry >= 3)
 		{
-			self iprintln("^1Cannot open streamer system menu. Please press ^3[ESC]^1 key");
+			self iprintln(&"ZPAM_STREAMER_MENU_OPEN_FAILED");
 			retry = 0;
 		}
 		if (level.debug_spectator) self iprintln("^3Opening mp_quickmessage with streamer mode...");
@@ -914,7 +914,7 @@ handleAttackButtonPress()
 
 	if (!isDefined(player))
 	{
-		self iprintln("No player to follow");
+		self iprintln(&"ZPAM_STREAMER_NO_PLAYER_TO_FOLLOW");
 		self.streamerSystem_freeSpectating = true;
 	}
 

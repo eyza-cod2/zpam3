@@ -2,7 +2,7 @@ Init()
 {
 	// League name header (is defined in each mode file)
 	if (!isdefined(game["rules_leagueString"]))
-		game["rules_leagueString"] = &"^1Unknown pam mode name";
+		game["rules_leagueString"] = &"ZPAM_RULES_UNKNOWN_PAM_MODE";
 	if (!isdefined(game["rules_formatString"]))
 		game["rules_formatString"] = &"";
 	if (!isdefined(game["rules_stringColor"]))
@@ -58,118 +58,19 @@ Init()
 		SA = PAMModeContains("sa");
 		rifle = PAMModeContains("rifle");
 
-		// This is because of fucking cod2 precache system
-		game["leagueOptionsString"] = &"EU";
-		if (!rifle && !NA && !custom && _2v2 && draw && lan)	game["leagueOptionsString"] = &"EU | 2v2 | ^3Draw^7 | ^3LAN";
-		if (!rifle && !NA && !custom && _2v2 && !draw && lan)	game["leagueOptionsString"] = &"EU | 2v2 | ^3LAN";
-		if (!rifle && !NA && !custom && _2v2 && draw && !lan)	game["leagueOptionsString"] = &"EU | 2v2 | ^3Draw^7";
-		if (!rifle && !NA && !custom && !_2v2 && draw && lan)	game["leagueOptionsString"] = &"EU | ^3Draw^7 | ^3LAN";
-		if (!rifle && !NA && !custom && _2v2 && !draw && !lan)	game["leagueOptionsString"] = &"EU | 2v2";
-		if (!rifle && !NA && !custom && !_2v2 && draw && !lan)	game["leagueOptionsString"] = &"EU | ^3Draw^7";
-		if (!rifle && !NA && !custom && !_2v2 && !draw && lan)	game["leagueOptionsString"] = &"EU | ^3LAN";
-		// -
-		if (!rifle && !NA && custom && _2v2 && draw && lan)		game["leagueOptionsString"] = &"EU | ^3Custom^7 | 2v2 | ^3Draw^7 | ^3LAN";
-		if (!rifle && !NA && custom && _2v2 && !draw && lan)	game["leagueOptionsString"] = &"EU | ^3Custom^7 | 2v2 | ^3LAN";
-		if (!rifle && !NA && custom && _2v2 && draw && !lan)	game["leagueOptionsString"] = &"EU | ^3Custom^7 | 2v2 | ^3Draw^7";
-		if (!rifle && !NA && custom && !_2v2 && draw && lan)	game["leagueOptionsString"] = &"EU | ^3Custom^7 | ^3Draw^7 | ^3LAN";
-		if (!rifle && !NA && custom && _2v2 && !draw && !lan)	game["leagueOptionsString"] = &"EU | ^3Custom^7 | 2v2";
-		if (!rifle && !NA && custom && !_2v2 && draw && !lan)	game["leagueOptionsString"] = &"EU | ^3Custom^7 | ^3Draw^7";
-		if (!rifle && !NA && custom && !_2v2 && !draw && lan)	game["leagueOptionsString"] = &"EU | ^3Custom^7 | ^3LAN";
-		if (!rifle && !NA && custom && !_2v2 && !draw && !lan)	game["leagueOptionsString"] = &"EU | ^3Custom";
-		//
-		//
-		if (!rifle && NA && !custom && _2v2 && draw && lan)		game["leagueOptionsString"] = &"^5NA^7 | 2v2 | ^3Draw^7 | ^3LAN";
-		if (!rifle && NA && !custom && _2v2 && !draw && lan)	game["leagueOptionsString"] = &"^5NA^7 | 2v2 | ^3LAN";
-		if (!rifle && NA && !custom && _2v2 && draw && !lan)	game["leagueOptionsString"] = &"^5NA^7 | 2v2 | ^3Draw^7";
-		if (!rifle && NA && !custom && !_2v2 && draw && lan)	game["leagueOptionsString"] = &"^5NA^7 | ^3Draw^7 | ^3LAN";
-		if (!rifle && NA && !custom && _2v2 && !draw && !lan)	game["leagueOptionsString"] = &"^5NA^7 | 2v2";
-		if (!rifle && NA && !custom && !_2v2 && draw && !lan)	game["leagueOptionsString"] = &"^5NA^7 | ^3Draw^7";
-		if (!rifle && NA && !custom && !_2v2 && !draw && lan)	game["leagueOptionsString"] = &"^5NA^7 | ^3LAN";
-		// -
-		if (!rifle && NA && custom && _2v2 && draw && lan)		game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7 | 2v2 | ^3Draw^7 | ^3LAN";
-		if (!rifle && NA && custom && _2v2 && !draw && lan)		game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7 | 2v2 | ^3LAN";
-		if (!rifle && NA && custom && _2v2 && draw && !lan)		game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7 | 2v2 | ^3Draw^7";
-		if (!rifle && NA && custom && !_2v2 && draw && lan)		game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7 | ^3Draw^7 | ^3LAN";
-		if (!rifle && NA && custom && _2v2 && !draw && !lan)	game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7 | 2v2";
-		if (!rifle && NA && custom && !_2v2 && draw && !lan)	game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7 | ^3Draw^7";
-		if (!rifle && NA && custom && !_2v2 && !draw && lan)	game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7 | ^3LAN";
-		if (!rifle && NA && custom && !_2v2 && !draw && !lan)	game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7";
-		if (!rifle && NA && !custom && !_2v2 && !draw && !lan)	game["leagueOptionsString"] = &"^5NA^7";
-		//
-		//
-		if (!rifle && SA && !custom && _2v2 && draw && lan)		game["leagueOptionsString"] = &"^2SA^7 | 2v2 | ^3Draw^7 | ^3LAN";
-		if (!rifle && SA && !custom && _2v2 && !draw && lan)	game["leagueOptionsString"] = &"^2SA^7 | 2v2 | ^3LAN";
-		if (!rifle && SA && !custom && _2v2 && draw && !lan)	game["leagueOptionsString"] = &"^2SA^7 | 2v2 | ^3Draw^7";
-		if (!rifle && SA && !custom && !_2v2 && draw && lan)	game["leagueOptionsString"] = &"^2SA^7 | ^3Draw^7 | ^3LAN";
-		if (!rifle && SA && !custom && _2v2 && !draw && !lan)	game["leagueOptionsString"] = &"^2SA^7 | 2v2";
-		if (!rifle && SA && !custom && !_2v2 && draw && !lan)	game["leagueOptionsString"] = &"^2SA^7 | ^3Draw^7";
-		if (!rifle && SA && !custom && !_2v2 && !draw && lan)	game["leagueOptionsString"] = &"^2SA^7 | ^3LAN";
-		// -
-		if (!rifle && SA && custom && _2v2 && draw && lan)		game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7 | 2v2 | ^3Draw^7 | ^3LAN";
-		if (!rifle && SA && custom && _2v2 && !draw && lan)		game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7 | 2v2 | ^3LAN";
-		if (!rifle && SA && custom && _2v2 && draw && !lan)		game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7 | 2v2 | ^3Draw^7";
-		if (!rifle && SA && custom && !_2v2 && draw && lan)		game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7 | ^3Draw^7 | ^3LAN";
-		if (!rifle && SA && custom && _2v2 && !draw && !lan)	game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7 | 2v2";
-		if (!rifle && SA && custom && !_2v2 && draw && !lan)	game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7 | ^3Draw^7";
-		if (!rifle && SA && custom && !_2v2 && !draw && lan)	game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7 | ^3LAN";
-		if (!rifle && SA && custom && !_2v2 && !draw && !lan)	game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7";
-		if (!rifle && SA && !custom && !_2v2 && !draw && !lan)	game["leagueOptionsString"] = &"^2SA^7";
-		//
-		if (rifle && !NA && !custom && _2v2 && draw && lan)		game["leagueOptionsString"] = &"EU | 2v2 | Rifle | ^3Draw^7 | ^3LAN";
-		if (rifle && !NA && !custom && _2v2 && !draw && lan)	game["leagueOptionsString"] = &"EU | 2v2 | Rifle | ^3LAN";
-		if (rifle && !NA && !custom && _2v2 && draw && !lan)	game["leagueOptionsString"] = &"EU | 2v2 | Rifle | ^3Draw^7";
-		if (rifle && !NA && !custom && !_2v2 && draw && lan)	game["leagueOptionsString"] = &"EU | ^3Draw^7 | Rifle | ^3LAN";
-		if (rifle && !NA && !custom && _2v2 && !draw && !lan)	game["leagueOptionsString"] = &"EU | 2v2 | Rifle";
-		if (rifle && !NA && !custom && !_2v2 && draw && !lan)	game["leagueOptionsString"] = &"EU | ^3Draw^7 | Rifle";
-		if (rifle && !NA && !custom && !_2v2 && !draw && lan)	game["leagueOptionsString"] = &"EU | ^3LAN | Rifle";
-		// -
-		if (rifle && !NA && custom && _2v2 && draw && lan)		game["leagueOptionsString"] = &"EU | ^3Custom^7 | 2v2 | Rifle | ^3Draw^7 | ^3LAN";
-		if (rifle && !NA && custom && _2v2 && !draw && lan)		game["leagueOptionsString"] = &"EU | ^3Custom^7 | 2v2 | Rifle | ^3LAN";
-		if (rifle && !NA && custom && _2v2 && draw && !lan)		game["leagueOptionsString"] = &"EU | ^3Custom^7 | 2v2 | Rifle | ^3Draw^7";
-		if (rifle && !NA && custom && !_2v2 && draw && lan)		game["leagueOptionsString"] = &"EU | ^3Custom^7 | ^3Draw^7 | Rifle | ^3LAN";
-		if (rifle && !NA && custom && _2v2 && !draw && !lan)	game["leagueOptionsString"] = &"EU | ^3Custom^7 | 2v2 | Rifle";
-		if (rifle && !NA && custom && !_2v2 && draw && !lan)	game["leagueOptionsString"] = &"EU | ^3Custom^7 | ^3Draw^7 | Rifle";
-		if (rifle && !NA && custom && !_2v2 && !draw && lan)	game["leagueOptionsString"] = &"EU | ^3Custom^7 | ^3LAN | Rifle";
-		if (rifle && !NA && custom && !_2v2 && !draw && !lan)	game["leagueOptionsString"] = &"EU | ^3Custom^7 | Rifle";
-		//
-		//
-		if (rifle && NA && !custom && _2v2 && draw && lan)		game["leagueOptionsString"] = &"^5NA^7 | 2v2 | Rifle | ^3Draw^7 | ^3LAN";
-		if (rifle && NA && !custom && _2v2 && !draw && lan)		game["leagueOptionsString"] = &"^5NA^7 | 2v2 | Rifle | ^3LAN";
-		if (rifle && NA && !custom && _2v2 && draw && !lan)		game["leagueOptionsString"] = &"^5NA^7 | 2v2 | Rifle | ^3Draw^7";
-		if (rifle && NA && !custom && !_2v2 && draw && lan)		game["leagueOptionsString"] = &"^5NA^7 | ^3Draw^7 | Rifle | ^3LAN";
-		if (rifle && NA && !custom && _2v2 && !draw && !lan)	game["leagueOptionsString"] = &"^5NA^7 | 2v2 | Rifle";
-		if (rifle && NA && !custom && !_2v2 && draw && !lan)	game["leagueOptionsString"] = &"^5NA^7 | ^3Draw^7 | Rifle";
-		if (rifle && NA && !custom && !_2v2 && !draw && lan)	game["leagueOptionsString"] = &"^5NA^7 | Rifle | ^3LAN";
-		// -
-		if (rifle && NA && custom && _2v2 && draw && lan)		game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7 | 2v2 | Rifle | ^3Draw^7 | ^3LAN";
-		if (rifle && NA && custom && _2v2 && !draw && lan)		game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7 | 2v2 | Rifle | ^3LAN";
-		if (rifle && NA && custom && _2v2 && draw && !lan)		game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7 | 2v2 | Rifle | ^3Draw^7";
-		if (rifle && NA && custom && !_2v2 && draw && lan)		game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7 | ^3Draw^7 | Rifle | ^3LAN";
-		if (rifle && NA && custom && _2v2 && !draw && !lan)		game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7 | 2v2 | Rifle";
-		if (rifle && NA && custom && !_2v2 && draw && !lan)		game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7 | ^3Draw^7 | Rifle";
-		if (rifle && NA && custom && !_2v2 && !draw && lan)		game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7 | Rifle | ^3LAN";
-		if (rifle && NA && custom && !_2v2 && !draw && !lan)	game["leagueOptionsString"] = &"^5NA^7 | ^3Custom^7 | Rifle";
-		if (rifle && NA && !custom && !_2v2 && !draw && !lan)	game["leagueOptionsString"] = &"^5NA^7 | Rifle";
-		if (rifle && SA && !custom && _2v2 && draw && lan)		game["leagueOptionsString"] = &"^2SA^7 | 2v2 | Rifle | ^3Draw^7 | ^3LAN";
-		if (rifle && SA && !custom && _2v2 && !draw && lan)		game["leagueOptionsString"] = &"^2SA^7 | 2v2 | Rifle | ^3LAN";
-		if (rifle && SA && !custom && _2v2 && draw && !lan)		game["leagueOptionsString"] = &"^2SA^7 | 2v2 | Rifle | ^3Draw^7";
-		if (rifle && SA && !custom && !_2v2 && draw && lan)		game["leagueOptionsString"] = &"^2SA^7 | ^3Draw^7 | Rifle | ^3LAN";
-		if (rifle && SA && !custom && _2v2 && !draw && !lan)	game["leagueOptionsString"] = &"^2SA^7 | 2v2 | Rifle";
-		if (rifle && SA && !custom && !_2v2 && draw && !lan)	game["leagueOptionsString"] = &"^2SA^7 | ^3Draw^7 | Rifle";
-		if (rifle && SA && !custom && !_2v2 && !draw && lan)	game["leagueOptionsString"] = &"^2SA^7 | Rifle | ^3LAN";
-		// -
-		if (rifle && SA && custom && _2v2 && draw && lan)		game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7 | 2v2 | Rifle | ^3Draw^7 | ^3LAN";
-		if (rifle && SA && custom && _2v2 && !draw && lan)		game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7 | 2v2 | Rifle | ^3LAN";
-		if (rifle && SA && custom && _2v2 && draw && !lan)		game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7 | 2v2 | Rifle | ^3Draw^7";
-		if (rifle && SA && custom && !_2v2 && draw && lan)		game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7 | ^3Draw^7 | Rifle | ^3LAN";
-		if (rifle && SA && custom && _2v2 && !draw && !lan)		game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7 | 2v2 | Rifle";
-		if (rifle && SA && custom && !_2v2 && draw && !lan)		game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7 | ^3Draw^7 | Rifle";
-		if (rifle && SA && custom && !_2v2 && !draw && lan)		game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7 | Rifle | ^3LAN";
-		if (rifle && SA && custom && !_2v2 && !draw && !lan)	game["leagueOptionsString"] = &"^2SA^7 | ^3Custom^7 | Rifle";
-		if (rifle && SA && !custom && !_2v2 && !draw && !lan)	game["leagueOptionsString"] = &"^2SA^7 | Rifle";
-		if (rifle && !NA && !SA && !custom && !_2v2 && !draw && !lan)	game["leagueOptionsString"] = &"EU | Rifle";
+		// Options of the pam mode shown under the league name, like "EU | 2v2 | Draw" (CoD2x: HUD text with parameters)
+		parts = [];
+		if (NA)		parts[parts.size] = "^5NA^7";
+		else if (SA)	parts[parts.size] = "^2SA^7";
+		else		parts[parts.size] = "EU";
+		if (custom)	parts[parts.size] = " | ^3Custom^7";
+		if (_2v2)	parts[parts.size] = " | 2v2";
+		if (rifle)	parts[parts.size] = " | Rifle";
+		if (draw)	parts[parts.size] = " | ^3Draw^7";
+		if (lan)	parts[parts.size] = " | ^3LAN^7";
+		game["leagueOptionsParts"] = parts;
 
-		precacheString(game["leagueOptionsString"]);
+		precacheString(&"ZPAM_LIST");
 	}
 
 	println("Loaded rules for pam mode: " + level.pam_mode);
@@ -195,66 +96,66 @@ IsValidPAMMode(cvar, value_now, registerTime)
 		// Print not valid warning
 		if (!registerTime)
 		{
-			iprintln("^3DVAR change detected: ^2" + value_now + "^3 is not a valid value for dvar ^2" + cvar["name"]);
+			iprintln(&"ZPAM_CVAR_INVALID_VALUE", value_now, cvar["name"]);
 
 			if (level.gametype == "sd")
 			{
-				iprintln("^3Following values are valid:");
+				iprintln(&"ZPAM_RULES_VALID_VALUES");
 				iprintln("^7pub, comp");
-				iprintln("^3Sub-modes:");
+				iprintln(&"ZPAM_RULES_SUB_MODES");
 				iprintln("^7_mr3, _mr10, _mr12, _mr15, _20rounds");
 				iprintln("^7_na, _sa, _2v2, _rifle, _lan, _custom");
 			}
 			else if (level.gametype == "dm")
 			{
-				iprintln("^3Following values are valid:");
+				iprintln(&"ZPAM_RULES_VALID_VALUES");
 				iprintln("^7pub, comp, warmup");
-				iprintln("^3Sub-modes:");
+				iprintln(&"ZPAM_RULES_SUB_MODES");
 				iprintln("^710min, 15min, 30min, 60min, unlim");
 				iprintln("^7_na, _sa, _2v2, _rifle, _lan, _custom");
 			}
 			else if (level.gametype == "tdm")
 			{
-				iprintln("^3Following values are valid:");
+				iprintln(&"ZPAM_RULES_VALID_VALUES");
 				iprintln("^7pub, comp");
-				iprintln("^3Sub-modes:");
+				iprintln(&"ZPAM_RULES_SUB_MODES");
 				iprintln("^710min, 15min, 30min, 60min, unlim");
 				iprintln("^7_na, _sa, _2v2, _rifle, _lan, _custom");
 			}
 			else if (level.gametype == "ctf")
 			{
-				iprintln("^3Following values are valid:");
+				iprintln(&"ZPAM_RULES_VALID_VALUES");
 				iprintln("^7pub, comp");
-				iprintln("^3Sub-modes:");
+				iprintln(&"ZPAM_RULES_SUB_MODES");
 				iprintln("^710min, 15min, 30min, 60min, unlim");
 				iprintln("^7_na, _sa, _2v2, _rifle, _lan, _custom");
 			}
 			else if (level.gametype == "hq")
 			{
-				iprintln("^3Following values are valid:");
+				iprintln(&"ZPAM_RULES_VALID_VALUES");
 				iprintln("^7pub, comp");
-				iprintln("^3Sub-modes:");
+				iprintln(&"ZPAM_RULES_SUB_MODES");
 				iprintln("^710min, 15min, 30min, 60min, unlim");
 				iprintln("^7_na, _sa, _2v2, _rifle, _lan, _custom");
 			}
 			else if (level.gametype == "htf")
 			{
-				iprintln("^3Following values are valid:");
+				iprintln(&"ZPAM_RULES_VALID_VALUES");
 				iprintln("^7pub, comp");
-				iprintln("^3Sub-modes:");
+				iprintln(&"ZPAM_RULES_SUB_MODES");
 				iprintln("^710min, 15min, 30min, 60min, unlim");
 				iprintln("^7_na, _sa, _2v2, _rifle, _lan, _custom");
 			}
 			else if (level.gametype == "re")
 			{
-				iprintln("^3Following values are valid:");
+				iprintln(&"ZPAM_RULES_VALID_VALUES");
 				iprintln("^7pub, comp");
-				iprintln("^3Sub-modes:");
+				iprintln(&"ZPAM_RULES_SUB_MODES");
 				iprintln("^7_mr3, _mr10, _mr12, _mr15, _20rounds");
 				iprintln("^7_na, _sa, _2v2, _rifle, _lan, _custom");
 			}
 			else
-				iprintln("^3Change to other gametype!");
+				iprintln(&"ZPAM_RULES_CHANGE_GAMETYPE");
 
 		}
 	}

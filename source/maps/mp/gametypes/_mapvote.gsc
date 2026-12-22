@@ -9,9 +9,10 @@ Init()
 
 	if(game["firstInit"])
 	{
-		precacheString2("STRING_MAPVOTE_PRESS_FIRE", &"Press ^2FIRE^7 to vote                           Votes");
-		precacheString2("STRING_MAPVOTE_TIME_LEFT", &"Time Left: ");
-		precacheString2("STRING_MAPVOTE_HEADER", &"Next Map Vote");
+		precacheString2("STRING_MAPVOTE_PRESS_FIRE", &"ZPAM_MAPVOTE_PRESS_FIRE");
+		precacheString2("STRING_MAPVOTE_VOTES", &"ZPAM_MAPVOTE_VOTES");
+		precacheString2("STRING_MAPVOTE_TIME_LEFT", &"ZPAM_MAPVOTE_TIME_LEFT");
+		precacheString2("STRING_MAPVOTE_HEADER", &"ZPAM_MAPVOTE_HEADER");
 	}
 
 	// Map voting
@@ -123,13 +124,23 @@ CreateHud()
 
 	level.vote_hud_instructions = newHudElem2();
 	level.vote_hud_instructions.archived = false;
-	level.vote_hud_instructions.x = 340;
+	level.vote_hud_instructions.x = 291; // centered between the left line and the column of the votes
 	level.vote_hud_instructions.y = level.mapvotehudoffset + 56;
 	level.vote_hud_instructions.sort = 9998;
 	level.vote_hud_instructions.fontscale = 1;
 	level.vote_hud_instructions.label = game["STRING_MAPVOTE_PRESS_FIRE"];
 	level.vote_hud_instructions.alignX = "center";
 	level.vote_hud_instructions.alignY = "middle";
+
+	level.vote_hud_votes = newHudElem2();
+	level.vote_hud_votes.archived = false;
+	level.vote_hud_votes.x = 437; // centered over the numbers of votes (vote_map1..5)
+	level.vote_hud_votes.y = level.mapvotehudoffset + 56;
+	level.vote_hud_votes.sort = 9998;
+	level.vote_hud_votes.fontscale = 1;
+	level.vote_hud_votes.label = game["STRING_MAPVOTE_VOTES"];
+	level.vote_hud_votes.alignX = "center";
+	level.vote_hud_votes.alignY = "middle";
 
 	level.vote_map1 = newHudElem2();
 	level.vote_map1.archived = false;
@@ -189,7 +200,7 @@ RunMapVote()
 	for(j=0;j<5;j++)
 	{
 		level.mapcandidate[j]["map"] = currentmap;
-		level.mapcandidate[j]["mapname"] = "Replay this map";
+		level.mapcandidate[j]["mapname"] = &"ZPAM_MAPVOTE_REPLAY_THIS_MAP";
 		level.mapcandidate[j]["gametype"] = currentgt;
 		level.mapcandidate[j]["votes"] = 0;
 	}
@@ -249,6 +260,7 @@ DeleteHud()
 	level.vote_headerText destroy2();
 	level.vote_hud_timeleft destroy2();
 	level.vote_hud_instructions destroy2();
+	level.vote_hud_votes destroy2();
 	level.vote_map1 destroy2();
 	level.vote_map2 destroy2();
 	level.vote_map3 destroy2();
@@ -272,11 +284,11 @@ DisplayMapChoices()
 	level endon("VotingDone");
 	for(;;)
 	{
-		iprintlnbold(level.mapcandidate[0]["mapname"] + " (" + level.mapcandidate[0]["gametype"] +")");
-		iprintlnbold(level.mapcandidate[1]["mapname"] + " (" + level.mapcandidate[1]["gametype"] +")");
-		iprintlnbold(level.mapcandidate[2]["mapname"] + " (" + level.mapcandidate[2]["gametype"] +")");
-		iprintlnbold(level.mapcandidate[3]["mapname"] + " (" + level.mapcandidate[3]["gametype"] +")");
-		iprintlnbold(level.mapcandidate[4]["mapname"] + " (" + level.mapcandidate[4]["gametype"] +")");
+		iprintlnbold(&"ZPAM_MAPVOTE_CHOICE", level.mapcandidate[0]["mapname"], level.mapcandidate[0]["gametype"]);
+		iprintlnbold(&"ZPAM_MAPVOTE_CHOICE", level.mapcandidate[1]["mapname"], level.mapcandidate[1]["gametype"]);
+		iprintlnbold(&"ZPAM_MAPVOTE_CHOICE", level.mapcandidate[2]["mapname"], level.mapcandidate[2]["gametype"]);
+		iprintlnbold(&"ZPAM_MAPVOTE_CHOICE", level.mapcandidate[3]["mapname"], level.mapcandidate[3]["gametype"]);
+		iprintlnbold(&"ZPAM_MAPVOTE_CHOICE", level.mapcandidate[4]["mapname"], level.mapcandidate[4]["gametype"]);
 		wait level.fps_multiplier * 7.8;
 	}
 }
@@ -337,7 +349,7 @@ PlayerVote()
 			if (self.votechoice == 5)
 				self.votechoice = 0;
 
-			self iprintln("You have voted for ^2" + level.mapcandidate[self.votechoice]["mapname"] + " (" + level.mapcandidate[self.votechoice]["gametype"]+")");
+			self iprintln(&"ZPAM_MAPVOTE_YOU_VOTED_FOR", level.mapcandidate[self.votechoice]["mapname"], level.mapcandidate[self.votechoice]["gametype"]);
 			self.vote_indicator.y = level.mapvotehudoffset + 77 + self.votechoice * 16;
 			self.vote_indicator.color = colors[self.votechoice];
 
@@ -414,14 +426,15 @@ SetMapWinner(winner)
 	iprintlnbold(" ");
 	iprintlnbold(" ");
 	iprintlnbold(" ");
-	iprintlnbold("The winner is");
-	iprintlnbold("^2" + mapname);
-	iprintlnbold("^2" + GetGametypeName(gametype));
+	iprintlnbold(&"ZPAM_MAPVOTE_THE_WINNER_IS");
+	iprintlnbold(&"ZPAM_MAPVOTE_WINNER_VALUE", mapname);
+	iprintlnbold(&"ZPAM_MAPVOTE_WINNER_VALUE", GetGametypeName(gametype));
 
 	// Fade HUD elements
 	level.vote_headerText fadeOverTime (1);
 	level.vote_hud_timeleft fadeOverTime (1);
 	level.vote_hud_instructions fadeOverTime (1);
+	level.vote_hud_votes fadeOverTime (1);
 	level.vote_map1 fadeOverTime (1);
 	level.vote_map2 fadeOverTime (1);
 	level.vote_map3 fadeOverTime (1);
@@ -436,6 +449,7 @@ SetMapWinner(winner)
 	level.vote_headerText.alpha = 0;
 	level.vote_hud_timeleft.alpha = 0;
 	level.vote_hud_instructions.alpha = 0;
+	level.vote_hud_votes.alpha = 0;
 	level.vote_map1.alpha = 0;
 	level.vote_map2.alpha = 0;
 	level.vote_map3.alpha = 0;
@@ -520,7 +534,7 @@ GetRandomMapRotation(random, current, number)
 
 			// If code get here, then the maprotation is corrupt so we have to fix it
 			default:
-				iprintlnbold("Warning: Error detected in map rotation");
+				iprintlnbold(&"ZPAM_MAPVOTE_ROTATION_ERROR");
 
 				if(isGametype(temparr[i]))
 					lastgt = temparr[i];
@@ -610,31 +624,31 @@ getGametypeName(gt)
 	switch(gt)
 	{
 		case "dm":
-			gtname = "Deathmatch";
+			gtname = &"ZPAM_GAMETYPE_DM";
 			break;
 
 		case "tdm":
-			gtname = "Team Deathmatch";
+			gtname = &"ZPAM_GAMETYPE_TDM";
 			break;
 
 		case "sd":
-			gtname = "Search & Destroy";
+			gtname = &"ZPAM_GAMETYPE_SD";
 			break;
 
 		case "hq":
-			gtname = "Headquarters";
+			gtname = &"ZPAM_GAMETYPE_HQ";
 			break;
 
 		case "ctf":
-			gtname = "Capture The Flag";
+			gtname = &"ZPAM_GAMETYPE_CTF";
 			break;
 
 		case "htf":
-			gtname = "Hold The Flag";
+			gtname = &"ZPAM_GAMETYPE_HTF";
 			break;
 
 		case "re":
-			gtname = "Retrieval";
+			gtname = &"ZPAM_GAMETYPE_RE";
 			break;
 
 		default:

@@ -158,7 +158,7 @@ itemDef
 itemDef
 {
 	type 			ITEM_TYPE_TEXT
-	text			"Enter a numeric value. Use numbers row - numpad does not work."
+	text			"@ZPAM_RCON_SETTINGS_ENTER_HELP"
 	origin 			100 -9
 	textstyle		ITEM_TEXTSTYLE_SHADOWED
 	textscale		0.19

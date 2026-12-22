@@ -551,7 +551,7 @@ mapOptions_updateRconCommand()
 	pam_rifle = "0";
 
 	keepChangedCvars = "-2";
-	numOfChangedCvars = "";
+	numOfChangedCvars = -1;
 
 	if (self.pers["rcon_map_pam_na"])
 		pam_na = "1";
@@ -680,9 +680,7 @@ mapOptions_updateRconCommand()
 		else
 			keepChangedCvars = "restore";
 
-		num = maps\mp\gametypes\global\cvar_system::getNumberOfChangedCvars();
-
-		numOfChangedCvars = "(changed cvars: ^1"+ num +"^7)";
+		numOfChangedCvars = maps\mp\gametypes\global\cvar_system::getNumberOfChangedCvars();
 	}
 
 
@@ -738,7 +736,10 @@ mapOptions_updateRconCommand()
 
 
 	self setClientCvar2("ui_rcon_map_cvars", keepChangedCvars);
-	self setClientCvar2("ui_rcon_map_numberOfChangedCvars", numOfChangedCvars);
+	if (numOfChangedCvars >= 0)
+		self setClientCvar("ui_rcon_map_numberOfChangedCvars", &"ZPAM_RCON_MAP_CHANGED_CVARS_COUNT", numOfChangedCvars);
+	else
+		self setClientCvar2("ui_rcon_map_numberOfChangedCvars", "");
 
 
 

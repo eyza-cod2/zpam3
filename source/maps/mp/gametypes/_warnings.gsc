@@ -22,12 +22,7 @@ init()
 
 onSpawned()
 {
-	str = level.warnings_text;
-	// If player is streamer, hide warnings
-	if (self.pers["team"] == "streamer")
-		str = "";
-
-	self setClientCvarIfChanged("ui_serverinfo_hud", str);
+	self setWarningsCvar();
 }
 
 sv_cheats_update()
@@ -72,8 +67,10 @@ update()
 
 	level.warnings_visible = true;
 
-	str = "";
-	errors = "";
+	// The text is a list of the warnings (ZPAM_LIST), each a translated message with its
+	// data (map name, cvars)
+	params = [];
+	signature = "";	// plain text of the warnings, to send the cvar only if changed
 
 	// ZPAM_RENAME
 	/*errors += "^3This is testing version of PAM, server may crash!^7\n";
@@ -81,56 +78,67 @@ update()
 
 	if (getcvarint("sv_cheats"))
 	{
-		errors += "^1Cheats are enabled!^7\n";
+		params[params.size] = &"ZPAM_WARNINGS_CHEATS";
+		signature += "cheats;";
 	}
 	if (getcvar("g_password") == "")
 	{
-		errors += "^3Server password is not set!^7\n";
+		params[params.size] = &"ZPAM_WARNINGS_NO_PASSWORD";
+		signature += "password;";
 	}
-	if (getCvar("shortversion") == "1.3" || getCvar("shortversion") == "1.2" || getCvar("shortversion") == "1.1" || getCvar("shortversion") == "1.0")
-	{
-		errors += "^3Server is running old version of game.\nVersion " + getCvar("shortversion") + " is not fully supported.^7\n";
-	}
-	else if (getCvarInt("g_cod2x") < 5) {
-		errors += "^3Server is running old version of CoD2x!\nVersion 1.4." + getCvarInt("g_cod2x") + ".x is not fully supported (CoD2x >=1.4.5.x is expected).^7\n";
-	}
-
 	map = level.mapname;
 	if (map == "mp_toujane" || map == "mp_burgundy" || map == "mp_dawnville" || map == "mp_matmata" || map == "mp_carentan" || map == "mp_trainstation")
 	{
-		errors += "^1This is an old version of map, use " + map + "_fix!^7\n";
-	}
-
-	if (errors != "")
-	{
-		str += errors + "\n";
+		params[params.size] = localizedMessage(&"ZPAM_WARNINGS_OLD_MAP", map);
+		signature += "map " + map + ";";
 	}
 
 	// Changed cvars
 	changedCvars = maps\mp\gametypes\global\cvar_system::getChangedCvarsString();
 	if (changedCvars.size > 0)
 	{
-		str += "^3Changed cvars:"+"\n^7";
+		if (params.size > 0)
+			params[params.size] = "\n";
 
+		list = "";
 		for(i = 0; i < changedCvars.size; i++)
 		{
 			cvar = game["cvars"][changedCvars[i]]; // array
 
-			str += cvar["name"] + " = " + cvar["value"] + "   (" + cvar["defaultValue"]  + ")" + "\n";
+			list += cvar["name"] + " = " + cvar["value"] + "   (" + cvar["defaultValue"]  + ")" + "\n";
 		}
+		// Limit the size (a localized message can have 1023 bytes, the warnings before the list included)
+		if (list.size > 600)
+		{
+			list = getsubstr(list, 0, 600);
+			for (i = list.size - 1; i > 0 && list[i] != "\n"; i--) {}
+			list = getsubstr(list, 0, i + 1) + "...\n";
+		}
+
+		params[params.size] = localizedMessage(&"ZPAM_WARNINGS_CHANGED_CVARS", list);
+		signature += "cvars " + list;
 	}
 
-	level.warnings_text = str;
+	level.warnings_params = params;
+	level.warnings_text = signature;
 
 	players = getentarray("player", "classname");
 	for(i = 0; i < players.size; i++)
 	{
-		// If player is streamer, hide warnings
-		if (players[i].pers["team"] == "streamer")
-			str = "";
-
-		players[i] setClientCvarIfChanged("ui_serverinfo_hud", str);
+		players[i] setWarningsCvar();
 	}
+}
+
+setWarningsCvar()
+{
+	// If player is streamer, hide warnings
+	if (self.pers["team"] == "streamer" || level.warnings_text == "")
+	{
+		self setClientCvarIfChanged("ui_serverinfo_hud", "");
+		return;
+	}
+
+	self setClientCvarLocalizedIfChanged("ui_serverinfo_hud", level.warnings_text, &"ZPAM_LIST", level.warnings_params);
 }
 
 hide()

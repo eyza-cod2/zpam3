@@ -114,7 +114,7 @@
 			forecolor		1 1 1 1
 			backcolor		0 0 0 0.7975
 			type			ITEM_TYPE_TEXT
-			text			"Quick Menu"
+			text			"@ZPAM_QUICKMENU_TITLE"
 			textfont		UI_FONT_NORMAL
 			textscale		.24
 			textalignx		112
@@ -146,26 +146,26 @@
 		execKey "3" { close quickmessage_default; open quickresponses }
 
 
-		QUICKMESSAGE_LINE_TEXT(76, "5. Mouse Settings", 1 1 1 1)
+		QUICKMESSAGE_LINE_TEXT(76, "@ZPAM_QUICKMENU_5_MOUSE_SETTINGS", 1 1 1 1)
 		execKey "5" { close quickmessage_default; open mousesettings }
 
-		QUICKMESSAGE_LINE_TEXT(92, "6. zPAM Settings", 1 1 1 1)
+		QUICKMESSAGE_LINE_TEXT(92, "@ZPAM_QUICKMENU_6_ZPAM_SETTINGS", 1 1 1 1)
 		execKey "6" { close quickmessage_default; open quicksettings }
 
-		QUICKMESSAGE_LINE_TEXT_DVAR(116, "7. Call pistol bash", .35 .35 .35 1, 	"ui_allow_bash", showDvar { "0" }) 	// 0 = "" (invisible)
-		QUICKMESSAGE_LINE_TEXT_DVAR(116, "7. Call pistol bash", 1 1 1 1, 				"ui_allow_bash", showDvar { "1" }) 	// 1 = "Call bash"
-		QUICKMESSAGE_LINE_TEXT_DVAR(116, "7. Call pistol bash", .35 .35 .35 1, 	"ui_allow_bash", showDvar { "2" }) 	// 2 = "Call bash" (disabled)
-		QUICKMESSAGE_LINE_TEXT_DVAR(116, "7. Call pistol bash", .35 .35 .35 1, 	"ui_allow_bash", showDvar { "3" }) 	// 3 = "In bash" (disabled)
-		QUICKMESSAGE_LINE_TEXT_DVAR(116, "7. Cancel pistol bash", 1 1 1 1, 			"ui_allow_bash", showDvar { "4" }) 	// 4 = "Cancel bash"
+		QUICKMESSAGE_LINE_TEXT_DVAR(116, "@ZPAM_QUICKMENU_7_BASH_CALL", .35 .35 .35 1, 	"ui_allow_bash", showDvar { "0" }) 	// 0 = "" (invisible)
+		QUICKMESSAGE_LINE_TEXT_DVAR(116, "@ZPAM_QUICKMENU_7_BASH_CALL", 1 1 1 1, 				"ui_allow_bash", showDvar { "1" }) 	// 1 = "Call bash"
+		QUICKMESSAGE_LINE_TEXT_DVAR(116, "@ZPAM_QUICKMENU_7_BASH_CALL", .35 .35 .35 1, 	"ui_allow_bash", showDvar { "2" }) 	// 2 = "Call bash" (disabled)
+		QUICKMESSAGE_LINE_TEXT_DVAR(116, "@ZPAM_QUICKMENU_7_BASH_CALL", .35 .35 .35 1, 	"ui_allow_bash", showDvar { "3" }) 	// 3 = "In bash" (disabled)
+		QUICKMESSAGE_LINE_TEXT_DVAR(116, "@ZPAM_QUICKMENU_7_BASH_CANCEL", 1 1 1 1, 			"ui_allow_bash", showDvar { "4" }) 	// 4 = "Cancel bash"
 		execKey "7" { close quickmessage_default; exec "openscriptmenu ingame bash" }
 
 
-		QUICKMESSAGE_LINE_TEXT_DVAR(132, "8. Call timeout", .35 .35 .35 1, 			"ui_allow_timeout", showDvar { "0" }) // Disabled
-		QUICKMESSAGE_LINE_TEXT_DVAR(132, "8. Call timeout", 1 1 1 1, 						"ui_allow_timeout", showDvar { "1" }) // Enabled
-		QUICKMESSAGE_LINE_TEXT_DVAR(132, "8. Call timeout", .35 .35 .35 1, 			"ui_allow_timeout", showDvar { "2" }) // Disabled
-		QUICKMESSAGE_LINE_TEXT_DVAR(132, "8. Timeout called", .35 .35 .35 1, 		"ui_allow_timeout", showDvar { "3" }) //  Already called
-		QUICKMESSAGE_LINE_TEXT_DVAR(132, "8. Already in timeout", .35 .35 .35 1, "ui_allow_timeout", showDvar { "4" }) // In timeout
-		QUICKMESSAGE_LINE_TEXT_DVAR(132, "8. Cancel timeout", 1 1 1 1, 					"ui_allow_timeout", showDvar { "5" }) // Cancel timeout
+		QUICKMESSAGE_LINE_TEXT_DVAR(132, "@ZPAM_QUICKMENU_8_TIMEOUT_CALL", .35 .35 .35 1, 			"ui_allow_timeout", showDvar { "0" }) // Disabled
+		QUICKMESSAGE_LINE_TEXT_DVAR(132, "@ZPAM_QUICKMENU_8_TIMEOUT_CALL", 1 1 1 1, 						"ui_allow_timeout", showDvar { "1" }) // Enabled
+		QUICKMESSAGE_LINE_TEXT_DVAR(132, "@ZPAM_QUICKMENU_8_TIMEOUT_CALL", .35 .35 .35 1, 			"ui_allow_timeout", showDvar { "2" }) // Disabled
+		QUICKMESSAGE_LINE_TEXT_DVAR(132, "@ZPAM_QUICKMENU_8_TIMEOUT_CALLED", .35 .35 .35 1, 		"ui_allow_timeout", showDvar { "3" }) //  Already called
+		QUICKMESSAGE_LINE_TEXT_DVAR(132, "@ZPAM_QUICKMENU_8_TIMEOUT_ALREADY", .35 .35 .35 1, "ui_allow_timeout", showDvar { "4" }) // In timeout
+		QUICKMESSAGE_LINE_TEXT_DVAR(132, "@ZPAM_QUICKMENU_8_TIMEOUT_CANCEL", 1 1 1 1, 					"ui_allow_timeout", showDvar { "5" }) // Cancel timeout
 		execKey "8" { close quickmessage_default; exec "openscriptmenu ingame timeout" }
 
 

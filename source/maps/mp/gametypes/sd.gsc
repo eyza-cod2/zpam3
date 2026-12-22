@@ -223,15 +223,16 @@ precache()
 	precacheModel("xmodel/mp_tntbomb_obj");
 	precacheStatusIcon("compassping_enemyfiring"); // for streamers
 
-	precacheString2("STRING_ROUND", &"Round");
-	precacheString2("STRING_ROUND_STARTING", &"Starting");
+	precacheString2("STRING_ROUND", &"ZPAM_ROUND");
+	precacheString2("STRING_ROUND_N", &"ZPAM_MATCHINFO_ROUND");
+	precacheString2("STRING_ROUND_STARTING", &"ZPAM_ROUND_STARTING");
 
-	precacheString2("STRING_ROUND_FIRST", &"First Round");
-	precacheString2("STRING_ROUND_LAST_HALF", &"Last round before half");
-	precacheString2("STRING_ROUND_LAST", &"Last round");
+	precacheString2("STRING_ROUND_FIRST", &"ZPAM_ROUND_FIRST");
+	precacheString2("STRING_ROUND_LAST_HALF", &"ZPAM_ROUND_LAST_HALF");
+	precacheString2("STRING_ROUND_LAST", &"ZPAM_ROUND_LAST");
 
 	// HUD: Strattime
-	precacheString2("STRING_STRAT_TIME", &"Strat Time");
+	precacheString2("STRING_STRAT_TIME", &"ZPAM_STRAT_TIME");
 }
 
 // Called after the <gametype>.gsc::main() and <map>.gsc::main() scripts are called
@@ -366,7 +367,7 @@ onStartGameType()
 
 				if (allies > 0 && axis > 0)
 				{
-					iprintln("Match is starting");
+					iprintln(&"ZPAM_MATCH_IS_STARTING");
 
 					wait level.fps_multiplier * 8;
 
@@ -1597,16 +1598,12 @@ HUD_RoundInfo(time)
 	}
 	else
 	{
-		roundInfo1 = addHUD(10, 428, 1.3, (.8, 1, 1), "right", "bottom", "center_safearea", "top");
-		roundInfo2 = addHUD(14, 428, 1.3, (.8, 1, 1), "left", "bottom", "center_safearea", "top");
-
-		roundInfo1 setText(game["STRING_ROUND"]);
-		roundInfo2 setValue(game["round"]);
+		roundInfo = addHUD(0, 428, 1.3, (.8, 1, 1), "center", "bottom", "center_safearea", "top");
+		roundInfo setText(game["STRING_ROUND_N"], game["round"]); // "Round 5"
 
 		level waittill("strat_time_end");
 
-		roundInfo1 thread destroyHUDSmooth(.5);
-		roundInfo2 thread destroyHUDSmooth(.5);
+		roundInfo thread destroyHUDSmooth(.5);
 	}
 
 
@@ -3293,14 +3290,18 @@ serverInfo()
 {
 	waittillframeend; // wait untill all other server change functions are processed
 
-	title = "";
-	value = "";
+	// Labels and values are localized texts, first 3 lines are optional (parameter "" if the line is not used)
+	title = [];
+	value = [];
+	valueText = &"ZPAM_SERVERINFO_SD_VALUES";
 
-
+	title[0] = "";
+	value[0] = "";
 	if (level.timelimit > 0)
 	{
-		title +="Total time limit:\n";
-		value += plural_s(level.timelimit, "minute") + "\n";
+		title[0] = &"ZPAM_SERVERINFO_LINE_TOTAL_TIME_LIMIT";
+		value[0] = level.timelimit; // minutes
+		valueText = &"ZPAM_SERVERINFO_SD_VALUES_TIME";
 	}
 
 
@@ -3310,53 +3311,57 @@ serverInfo()
 
 		if (level.scorelimit != 0)
 		{
-			title +="Score limit:\n";
-			value += level.scorelimit + "\n";
+			title[1] = &"ZPAM_SERVERINFO_LINE_SCORE_LIMIT";
+			value[1] = level.scorelimit + "\n";
 		}
 		else
 		{
-			title +="Round limit:\n";
-			value += level.matchround + "\n";
+			title[1] = &"ZPAM_SERVERINFO_LINE_ROUND_LIMIT";
+			value[1] = level.matchround + "\n";
 		}
+		title[2] = "";
+		value[2] = "";
 	}
 	else
 	{
-		title +="Limit 1st half:\n";
 		if (level.halfscore != 0)
-			value += level.halfscore + " points\n";
+		{
+			title[1] = &"ZPAM_SERVERINFO_LINE_SCORE_LIMIT_1ST";
+			value[1] = level.halfscore + "\n";
+		}
 		else
-			value += level.halfround + " rounds\n";
+		{
+			title[1] = &"ZPAM_SERVERINFO_LINE_ROUND_LIMIT_1ST";
+			value[1] = level.halfround + "\n";
+		}
 
-		title +="Limit 2nd half:\n";
 		if (level.scorelimit != 0)
-			value += level.scorelimit + " points\n";
+		{
+			title[2] = &"ZPAM_SERVERINFO_LINE_SCORE_LIMIT_2ND";
+			value[2] = level.scorelimit + "\n";
+		}
 		else
-			value += level.matchround + " rounds\n";
+		{
+			title[2] = &"ZPAM_SERVERINFO_LINE_ROUND_LIMIT_2ND";
+			value[2] = level.matchround + "\n";
+		}
 	}
 
+	value[3] = level.strat_time; // seconds
+	value[4] = level.planttime; // seconds
+	value[5] = level.defusetime; // seconds
+	value[6] = level.roundlength; // minutes
 
-	title += "Strat time:\n";
-	value += plural_s(level.strat_time, "second") + "\n";
-
-	title +="Plant time:\n";
-	value += plural_s(level.planttime, "second") + "\n";
-
-	title +="Defuse time:\n";
-	value += plural_s(level.defusetime, "second") + "\n";
-
-	title +="Round length:\n";
-	value += plural_s(level.roundlength, "minute") + "\n";
-
-
-	title +="Overtime:\n";
 	if (level.scr_overtime)
-		value += "Yes" + "\n";
+		value[7] = &"ZPAM_YES";
 	else
-		value += "No" + "\n";
+		value[7] = &"ZPAM_NO";
 
+	signature = "sd;" + level.timelimit + ";" + level.halfround + ";" + level.halfscore + ";" + level.scorelimit + ";" + level.matchround + ";" +
+		level.strat_time + ";" + level.planttime + ";" + level.defusetime + ";" + level.roundlength + ";" + level.scr_overtime;
 
-	level.serverinfo_left1 = title;
-	level.serverinfo_left2 = value;
+	titleText = &"ZPAM_SERVERINFO_SD_LABELS";
+	maps\mp\gametypes\_menu_serverinfo::setGametypeServerInfo(titleText, title, valueText, value, signature);
 }
 
 

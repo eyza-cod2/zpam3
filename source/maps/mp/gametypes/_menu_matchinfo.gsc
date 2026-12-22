@@ -47,7 +47,7 @@ refreshMenu() {
 				self.pers["menu_matchinfo_keepRefreshing"] = 0;
 
 				// Hide
-				self setClientCvarIfChanged("ui_matchinfo_description", "Loading...");
+				self setClientCvarIfChanged("ui_matchinfo_description", "@ZPAM_MATCHINFO_LOADING");
 				self setClientCvarIfChanged("ui_matchinfo_players_names", "");
 				self setClientCvarIfChanged("ui_matchinfo_players_nicknames", "");
 				self setClientCvarIfChanged("ui_matchinfo_players_side", "");
@@ -62,25 +62,8 @@ refreshMenu() {
 			repeats = 0;
 		}
 
-		players_names = "";
-		players_nicknames = "";
-		players_side = "";
-		players_status = "";
-
-		if (!matchIsActivated()) {
-			players_names = "Match is not activated";
-		} else {
-			players_names = level.match_players_names;
-			players_nicknames = level.match_players_nicknames;
-			players_side = level.match_players_side;
-			players_status = level.match_players_status;
-		}
-
-		self setClientCvarIfChanged("ui_matchinfo_description", 		level.match_description);
-		self setClientCvarIfChanged("ui_matchinfo_players_names", 		players_names);
-		self setClientCvarIfChanged("ui_matchinfo_players_nicknames", 	players_nicknames);
-		self setClientCvarIfChanged("ui_matchinfo_players_side", 		players_side);
-		self setClientCvarIfChanged("ui_matchinfo_players_status", 		players_status);
+		// Description and list of players (localized)
+		self maps\mp\gametypes\_matchinfo::updateMenuCvars();
 
 
 

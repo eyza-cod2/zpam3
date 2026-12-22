@@ -11,8 +11,6 @@ Init()
 
 	precacheStatusIcon("hud_status_dead");
 	precacheStatusIcon("hud_status_connecting");
-
-	precacheString2("STRING_EMPTY", &" ");
 }
 
 

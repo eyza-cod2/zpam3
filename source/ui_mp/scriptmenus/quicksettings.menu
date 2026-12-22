@@ -89,7 +89,7 @@
 			forecolor		1 1 1 1
 			backcolor		0 0 0 0.7975
 			type			ITEM_TYPE_TEXT
-			text			"zPAM settings"
+			text			"@ZPAM_MENU_ZPAM_SETTINGS"
 			textfont		UI_FONT_NORMAL
 			textscale		.24
 			textalignx		112
@@ -108,16 +108,16 @@
 			decoration
 		}
 
-		QUICKMESSAGE_LINE_TEXT_DVAR(20, "1. Show match info on top: ^5Yes", 1 1 1 1, "ui_quicksettings_matchinfo", showDvar { "1" })
-		QUICKMESSAGE_LINE_TEXT_DVAR(20, "1. Show match info on top: ^5No", 1 1 1 1, "ui_quicksettings_matchinfo", showDvar { "0" })
+		QUICKMESSAGE_LINE_TEXT_DVAR(20, "@ZPAM_QUICKSETTINGS_1_MATCHINFO_YES", 1 1 1 1, "ui_quicksettings_matchinfo", showDvar { "1" })
+		QUICKMESSAGE_LINE_TEXT_DVAR(20, "@ZPAM_QUICKSETTINGS_1_MATCHINFO_NO", 1 1 1 1, "ui_quicksettings_matchinfo", showDvar { "0" })
 		execKey "1" { exec "openscriptmenu quicksettings matchinfo" }
 
-		QUICKMESSAGE_LINE_TEXT_DVAR(35, "2. Show score during round: ^5Yes", 1 1 1 1, "ui_quicksettings_score", showDvar { "1" })
-		QUICKMESSAGE_LINE_TEXT_DVAR(35, "2. Show score during round: ^5No", 1 1 1 1, "ui_quicksettings_score", showDvar { "0" })
+		QUICKMESSAGE_LINE_TEXT_DVAR(35, "@ZPAM_QUICKSETTINGS_2_SCORE_YES", 1 1 1 1, "ui_quicksettings_score", showDvar { "1" })
+		QUICKMESSAGE_LINE_TEXT_DVAR(35, "@ZPAM_QUICKSETTINGS_2_SCORE_NO", 1 1 1 1, "ui_quicksettings_score", showDvar { "0" })
 		execKey "2" { exec "openscriptmenu quicksettings score" }
 
-		QUICKMESSAGE_LINE_TEXT_DVAR(50, "3. Hit indicator: ^5Old style", 1 1 1 1, "ui_quicksettings_hitindicator", showDvar { "0" })
-		QUICKMESSAGE_LINE_TEXT_DVAR(50, "3. Hit indicator: ^5New with animation", 1 1 1 1, "ui_quicksettings_hitindicator", showDvar { "1" })
+		QUICKMESSAGE_LINE_TEXT_DVAR(50, "@ZPAM_QUICKSETTINGS_3_HITINDICATOR_OLD", 1 1 1 1, "ui_quicksettings_hitindicator", showDvar { "0" })
+		QUICKMESSAGE_LINE_TEXT_DVAR(50, "@ZPAM_QUICKSETTINGS_3_HITINDICATOR_NEW", 1 1 1 1, "ui_quicksettings_hitindicator", showDvar { "1" })
 		execKey "3" { exec "openscriptmenu quicksettings hitindicator" }
 
 

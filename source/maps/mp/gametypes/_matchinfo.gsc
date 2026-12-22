@@ -48,7 +48,6 @@ Init()
 		game["match_totaltime_text"] = "";
 
 		game["match_round"] = "";
-		game["match_state"] = "";
 	}
 
 	level.match_description = "";
@@ -297,7 +296,7 @@ canMapBeChanged() {
 		}
 
 		if (!allow) {
-			iprint_to_team_players("^1Map change / restart is disabled during match!");
+			iprint_to_team_players(&"ZPAM_MATCHINFO_MAP_CHANGE_DISABLED");
 			return false; // prevent map change / restart
 		}
 	}
@@ -463,11 +462,11 @@ uploadMatchDataPeriodically(debug) {
 
 matchUploadDoneVoid() {}
 matchUploadDone() {
-	iprint_to_team_players("^2Match data uploaded successfully.");
+	iprint_to_team_players(&"ZPAM_MATCHINFO_UPLOAD_SUCCESS");
 }
 matchUploadErrorVoid() {}
 matchUploadError(error) {
-	iprint_to_team_players("^1Error uploading match data: " + error);
+	iprint_to_team_players(&"ZPAM_MATCHINFO_UPLOAD_ERROR", error);
 }
 
 
@@ -486,7 +485,7 @@ onCvarChanged(cvar, value, isRegisterTime)
 			if (value == 1)
 			{
 				clear();
-				iprintln("Info about teams was cleared via rcon.");
+				iprintln(&"ZPAM_MATCHINFO_CLEARED_RCON");
 
 				changeCvarQuiet(cvar, 0);
 			}
@@ -558,13 +557,11 @@ kickNotAllowedPlayer()
 
 		if (self.pers["matchinfo_notAllowedChecks"] >= checksToKick)
 		{
+			// The reason is shown to the player before the kick
 			if (notLoggedIn)
-				reason = "not logged into the match";
+				self iprintlnbold(&"ZPAM_MATCHINFO_KICKING_NOT_LOGGED_IN");
 			else
-				reason = "not assigned to any team in the match";
-
-			// Kick message cannot be customized in older CoD2x, so show reason before kick
-			self iprintlnbold("^1You are being kicked: " + reason);
+				self iprintlnbold(&"ZPAM_MATCHINFO_KICKING_NOT_ASSIGNED");
 
 			wait level.fps_multiplier * kickDelay;
 
@@ -579,10 +576,11 @@ kickNotAllowedPlayer()
 			if (!isKickNotAllowedActive() || !self isInPlayingTeam())
 				continue;
 
-			iprintln(self.name + "^7 was kicked: ^1" + reason);
-
-			// Reason is shown in disconnect dialog and to all players as "<name> <reason>" (CoD2x with kick reason support - callofduty2x/CoD2x#45, older versions ignore it)
-			kick(self getEntityNumber(), "^7was kicked: ^1" + reason);
+			// The reason is shown in the disconnect dialog and to all players as "<name> <reason>", each in their language
+			if (notLoggedIn)
+				kick(self getEntityNumber(), &"ZPAM_MATCHINFO_KICK_REASON_NOT_LOGGED_IN");
+			else
+				kick(self getEntityNumber(), &"ZPAM_MATCHINFO_KICK_REASON_NOT_ASSIGNED");
 			return;
 		}
 
@@ -593,13 +591,13 @@ kickNotAllowedPlayer()
 
 		if (notLoggedIn)
 		{
-			self iprintlnbold("^1You are not logged into the match!");
-			self iprintlnbold("Run the game via ^3Anticheat^7 or you will be kicked in " + kickIn + " seconds");
+			self iprintlnbold(&"ZPAM_MATCHINFO_NOT_LOGGED_IN");
+			self iprintlnbold(&"ZPAM_MATCHINFO_RUN_ANTICHEAT", kickIn);
 		}
 		else
 		{
-			self iprintlnbold("^1You are not assigned to any team in the match!");
-			self iprintlnbold("Run the game via ^3Anticheat^7 with correct account or you will be kicked in " + kickIn + " seconds");
+			self iprintlnbold(&"ZPAM_MATCHINFO_NOT_ASSIGNED_IN_MATCH");
+			self iprintlnbold(&"ZPAM_MATCHINFO_RUN_ANTICHEAT_ACCOUNT", kickIn);
 		}
 	}
 }
@@ -627,16 +625,15 @@ redownloadMatchDataDebounced()
 }
 
 
-iprint_to_team_players(text)
+// text is a localized string, param is optional parameter of the text (player, number, plain string)
+iprint_to_team_players(text, param)
 {
 	players = getentarray("player", "classname");
 	for(i = 0; i < players.size; i++)
 	{
 		player = players[i];
 		if (isDefined(player.pers["team"]) && player.pers["team"] != "streamer")
-		{
-			player iPrintLn(text);
-		}
+			player iPrintLn(text, param); // undefined param is left out
 	}
 }
 
@@ -657,6 +654,7 @@ onConnected()
 		self.pers["matchinfo_nickWarningLastTime"] = 0;
 		self.pers["matchinfo_badNick"] = false;
 		self.pers["matchinfo_error"] = "";
+		self.pers["matchinfo_status"] = &"ZPAM_MATCHINFO_STATUS_OK";	// shown in the menu, translated
 		self.pers["matchinfo_color"] = "";
 
 		// Show warning about unknown player
@@ -664,9 +662,9 @@ onConnected()
 		{
 			if (self matchPlayerIsAllowed() == false) {
 				if (self matchPlayerGetData("uuid") == "")
-					iprint_to_team_players(self.name + "^1 is not logged into the match!");
+					iprint_to_team_players(&"ZPAM_MATCHINFO_PLAYER_NOT_LOGGED_IN", self);
 				else
-					iprint_to_team_players(self.name + "^1 is not assigned to any team!");
+					iprint_to_team_players(&"ZPAM_MATCHINFO_PLAYER_NOT_ASSIGNED", self);
 			} else {
 				//iprint_to_team_players(self.name + "^7's name: " + self matchPlayerGetData("name"));
 				//iprint_to_team_players(self.name + "^7's team: " + self matchPlayerGetData("team_name"));
@@ -787,7 +785,7 @@ printMatchDataInfo() {
 			team2_color = maps\mp\gametypes\_scoreboard::getTeamColorCode("allies");
 		}
 
-		self iPrintLn("Match is activated and being recorded.");
+		self iPrintLn(&"ZPAM_MATCHINFO_ACTIVATED");
 		// Team1 vs Team2
 		self iPrintLn("- [" + team1_color + removeColorsFromString(matchGetData("team1_name")) + "^7]  vs  [" + team2_color + removeColorsFromString(matchGetData("team2_name")) + "^7]");
 		//self iPrintLn("- Match ID: " + matchGetData("match_id"));
@@ -796,20 +794,20 @@ printMatchDataInfo() {
 		maps = matchGetData("maps");
 		if (maps.size > 0) {
 			if (maps.size == 1) {
-				self iPrintLn("- Map: " + GetMapName(maps[0]));
+				self iPrintLn(&"ZPAM_MATCHINFO_MAP", GetMapName(maps[0]));
 			} else {
 				mapsString = "";
 				for (i = 0; i < maps.size; i++) {
 					if (i > 0) mapsString += ", ";
 					mapsString += GetMapName(maps[i]);
 				}
-				self iPrintLn("- Maps: " + mapsString);
+				self iPrintLn(&"ZPAM_MATCHINFO_MAPS", mapsString);
 			}
 		}
 
 		teamNum = self matchPlayerGetData("team"); // team1 / team2 / ""
 		if (!self matchPlayerIsAllowed()) {
-			self iPrintLn("^3- You are not assigned to any team!^7");
+			self iPrintLn(&"ZPAM_MATCHINFO_YOU_NOT_ASSIGNED_ITEM");
 		}
 	}
 
@@ -1198,7 +1196,7 @@ waitForPlayerOrClear(playersLast)
 		if (resetCount >= 4)
 		{
 			clear();
-			iprintln("Info about teams was cleared.");
+			iprintln(&"ZPAM_MATCHINFO_CLEARED");
 			return;
 		}
 
@@ -1302,8 +1300,14 @@ UpdatePlayerCvars()
 		// Rename teams when matchinfo is without team names
 		if (game["scr_matchinfo"] == 1 && isDefined(self.pers["team"]) && (self.pers["team"] == "allies" || self.pers["team"] == "axis"))
 		{
-			name_left  = "My Team";
-			name_right = "Enemy";
+			name_left  = "@ZPAM_MATCHINFO_MY_TEAM";
+			name_right = "@ZPAM_MATCHINFO_ENEMY";
+		}
+		// Team names "Team 1" / "Team 2" (game["match_teamX_name"] stays English, it's saved into server cvars)
+		else if (game["scr_matchinfo"] == 1)
+		{
+			name_left  = getMatchTeamNumberName(teamNum_left);
+			name_right = getMatchTeamNumberName(teamNum_right);
 		}
 		// Handle empty teams
 		if (name_left == "")  name_left = "?";
@@ -1364,30 +1368,6 @@ UpdatePlayerCvars()
 
 
 
-		matchtimetext = "";
-		halfInfo = "";
-		if (game["match_totaltime_text"] != "")
-		{
-			matchtimetext = "Match time:   " + game["match_totaltime_text"];
-
-			if (!game["readyup_first_run"] && !level.in_bash)
-			{
-				if (level.gametype == "sd")
-				{
-					if (!game["is_halftime"])
-						halfInfo = "Rounds to half:   " + (level.halfround - game["round"]);
-					else
-						halfInfo = "First half score:   " + game["half_1_"+side_right+"_score"] + " : " + game["half_1_"+side_left+"_score"];
-				}
-				else
-					if (!game["is_halftime"])
-						halfInfo = "First half";
-					else
-						halfInfo = "Second half";
-			}
-		}
-
-
 		// For players in readyup in match show match info
 		if (matchIsActivated() && level.in_readyup && (self.pers["team"] != "streamer")) {
 			info_players = "";
@@ -1397,16 +1377,30 @@ UpdatePlayerCvars()
 				info_players = level.match_description_players2 + "^7 | " + level.match_description_players1;
 
 			info_warning = "";
-			if (level.match_description_playersUnknown != "")
-				info_warning += "^3Unknown players: " + level.match_description_playersUnknown + "^7\n";
 			if (!self matchPlayerIsAllowed()) {
 				if (self matchPlayerGetData("uuid") == "")
-					info_warning += "^1You are not logged into the match!^7";
+					info_warning = "not_logged_in";
 				else
-					info_warning += "^1You are not assigned to any team!^7";
+					info_warning = "not_assigned";
 			}
 
-			self setClientCvarIfChanged("ui_matchinfo_info", info_warning);
+			if (level.match_description_playersUnknown != "")
+			{
+				signature = "unknown|" + level.match_description_playersUnknown + "|" + info_warning;
+				warning = undefined; // left out
+				if (info_warning == "not_logged_in")
+					warning = &"ZPAM_MATCHINFO_NOT_LOGGED_IN";
+				else if (info_warning == "not_assigned")
+					warning = &"ZPAM_MATCHINFO_NOT_ASSIGNED";
+				self setClientCvarLocalizedIfChanged("ui_matchinfo_info", signature, &"ZPAM_MATCHINFO_UNKNOWN_PLAYERS_INFO", level.match_description_playersUnknown, warning);
+			}
+			else if (info_warning == "not_logged_in")
+				self setClientCvarIfChanged("ui_matchinfo_info", "@ZPAM_MATCHINFO_NOT_LOGGED_IN");
+			else if (info_warning == "not_assigned")
+				self setClientCvarIfChanged("ui_matchinfo_info", "@ZPAM_MATCHINFO_NOT_ASSIGNED");
+			else
+				self setClientCvarIfChanged("ui_matchinfo_info", "");
+
 			self setClientCvarIfChanged("ui_matchinfo_round", info_players);
 			self setClientCvarIfChanged("ui_matchinfo_state", ""); // not used in ingame
 			self setClientCvarIfChanged("ui_matchinfo_halfInfo", "");
@@ -1414,10 +1408,43 @@ UpdatePlayerCvars()
 
 		} else {
 			self setClientCvarIfChanged("ui_matchinfo_info", "");
-			self setClientCvarIfChanged("ui_matchinfo_round", game["match_round"]);
-			self setClientCvarIfChanged("ui_matchinfo_state", game["match_state"]);
-			self setClientCvarIfChanged("ui_matchinfo_halfInfo", halfInfo);
-			self setClientCvarIfChanged("ui_matchinfo_matchtime", matchtimetext);
+			self updateRoundCvar();
+			self updateStateCvar();
+
+			if (game["match_totaltime_text"] != "")
+			{
+				self setClientCvarLocalizedIfChanged("ui_matchinfo_matchtime", "time|" + game["match_totaltime_text"], &"ZPAM_MATCHINFO_MATCH_TIME", game["match_totaltime_text"]);
+
+				if (!game["readyup_first_run"] && !level.in_bash)
+				{
+					if (level.gametype == "sd")
+					{
+						if (!game["is_halftime"])
+						{
+							roundsToHalf = level.halfround - game["round"];
+							self setClientCvarLocalizedIfChanged("ui_matchinfo_halfInfo", "tohalf|" + roundsToHalf, &"ZPAM_MATCHINFO_ROUNDS_TO_HALF", roundsToHalf);
+						}
+						else
+						{
+							score1 = game["half_1_"+side_right+"_score"];
+							score2 = game["half_1_"+side_left+"_score"];
+							self setClientCvarLocalizedIfChanged("ui_matchinfo_halfInfo", "half1|" + score1 + "|" + score2, &"ZPAM_MATCHINFO_FIRST_HALF_SCORE", score1, score2);
+						}
+					}
+					else
+						if (!game["is_halftime"])
+							self setClientCvarIfChanged("ui_matchinfo_halfInfo", "@ZPAM_MATCHINFO_FIRST_HALF");
+						else
+							self setClientCvarIfChanged("ui_matchinfo_halfInfo", "@ZPAM_MATCHINFO_SECOND_HALF");
+				}
+				else
+					self setClientCvarIfChanged("ui_matchinfo_halfInfo", "");
+			}
+			else
+			{
+				self setClientCvarIfChanged("ui_matchinfo_matchtime", "");
+				self setClientCvarIfChanged("ui_matchinfo_halfInfo", "");
+			}
 		}
 
 
@@ -1498,29 +1525,71 @@ UpdateCvarsForPlayers()
 }
 
 
-getTimeString()
+// Name of team in matchinfo without team names ("Team 1" / "Team 2"), for menu cvar
+getMatchTeamNumberName(teamNum)
 {
-	if (level.gametype == "sd")
+	if (teamNum == "team1")
+		return "@ZPAM_MATCHINFO_TEAM_1";
+	return "@ZPAM_MATCHINFO_TEAM_2";
+}
+
+// Round info for menu: "Round 7 | MR12 OT"
+// (game["match_round"] contains the same text in English for match data upload and server info cvars)
+updateRoundCvar()
+{
+	if (level.gametype != "sd")
 	{
-		if (level.matchstarted) {
-			if (level.in_strattime) {
-				return "STRAT " + formatTime(int(level.strat_time - 1 - int((gettime() - level.starttime)/1000)));
-			} else if (level.roundended) {
-				if (level.roundwinner == "allies")
-					return "Allies Win";
-				else if (level.roundwinner == "axis")
-					return "Axis Win";
-				else if (level.roundwinner == "draw")
-					return "Draw";
-			} else if (level.roundstarted) {
-				if (level.bombplanted)
-					return "BOMB " + formatTime(int(level.bombtimer - 1 - int((gettime() - level.bombtimerstart)/1000)));
-				else
-					return formatTime(level.strat_time + int((level.roundlength * 60) - int((gettime() - level.starttime)/1000)));
-			}
-		}
+		self setClientCvarIfChanged("ui_matchinfo_round", "");
+		return;
 	}
-	return "";
+
+	mr = "";
+	if (level.matchround > 0)
+		mr = " | MR" + (level.matchround / 2);
+
+	if (game["overtime_active"])
+		self setClientCvarLocalizedIfChanged("ui_matchinfo_round", "roundot|" + game["round"] + "|" + mr, &"ZPAM_MATCHINFO_ROUND_OT", game["round"], mr);
+	else
+		self setClientCvarLocalizedIfChanged("ui_matchinfo_round", "round|" + game["round"] + "|" + mr, &"ZPAM_MATCHINFO_ROUND", game["round"], mr);
+}
+
+// State of match for menu: Timeout, Ready-up, Bash or time in round
+updateStateCvar()
+{
+	if (level.in_timeout)
+		self setClientCvarIfChanged("ui_matchinfo_state", "@ZPAM_MATCHINFO_STATE_TIMEOUT");
+	else if (level.in_readyup)
+		self setClientCvarIfChanged("ui_matchinfo_state", "@ZPAM_MATCHINFO_STATE_READYUP");
+	else if (level.in_bash)
+		self setClientCvarIfChanged("ui_matchinfo_state", "@ZPAM_MATCHINFO_STATE_BASH");
+	else if (level.gametype == "sd" && level.matchstarted && level.in_strattime)
+	{
+		time = formatTime(int(level.strat_time - 1 - int((gettime() - level.starttime)/1000)));
+		self setClientCvarLocalizedIfChanged("ui_matchinfo_state", "strat|" + time, &"ZPAM_MATCHINFO_STATE_STRAT", time);
+	}
+	else if (level.gametype == "sd" && level.matchstarted && level.roundended)
+	{
+		if (level.roundwinner == "allies")
+			self setClientCvarIfChanged("ui_matchinfo_state", "@ZPAM_MATCHINFO_STATE_ALLIES_WIN");
+		else if (level.roundwinner == "axis")
+			self setClientCvarIfChanged("ui_matchinfo_state", "@ZPAM_MATCHINFO_STATE_AXIS_WIN");
+		else if (level.roundwinner == "draw")
+			self setClientCvarIfChanged("ui_matchinfo_state", "@ZPAM_MATCHINFO_STATE_DRAW");
+		else
+			self setClientCvarIfChanged("ui_matchinfo_state", "");
+	}
+	else if (level.gametype == "sd" && level.matchstarted && level.roundstarted)
+	{
+		if (level.bombplanted)
+		{
+			time = formatTime(int(level.bombtimer - 1 - int((gettime() - level.bombtimerstart)/1000)));
+			self setClientCvarLocalizedIfChanged("ui_matchinfo_state", "bomb|" + time, &"ZPAM_MATCHINFO_STATE_BOMB", time);
+		}
+		else
+			self setClientCvarIfChanged("ui_matchinfo_state", formatTime(level.strat_time + int((level.roundlength * 60) - int((gettime() - level.starttime)/1000))));
+	}
+	else
+		self setClientCvarIfChanged("ui_matchinfo_state", "");
 }
 
 
@@ -1758,7 +1827,7 @@ refresh(firstMapRestart)
 
 
 
-		// Round info
+		// Round info (English, for match data upload and server cvar; players see updateRoundCvar())
 		if (level.gametype == "sd")
 		{
 			game["match_round"] = "Round " + game["round"];
@@ -1773,19 +1842,10 @@ refresh(firstMapRestart)
 			game["match_round"] = "";
 
 
-		// State of match
-		if (level.in_timeout)
-			game["match_state"] = "Timeout";
-		else if (level.in_readyup)
-			game["match_state"] = "Ready-up";
-		else if (level.in_bash)
-			game["match_state"] = "Bash";
-		else {
-			game["match_state"] = getTimeString();
-		}
+		// State of match is set for each player in updateStateCvar()
 
 
-		// Public info
+		// Public info (server cvar, stays English)
 		match_info = ""; 
 		// Toujane 0:0  Ready-up
 		// Toujane 3:3  Round 7 / 24
@@ -1889,8 +1949,8 @@ playerNames()
 						if (getTime() - player.pers["matchinfo_nickWarningLastTime"] > 8000)
 						{
 							player iprintlnbold(" ");
-							player iprintlnbold("^3Please rename yourself");
-							player iprintlnbold("^3Your nickname must include your player name: ^7'" + match_name + "'");
+							player iprintlnbold(&"ZPAM_MATCHINFO_RENAME");
+							player iprintlnbold(&"ZPAM_MATCHINFO_RENAME_NICK", match_name);
 							player iprintlnbold(" ");
 							player iprintlnbold(" ");
 
@@ -1936,6 +1996,10 @@ generateMatchDescription()
 	level.match_players_nicknames = "";
 	level.match_players_side = "";
 	level.match_players_status = "";
+	level.match_players_side_list = [];	// translated parts of the columns (see addColumnRow)
+	level.match_players_status_list = [];
+	level.match_players_side_bytes = 0;
+	level.match_players_status_bytes = 0;
 
 	if (!matchIsActivated()) {
 		return;
@@ -1996,6 +2060,7 @@ generateMatchDescription()
 		}
 
 		player.pers["matchinfo_error"] = "";
+		player.pers["matchinfo_status"] = &"ZPAM_MATCHINFO_STATUS_OK";	// shown in the menu, translated
 		player.pers["matchinfo_color"] = "";
 
 		// Create colored strings of players in teams and their status
@@ -2008,6 +2073,7 @@ generateMatchDescription()
 						strPlayers1 += ", ";
 
 					player.pers["matchinfo_error"] = "Player has not joined a side yet";
+					player.pers["matchinfo_status"] = &"ZPAM_MATCHINFO_STATUS_NO_SIDE";	// shown in the menu, translated
 					player.pers["matchinfo_color"] = "^5"; // cyan, team not selected yet
 
 					if (player.pers["team"] == "allies" || player.pers["team"] == "axis")
@@ -2016,23 +2082,29 @@ generateMatchDescription()
 						{
 							if (game["match_team1_side"] != player.pers["team"]) {
 								player.pers["matchinfo_error"] = "Player is on the wrong side (" + player.pers["team"] + " instead of " + game["match_team1_side"] + ")";
+								player.pers["matchinfo_status"] = localizedMessage(&"ZPAM_MATCHINFO_STATUS_WRONG_SIDE", teamText(player.pers["team"]), teamText(game["match_team1_side"]));	// shown in the menu, translated
 								player.pers["matchinfo_color"] = "^1"; // red, wrong side
 							} else if (player.pers["matchinfo_badNick"]) {
 								player.pers["matchinfo_error"] = "Player's nickname does not contain user name";
+								player.pers["matchinfo_status"] = &"ZPAM_MATCHINFO_STATUS_BAD_NICK";	// shown in the menu, translated
 								player.pers["matchinfo_color"] = "^1"; // red, wrong nick
 							} else {
 								player.pers["matchinfo_error"] = "";
+								player.pers["matchinfo_status"] = &"ZPAM_MATCHINFO_STATUS_OK";	// shown in the menu, translated
 								player.pers["matchinfo_color"] = "^2"; // green, correct
 							}
 						} else if (startsWith(game["match_team1_side"], "player_")) {
 							if (game["match_team1_side"] != "player_" + (player getEntityNumber())) {
 								player.pers["matchinfo_error"] = "Player is not in the correct team";
+								player.pers["matchinfo_status"] = &"ZPAM_MATCHINFO_STATUS_WRONG_TEAM";	// shown in the menu, translated
 								player.pers["matchinfo_color"] = "^1"; // red, wrong side
 							} else if (player.pers["matchinfo_badNick"]) {
 								player.pers["matchinfo_error"] = "Player's nickname does not contain user name";
+								player.pers["matchinfo_status"] = &"ZPAM_MATCHINFO_STATUS_BAD_NICK";	// shown in the menu, translated
 								player.pers["matchinfo_color"] = "^1"; // red, wrong nick
 							} else {
 								player.pers["matchinfo_error"] = "";
+								player.pers["matchinfo_status"] = &"ZPAM_MATCHINFO_STATUS_OK";	// shown in the menu, translated
 								player.pers["matchinfo_color"] = "^2"; // green, correct
 							}
 						}
@@ -2051,6 +2123,7 @@ generateMatchDescription()
 						strPlayers2 += ", ";
 
 					player.pers["matchinfo_error"] = "Player has not joined a side yet";
+					player.pers["matchinfo_status"] = &"ZPAM_MATCHINFO_STATUS_NO_SIDE";	// shown in the menu, translated
 					player.pers["matchinfo_color"] = "^5"; // cyan, team not selected yet
 
 					if (player.pers["team"] == "allies" || player.pers["team"] == "axis")
@@ -2059,23 +2132,29 @@ generateMatchDescription()
 						{
 							if (game["match_team2_side"] != player.pers["team"]) {
 								player.pers["matchinfo_error"] = "Player is on the wrong side (" + player.pers["team"] + " instead of " + game["match_team2_side"] + ")";
+								player.pers["matchinfo_status"] = localizedMessage(&"ZPAM_MATCHINFO_STATUS_WRONG_SIDE", teamText(player.pers["team"]), teamText(game["match_team2_side"]));	// shown in the menu, translated
 								player.pers["matchinfo_color"] = "^1"; // red, wrong side
 							} else if (player.pers["matchinfo_badNick"]) {
 								player.pers["matchinfo_error"] = "Player's nickname does not contain user name";
+								player.pers["matchinfo_status"] = &"ZPAM_MATCHINFO_STATUS_BAD_NICK";	// shown in the menu, translated
 								player.pers["matchinfo_color"] = "^1"; // red, wrong nick
 							} else {
 								player.pers["matchinfo_error"] = "";
+								player.pers["matchinfo_status"] = &"ZPAM_MATCHINFO_STATUS_OK";	// shown in the menu, translated
 								player.pers["matchinfo_color"] = "^2"; // green, correct
 							}
 						} else if (startsWith(game["match_team2_side"], "player_")) { // DM
 							if (game["match_team2_side"] != "player_" + (player getEntityNumber())) {
 								player.pers["matchinfo_error"] = "Player is not in the correct team";
+								player.pers["matchinfo_status"] = &"ZPAM_MATCHINFO_STATUS_WRONG_TEAM";	// shown in the menu, translated
 								player.pers["matchinfo_color"] = "^1"; // red, wrong side
 							} else if (player.pers["matchinfo_badNick"]) {
 								player.pers["matchinfo_error"] = "Player's nickname does not contain user name";
+								player.pers["matchinfo_status"] = &"ZPAM_MATCHINFO_STATUS_BAD_NICK";	// shown in the menu, translated
 								player.pers["matchinfo_color"] = "^1"; // red, wrong nick
 							} else {
 								player.pers["matchinfo_error"] = "";
+								player.pers["matchinfo_status"] = &"ZPAM_MATCHINFO_STATUS_OK";	// shown in the menu, translated
 								player.pers["matchinfo_color"] = "^2"; // green, correct
 							}
 						}
@@ -2099,16 +2178,15 @@ generateMatchDescription()
 		if (!found) {
 			players_unknown[players_unknown.size] = player;
 			player.pers["matchinfo_error"] = "Player does not belong to any team / match";
+			player.pers["matchinfo_status"] = &"ZPAM_MATCHINFO_STATUS_UNKNOWN";	// shown in the menu, translated
 			player.pers["matchinfo_color"] = "^3"; // yellow, unknown player
 		}
 	}
 
 
-	// Add line to player list
-	level.match_players_names += 		"Match player name:" + "\n\n";
-	level.match_players_nicknames += 	"Nick:" + "\n\n";
-	level.match_players_side += 		"Side:" + "\n\n";
-	level.match_players_status += 		"Status:" + "\n\n";
+	// Column headings are added in updateMenuCvars() (localized)
+	// The plain texts of the columns are the signatures of the cvars; side and status are shown from the translated lists
+	// (matchinfo_error stays English - it's also used for server log and match data upload, _matchinfo_ready_timeout)
 
 	for (j = 0; j < players_team1.size; j++) {
 		player = players_team1[j];
@@ -2118,6 +2196,8 @@ generateMatchDescription()
 		level.match_players_nicknames += 	"^7" + player.pers["matchinfo_color"] + removeColorsFromString(player.name) + "\n";
 		level.match_players_side += 		"^7" + player.pers["matchinfo_color"] + player.pers["team"] + "\n";
 		level.match_players_status += 		"^7" + player.pers["matchinfo_color"] + iff(player.pers["matchinfo_error"] == "", "Ok", player.pers["matchinfo_error"]) + "\n";
+		addColumnRow("side", player.pers["matchinfo_color"], teamText(player.pers["team"]), 20);
+		addColumnRow("status", player.pers["matchinfo_color"], player.pers["matchinfo_status"], statusBytes(player));
 	}
 	// Loop match players and find not connected players
 	for (j = 0; j < match_players1_name_arr.size; j++) {
@@ -2131,6 +2211,8 @@ generateMatchDescription()
 			level.match_players_nicknames += 	"^7" + "-" + "\n";
 			level.match_players_side += 		"^7" + "-" + "\n";
 			level.match_players_status += 		"^7" + "Not connected" + "\n";
+			addColumnRow("side", "", "-", 2);
+			addColumnRow("status", "", &"ZPAM_MATCHINFO_STATUS_NOT_CONNECTED", 40);
 		}
 	}
 
@@ -2138,6 +2220,8 @@ generateMatchDescription()
 	level.match_players_nicknames += 	"\n";
 	level.match_players_side += 		"\n";
 	level.match_players_status += 		"\n";
+	addColumnRow("side", "", "", 0);
+	addColumnRow("status", "", "", 0);
 
 	for (j = 0; j < players_team2.size; j++) {
 		player = players_team2[j];
@@ -2147,6 +2231,8 @@ generateMatchDescription()
 		level.match_players_nicknames += 	"^7" + player.pers["matchinfo_color"] + removeColorsFromString(player.name) + "\n";
 		level.match_players_side += 		"^7" + player.pers["matchinfo_color"] + player.pers["team"] + "\n";
 		level.match_players_status += 		"^7" + player.pers["matchinfo_color"] + iff(player.pers["matchinfo_error"] == "", "Ok", player.pers["matchinfo_error"]) + "\n";
+		addColumnRow("side", player.pers["matchinfo_color"], teamText(player.pers["team"]), 20);
+		addColumnRow("status", player.pers["matchinfo_color"], player.pers["matchinfo_status"], statusBytes(player));
 	}
 	// Loop match players and find not connected players
 	for (j = 0; j < match_players2_name_arr.size; j++) {
@@ -2160,6 +2246,8 @@ generateMatchDescription()
 			level.match_players_nicknames += 	"^7" + "-" + "\n";
 			level.match_players_side += 		"^7" + "-" + "\n";
 			level.match_players_status += 		"^7" + "Not connected" + "\n";
+			addColumnRow("side", "", "-", 2);
+			addColumnRow("status", "", &"ZPAM_MATCHINFO_STATUS_NOT_CONNECTED", 40);
 		}
 	}
 
@@ -2167,6 +2255,8 @@ generateMatchDescription()
 	level.match_players_nicknames += 	"\n";
 	level.match_players_side += 		"\n";
 	level.match_players_status += 		"\n";
+	addColumnRow("side", "", "", 0);
+	addColumnRow("status", "", "", 0);
 
 	for (j = 0; j < players_unknown.size; j++) {
 		player = players_unknown[j];
@@ -2176,6 +2266,8 @@ generateMatchDescription()
 		level.match_players_nicknames += 	"^7" + player.pers["matchinfo_color"] + removeColorsFromString(player.name) + "\n";
 		level.match_players_side += 		"^7" + player.pers["matchinfo_color"] + player.pers["team"] + "\n";
 		level.match_players_status += 		"^7" + player.pers["matchinfo_color"] + player.pers["matchinfo_error"] + "\n";
+		addColumnRow("side", player.pers["matchinfo_color"], teamText(player.pers["team"]), 20);
+		addColumnRow("status", player.pers["matchinfo_color"], player.pers["matchinfo_status"], statusBytes(player));
 	}
 
 
@@ -2273,38 +2365,155 @@ generateMatchDescription()
 
 
 
-	level.match_description = 
-		"Match: [" + maps\mp\gametypes\_scoreboard::getTeamColorCode("allies") + removeColorsFromString(matchGetData("team1_name")) + "^7]  vs  [" + maps\mp\gametypes\_scoreboard::getTeamColorCode("axis") + removeColorsFromString(matchGetData("team2_name")) + "^7]\n";// +
-		//"Team 1: " + strPlayers1 + "^7\n" +
-		//"Team 2: " + strPlayers2 + "^7\n";
-
-	if (strPlayersUnknown != "")
-		level.match_description += "^3Unknown players: " + strPlayersUnknown + "^7\n";
+	// Parts of the match description, the text is put together in updateMenuCvars() (localized)
+	level.match_description = "1"; // description exists
+	level.match_description_teams = "[" + maps\mp\gametypes\_scoreboard::getTeamColorCode("allies") + removeColorsFromString(matchGetData("team1_name")) + "^7]  vs  [" + maps\mp\gametypes\_scoreboard::getTeamColorCode("axis") + removeColorsFromString(matchGetData("team2_name")) + "^7]";
 
     // Format:  BO1 | 5v5
-	level.match_description += "Format:  " + match_format + " | ";
+	level.match_description_format = match_format;
 	if (match_minPlayerCount > 0)
-		level.match_description += match_minPlayerCount + "v" + match_minPlayerCount;
-	else
-		level.match_description += "no player limit";
-	level.match_description += "\n";
+		level.match_description_format += " | " + match_minPlayerCount + "v" + match_minPlayerCount;
+	level.match_description_noPlayerLimit = (match_minPlayerCount <= 0);
 
-	if (match_maps_arr.size > 0) {
-		level.match_description += "Maps:  ";
-		for (j = 0; j < match_maps_arr.size; j++) {
-			if (j != 0)
-				level.match_description += ", ";
-			level.match_description += GetMapName(match_maps_arr[j]);
+	level.match_description_maps = "";
+	for (j = 0; j < match_maps_arr.size; j++) {
+		if (j != 0)
+			level.match_description_maps += ", ";
+		level.match_description_maps += GetMapName(match_maps_arr[j]);
+	}
+}
+
+
+// Sets cvars of match info menu (called for each player every second while the menu is opened)
+updateMenuCvars()
+{
+	// Match description
+	if (level.match_description == "")
+		self setClientCvarIfChanged("ui_matchinfo_description", "");
+	else
+	{
+		// Empty parts are hidden, each line ends with new line
+		unknownLabel = "";
+		unknownPlayers = "";
+		if (level.match_description_playersUnknown != "")
+		{
+			unknownLabel = &"ZPAM_MATCHINFO_DESCRIPTION_UNKNOWN";
+			unknownPlayers = level.match_description_playersUnknown + "^7\n";
 		}
-		level.match_description += "\n";
+
+		mapsLabel = "";
+		maps = "";
+		if (level.match_description_maps != "")
+		{
+			mapsLabel = &"ZPAM_MATCHINFO_DESCRIPTION_MAPS";
+			maps = level.match_description_maps + "\n";
+		}
+
+		warningLabel = "";
+		warningCount = "";
+		warningType = "";
+		if (level.match_missingPlayers > 0) {
+			warningLabel = &"ZPAM_MATCHINFO_DESCRIPTION_MISSING";
+			warningCount = level.match_missingPlayers + "^7\n";
+			warningType = "missing";
+		} else if (level.match_unjoinedPlayers > 0) {
+			warningLabel = &"ZPAM_MATCHINFO_DESCRIPTION_UNJOINED";
+			warningCount = level.match_unjoinedPlayers + "^7\n";
+			warningType = "unjoined";
+		} else if (level.match_mixedPlayers > 0) {
+			warningLabel = &"ZPAM_MATCHINFO_DESCRIPTION_MIXED";
+			warningCount = level.match_mixedPlayers + "^7\n";
+			warningType = "mixed";
+		}
+
+		// Badly named players are the last line (parameters after the last placeholder are added at the end of the text)
+		badlyNamedLabel = "";
+		badlyNamedCount = "";
+		if (level.match_badlyNamedPlayers > 0) {
+			badlyNamedLabel = &"ZPAM_MATCHINFO_DESCRIPTION_BADLY_NAMED";
+			badlyNamedCount = level.match_badlyNamedPlayers + "^7\n";
+		}
+
+		signature = "desc|" + level.match_description_teams + "|" + level.match_description_playersUnknown + "|" + level.match_description_format + "|" + level.match_description_noPlayerLimit + "|" +
+			level.match_description_maps + "|" + warningType + warningCount + "|" + badlyNamedCount;
+
+		if (level.match_description_noPlayerLimit)
+			text = &"ZPAM_MATCHINFO_DESCRIPTION_NO_LIMIT";
+		else
+			text = &"ZPAM_MATCHINFO_DESCRIPTION";
+
+		self setClientCvarLocalizedIfChanged("ui_matchinfo_description", signature, text, level.match_description_teams, unknownLabel, unknownPlayers, level.match_description_format, mapsLabel, maps, warningLabel, warningCount, badlyNamedLabel, badlyNamedCount);
 	}
 
-	if (level.match_missingPlayers > 0)
-		level.match_description += "^1There are " + level.match_missingPlayers + " missing players!^7\n";
-	else if (level.match_unjoinedPlayers > 0)
-		level.match_description += "^1There are " + level.match_unjoinedPlayers + " unjoined players!^7\n";
-	else if (level.match_mixedPlayers > 0)
-		level.match_description += "^1There are " + level.match_mixedPlayers + " mixed players!^7\n";
-	if (level.match_badlyNamedPlayers > 0)
-		level.match_description += "^1There are " + level.match_badlyNamedPlayers + " badly named players!^7\n";
+	// List of players
+	if (!matchIsActivated())
+	{
+		self setClientCvarIfChanged("ui_matchinfo_players_names", "@ZPAM_MATCHINFO_NOT_ACTIVATED");
+		self setClientCvarIfChanged("ui_matchinfo_players_nicknames", "");
+		self setClientCvarIfChanged("ui_matchinfo_players_side", "");
+		self setClientCvarIfChanged("ui_matchinfo_players_status", "");
+	}
+	else
+	{
+		self setClientCvarLocalizedIfChanged("ui_matchinfo_players_names", 		level.match_players_names, 		&"ZPAM_MATCHINFO_COLUMN_NAME", 		limitMenuText(level.match_players_names));
+		self setClientCvarLocalizedIfChanged("ui_matchinfo_players_nicknames", 	level.match_players_nicknames, 	&"ZPAM_MATCHINFO_COLUMN_NICK", 		limitMenuText(level.match_players_nicknames));
+		self setClientCvarLocalizedIfChanged("ui_matchinfo_players_side", 		level.match_players_side, 		&"ZPAM_MATCHINFO_COLUMN_SIDE", 		localizedList(level.match_players_side_list));
+		self setClientCvarLocalizedIfChanged("ui_matchinfo_players_status", 	level.match_players_status, 	&"ZPAM_MATCHINFO_COLUMN_STATUS", 	localizedList(level.match_players_status_list));
+	}
+}
+
+// Row of the translated column "side" / "status" of the player list: color, value (plain or translated), line break
+// The column is one message of at most 1023 bytes (the key names and the parameters are sent, see CoD2x localizedMessage),
+// so the rows are counted by "bytes" (about the size of the value) and the rows that don't fit are replaced by "..."
+addColumnRow(column, color, value, bytes)
+{
+	if (column == "status")	{ list = level.match_players_status_list; used = level.match_players_status_bytes; }
+	else			{ list = level.match_players_side_list; used = level.match_players_side_bytes; }
+
+	if (used < 0) // full
+		return;
+
+	bytes += color.size + 6; // "^7", line break and the separators of the parameters
+	if (used + bytes > 850)
+	{
+		list[list.size] = "^7...";
+		list[list.size] = "\n";
+		used = -1;
+	}
+	else
+	{
+		list[list.size] = "^7" + color;
+		list[list.size] = value;
+		list[list.size] = "\n";
+		used += bytes;
+	}
+
+	if (column == "status")	{ level.match_players_status_list = list; level.match_players_status_bytes = used; }
+	else			{ level.match_players_side_list = list; level.match_players_side_bytes = used; }
+}
+
+// Size of the translated status of the player (see addColumnRow)
+statusBytes(player)
+{
+	if (startsWith(player.pers["matchinfo_error"], "Player is on the wrong side"))
+		return 75; // message in message with two team names
+	return 40;
+}
+
+// Translated name of a team ("allies", "axis", "spectator", "streamer"), "-" for no team
+teamText(team)
+{
+	if (team == "allies")		return &"ZPAM_TEAM_ALLIES";
+	if (team == "axis")		return &"ZPAM_TEAM_AXIS";
+	if (team == "spectator")	return &"ZPAM_TEAM_SPECTATORS";
+	if (team == "streamer")		return &"ZPAM_TEAM_STREAMER";
+	return "-";
+}
+
+// Limit size of text (setClientCvar command has limit of 1024 characters)
+limitMenuText(text)
+{
+	if (text.size > 900)
+		return getsubstr(text, 0, 900);
+	return text;
 }

@@ -2,7 +2,7 @@
 
 Load()
 {
-	game["rules_leagueString"] = &"Strategy Planning Mode";
+	game["rules_leagueString"] = &"ZPAM_GAMETYPE_STRAT";
 	game["rules_formatString"] = &""; // default
 
 	game["ruleCvars"] = GetCvars(game["ruleCvars"]);
