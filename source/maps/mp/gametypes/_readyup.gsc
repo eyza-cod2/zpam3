@@ -337,7 +337,7 @@ onPlayerKilling(eInflictor, eAttacker, iDamage, sMeansOfDeath, sWeapon, vDir, sH
 	if (self.pers["killer"] || (isPlayer(eAttacker) && self == eAttacker && sMeansOfDeath == "MOD_SUICIDE"))
 	{
 		// Send out an obituary message to all clients about the kill
-		obituary(self, eAttacker, sWeapon, sMeansOfDeath);
+		maps\mp\gametypes\_obituary::send(self, eAttacker, sWeapon, sMeansOfDeath);
 
 		self.sessionstate = "dead";
 

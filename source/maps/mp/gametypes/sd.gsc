@@ -832,7 +832,7 @@ onAfterPlayerKilled(eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir,
 		return;
 
 	// Send out an obituary message to all clients about the kill
-	obituary(self, attacker, sWeapon, sMeansOfDeath);
+	maps\mp\gametypes\_obituary::send(self, attacker, sWeapon, sMeansOfDeath);
 
 	// Weapon/Nade Drops
 	if (!isDefined(self.switching_teams) && level.roundstarted && !level.roundended)

@@ -105,6 +105,7 @@ InitModules()
 	thread maps\mp\gametypes\_menu_scoreboard::init(); // depends on matchinfo
 
 
+	thread maps\mp\gametypes\_obituary::init();
 	thread maps\mp\gametypes\_prone_peek_fix::Init();
 	thread maps\mp\gametypes\_mapvote::Init();
 	thread maps\mp\gametypes\_player_stat::init();

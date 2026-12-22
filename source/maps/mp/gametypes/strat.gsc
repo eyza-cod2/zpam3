@@ -372,7 +372,7 @@ onAfterPlayerKilled(eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir,
 	self endon("spawned");
 
 	// send out an obituary message to all clients about the kill
-	obituary(self, attacker, sWeapon, sMeansOfDeath);
+	maps\mp\gametypes\_obituary::send(self, attacker, sWeapon, sMeansOfDeath);
 
 	self.sessionstate = "dead";
 	self.statusicon = "hud_status_dead";
