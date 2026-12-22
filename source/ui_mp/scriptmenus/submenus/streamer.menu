@@ -50,6 +50,7 @@ menuDef
 		exec "setfromdvar cg_drawFPS_original cg_drawFPS";
 		exec "setfromdvar cg_xrayColorAllies_original cg_xrayColorAllies"; // CoD2x
 		exec "setfromdvar cg_xrayColorAxis_original cg_xrayColorAxis"; // CoD2x
+		exec "setfromdvar cl_hideServerIp_original cl_hideServerIp"; // CoD2x
 		exec "set con_gamemessagetime 15";	// killfeed seconds
 		exec "set cg_hudCompassSize 1.05";
 		exec "set cg_hudChatPosition 5 260";
@@ -60,6 +61,7 @@ menuDef
 		exec "set cg_drawCompass 0"; // CoD2x
 		exec "set cg_drawSpectatedPlayerName 0"; // CoD2x
 		exec "set con_printDoubleColors 0"; // CoD2x
+		exec "set cl_hideServerIp 1"; // CoD2x - the IP of the server is not shown on the stream
 
 		exec "exec streamer.cfg"
 	}
@@ -74,6 +76,7 @@ menuDef
 		exec "setfromdvar cg_drawFPS cg_drawFPS_original";
 		exec "setfromdvar cg_xrayColorAllies cg_xrayColorAllies_original"; // CoD2x
 		exec "setfromdvar cg_xrayColorAxis cg_xrayColorAxis_original"; // CoD2x
+		exec "setfromdvar cl_hideServerIp cl_hideServerIp_original"; // CoD2x
 
 		exec "set cg_drawRadar 0"; // CoD2x
 		exec "set cg_drawCompass 1"; // CoD2x
