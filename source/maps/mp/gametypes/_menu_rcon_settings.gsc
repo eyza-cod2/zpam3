@@ -48,7 +48,6 @@ init()
 	cvar_names[cvar_names.size] = "scr_re_roundlength";		cvar_names_gt[cvar_names_gt.size] = "re";
 
 
-	cvar_names[cvar_names.size] = "scr_fast_reload_fix";		cvar_names_gt[cvar_names_gt.size] = "";
 	cvar_names[cvar_names.size] = "scr_shotgun_consistent";		cvar_names_gt[cvar_names_gt.size] = "";
 	cvar_names[cvar_names.size] = "g_shotgun_spread_fix";		cvar_names_gt[cvar_names_gt.size] = "";
 	cvar_names[cvar_names.size] = "scr_hitbox_hand_fix";		cvar_names_gt[cvar_names_gt.size] = "";
@@ -250,7 +249,7 @@ settingsOptions(response)
 	{
 		cvar_name = level.rcon_settings.cvar_names[i];
 
-		//Ex: debug_fastreload_1 starts with debug_fastreload_
+		//Ex: scr_killcam_1 starts with scr_killcam_
 		if (startsWith(response, cvar_name + "_"))
 		{
 			gt = level.rcon_settings.cvars_gt[i];

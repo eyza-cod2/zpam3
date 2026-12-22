@@ -87,7 +87,6 @@ GetCvars(arr)
 	arr = ruleCvarDefault(arr, "g_antilag", 1);					// Antilag 1 means that players ping is considered when calculating hit location - what you see on your monitor is also what the server will see
 	arr = ruleCvarDefault(arr, "g_knockback", 0);					// Speed energy if player is hitted by grenade, other player, etc; turned off to avoid "sliding" effect
 
-	arr = ruleCvarDefault(arr, "scr_fast_reload_fix", 1);				// Prevent players from shoting faster via double-scroll bug
 	arr = ruleCvarDefault(arr, "scr_shotgun_consistent", 1);			// Enable consistent shotgun to fix long shot kills and short range hits
 	arr = ruleCvarDefault(arr, "g_shotgun_spread_fix", 1);			// Enable consistent pellet spread
 	arr = ruleCvarDefault(arr, "scr_prone_peek_fix", 1);				// Prevent players from doing fast peeks from prone (time, after player can prone again will be increased)

@@ -7,7 +7,6 @@ init()
 	registerCvar("debug_shotgun", "BOOL", false);
 	registerCvar("debug_pronepeek", "BOOL", false);
 	registerCvar("debug_spectator", "BOOL", false);
-	registerCvar("debug_fastreload", "BOOL", false);
 	registerCvar("debug_handhitbox", "BOOL", false);
 	registerCvar("debug_torsohitbox", "BOOL", false);
 	registerCvar("debug_snowman", "BOOL", false);	// Snowman event log (_snowman.gsc::debug)
@@ -372,7 +371,6 @@ onCvarChanged(cvar, value, isRegisterTime)
 		case "debug_shotgun": 		level.debug_shotgun = value; return true;
 		case "debug_pronepeek": 	level.debug_pronepeek = value; return true;
 		case "debug_spectator": 	level.debug_spectator = value; return true;
-		case "debug_fastreload": 	level.debug_fastreload = value; return true;
 		case "debug_handhitbox": 	level.debug_handhitbox = value; return true;
 		case "debug_torsohitbox": 	level.debug_torsohitbox = value; return true;
 		case "debug_snowman": 	level.debug_snowman = value; return true;

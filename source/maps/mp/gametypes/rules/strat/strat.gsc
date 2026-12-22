@@ -65,7 +65,6 @@ GetCvars(arr)
 
 
 
-	arr = ruleCvarDefault(arr, "scr_fast_reload_fix", 1);				// Prevent players from shoting faster via double-scroll bug
 	arr = ruleCvarDefault(arr, "scr_shotgun_consistent", 1);			// Enable consistent shotgun to fix long shot kills and short range hits
 	arr = ruleCvarDefault(arr, "g_shotgun_spread_fix", 1);			// Enable consistent pellet spread
 	arr = ruleCvarDefault(arr, "scr_prone_peek_fix", 1);				// Prevent players from doing fast peeks from prone (time, after player can prone again will be increased)

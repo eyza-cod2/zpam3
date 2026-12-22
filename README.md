@@ -946,10 +946,8 @@ Distance is measured from the eye of the attacker to the pelvis of the enemy.
 
  ### How does the "Fast reload fix" works / what is it
  Fast reload is when you fire from KAR98 for example, press R to reload and then you scroll down 2x, you are able to shoot faster.
- PAM is blocking you from fast-switching weapon for short period of time after you fire from weapon.
- This take effect to following weapons: kar98k, kar98k_sniper, enfield, enfield_scope, mosin_nagant, mosin_nagant_sniper, springfield, shotgun.<br>
- You can debug fast-reload fix in game via command **/rcon debug_fastreload 1**.<br>
- **Fast reload fix is enabled by default.**
+ Since zPAM 4.14 this is fixed by CoD2x itself (1.4.7.1 and higher): a reload that is canceled by the weapon switch is followed by the rechamber of the bolt.<br>
+ The fix of zPAM (blocking the weapon switch for a short time after a shot) and its cvar scr_fast_reload_fix were removed.
 
 
 
