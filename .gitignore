@@ -3,3 +3,5 @@
 source_compiled
 /*.iwd
 /*.txt
+tests/game
+tests/results

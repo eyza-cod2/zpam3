@@ -1,0 +1,30 @@
+{
+    "matchId": "zpam-test-5v5",
+    "format": "BO1",
+    "maps": ["mp_toujane"],
+    "playersCount": 5,
+    "team1": {
+        "id": "team-a",
+        "name": "Team A",
+        "tag": "TA",
+        "players": [
+            { "uuid": "tc-a1", "name": "A1" },
+            { "uuid": "tc-a2", "name": "A2" },
+            { "uuid": "tc-a3", "name": "A3" },
+            { "uuid": "tc-a4", "name": "A4" },
+            { "uuid": "tc-a5", "name": "A5" }
+        ]
+    },
+    "team2": {
+        "id": "team-b",
+        "name": "Team B",
+        "tag": "TB",
+        "players": [
+            { "uuid": "tc-b1", "name": "B1" },
+            { "uuid": "tc-b2", "name": "B2" },
+            { "uuid": "tc-b3", "name": "B3" },
+            { "uuid": "tc-b4", "name": "B4" },
+            { "uuid": "tc-b5", "name": "B5" }
+        ]
+    }
+}
