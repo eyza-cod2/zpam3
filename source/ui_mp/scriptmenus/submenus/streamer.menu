@@ -48,6 +48,8 @@ menuDef
 		exec "setfromdvar cg_hudChatPosition_original cg_hudChatPosition";
 		exec "setfromdvar cg_drawLagometer_original cg_drawLagometer";
 		exec "setfromdvar cg_drawFPS_original cg_drawFPS";
+		exec "setfromdvar cg_xrayColorAllies_original cg_xrayColorAllies"; // CoD2x
+		exec "setfromdvar cg_xrayColorAxis_original cg_xrayColorAxis"; // CoD2x
 		exec "set con_gamemessagetime 15";	// killfeed seconds
 		exec "set cg_hudCompassSize 1.05";
 		exec "set cg_hudChatPosition 5 260";
@@ -70,6 +72,8 @@ menuDef
 		exec "setfromdvar cg_hudChatPosition cg_hudChatPosition_original";
 		exec "setfromdvar cg_drawLagometer cg_drawLagometer_original";
 		exec "setfromdvar cg_drawFPS cg_drawFPS_original";
+		exec "setfromdvar cg_xrayColorAllies cg_xrayColorAllies_original"; // CoD2x
+		exec "setfromdvar cg_xrayColorAxis cg_xrayColorAxis_original"; // CoD2x
 
 		exec "set cg_drawRadar 0"; // CoD2x
 		exec "set cg_drawCompass 1"; // CoD2x
@@ -252,6 +256,8 @@ menuDef
 	{
 		exec "set g_TeamColor_Allies " STREAMER_COLOR_KILLFEED_ALLIES;
 		exec "set g_TeamColor_Axis " STREAMER_COLOR_KILLFEED_AXIS;
+		exec "setfromdvar cg_xrayColorAllies g_TeamColor_Allies"; // CoD2x - x-ray in the colors of the layout
+		exec "setfromdvar cg_xrayColorAxis g_TeamColor_Axis"; // CoD2x
 	}
 
 	ITEM_STREAMERSYSTEM_LINE("ui_streamersystem_team1_player0", "1", "1", 136, 355, HORIZONTAL_ALIGN_LEFT,    STREAMER_COLOR_ALLIES_GR,   STREAMER_COLOR_AXIS_GR,    STREAMER_COLOR_ALLIES_BG,   STREAMER_COLOR_AXIS_BG,   STREAMER_COLOR_ALLIES_DAMAGE,  STREAMER_COLOR_AXIS_DAMAGE,  STREAMER_COLOR_TEXT,  STREAMER_COLOR_TEXT_2, STREAMER_COLOR_DEAD_BG)

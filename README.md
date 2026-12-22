@@ -1256,10 +1256,7 @@ Example: "autorecording_1|matchinfo_1|score_0|playersleft_1"
 
 
 #### XRAY
-- Enemies behind wall are visualized via stance icons
-- If enemy is damaged, they have red color
-- Player nicknames are showed above the stance icon
-- The animation is not perfect - the game does not allow to show player contours via better way
+- Players behind walls are drawn by CoD2x (1.4.7.1 and higher): a glow in the team color that is filled up to the health of the player, with the name and the weapon over the head
 - XRAY can be toggled via X key
 - XRAY is toggled off each round
 
