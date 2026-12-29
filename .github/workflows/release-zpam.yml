@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version_label:
-        description: "Optional override in format zPAM4.XX"
+        description: "Optional override in format zPAM4.XX or zPAM4.XX TEST N"
         required: false
         type: string
 
@@ -27,6 +27,7 @@ jobs:
       version_tag: ${{ steps.detect.outputs.version_tag }}
       version_digits: ${{ steps.detect.outputs.version_digits }}
       iwd_name: ${{ steps.detect.outputs.iwd_name }}
+      prerelease: ${{ steps.detect.outputs.prerelease }}
       bundle_name: ${{ steps.detect.outputs.bundle_name }}
     steps:
       - name: Detect release version from commit message
@@ -54,7 +55,8 @@ jobs:
             exit 0
           }
 
-          if ($subject -notmatch '^zPAM(?<major>\d+)\.(?<minor>\d{2})$') {
+          # "zPAM4.14" is a release, "zPAM4.14 TEST 1" is a pre-release (tag 4.14-test1, zpam414_test1.iwd)
+          if ($subject -cnotmatch '^zPAM(?<major>\d+)\.(?<minor>\d{2})(?: TEST (?<test>\d+))?$') {
             "should_release=false" >> $env:GITHUB_OUTPUT
             exit 0
           }
@@ -64,8 +66,17 @@ jobs:
           $versionLabel = "zPAM$major.$minor"
           $versionTag = "$major.$minor"
           $versionDigits = "$major$minor"
-          $iwdName = "zpam$versionDigits.iwd"
-          $bundleName = "zpam$versionDigits.zip"
+          $baseName = "zpam$versionDigits"
+          $prerelease = "false"
+          if ($Matches.test) {
+            $test = $Matches.test
+            $versionLabel = "$versionLabel TEST $test"
+            $versionTag = "$versionTag-test$test"
+            $baseName = "${baseName}_test$test"
+            $prerelease = "true"
+          }
+          $iwdName = "$baseName.iwd"
+          $bundleName = "$baseName.zip"
 
           "should_release=true" >> $env:GITHUB_OUTPUT
           "version_label=$versionLabel" >> $env:GITHUB_OUTPUT
@@ -73,6 +84,7 @@ jobs:
           "version_digits=$versionDigits" >> $env:GITHUB_OUTPUT
           "iwd_name=$iwdName" >> $env:GITHUB_OUTPUT
           "bundle_name=$bundleName" >> $env:GITHUB_OUTPUT
+          "prerelease=$prerelease" >> $env:GITHUB_OUTPUT
 
   build-and-release:
     needs: detect-version
@@ -83,6 +95,7 @@ jobs:
       VERSION_TAG: ${{ needs.detect-version.outputs.version_tag }}
       IWD_NAME: ${{ needs.detect-version.outputs.iwd_name }}
       BUNDLE_NAME: ${{ needs.detect-version.outputs.bundle_name }}
+      PRERELEASE: ${{ needs.detect-version.outputs.prerelease }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -101,6 +114,22 @@ jobs:
           foreach ($path in $required) {
             if (-not (Test-Path $path)) {
               throw "Required path not found: $path"
+            }
+          }
+
+      - name: Validate version names in the source
+        shell: pwsh
+        run: |
+          # The mod checks the name of its own iwd, a wrong name makes the server unusable
+          $base = [System.IO.Path]::GetFileNameWithoutExtension($env:IWD_NAME)
+          $checks = @(
+            @{ Path = "source/maps/mp/gametypes/global/pam.gsc"; Text = "level.pam_folder = `"main/$base`";" },
+            @{ Path = "source/maps/mp/gametypes/global/pam.gsc"; Text = "$($env:IWD_NAME)^7 must be installed" },
+            @{ Path = "zip/readme.txt"; Text = "main/$($env:IWD_NAME)" }
+          )
+          foreach ($check in $checks) {
+            if (-not (Select-String -Path $check.Path -SimpleMatch $check.Text -Quiet)) {
+              throw "$($check.Path) does not contain '$($check.Text)'. Rename the version in the source (ZPAM_RENAME)."
             }
           }
 
@@ -197,7 +226,13 @@ jobs:
           git fetch --tags --force
 
           $notesPath = Join-Path $PWD "dist\release-notes.md"
-          $previousTag = git tag --sort=-v:refname | Where-Object { $_ -ne $env:VERSION_TAG } | Select-Object -First 1
+          # A release lists the commits since the last release (its test versions included),
+          # a test version the commits since the last tag (the last test or release)
+          $tags = git tag --sort=-v:refname | Where-Object { $_ -ne $env:VERSION_TAG }
+          if ($env:PRERELEASE -ne "true") {
+            $tags = $tags | Where-Object { $_ -notmatch '-test\d+$' }
+          }
+          $previousTag = $tags | Select-Object -First 1
 
           if ($previousTag) {
             $range = "$previousTag..HEAD"
@@ -242,5 +277,6 @@ jobs:
           files: dist/${{ needs.detect-version.outputs.bundle_name }}
           body_path: dist/release-notes.md
           generate_release_notes: false
-          make_latest: true
+          prerelease: ${{ env.PRERELEASE == 'true' }}
+          make_latest: ${{ env.PRERELEASE == 'true' && 'false' || 'true' }}
           overwrite_files: true
