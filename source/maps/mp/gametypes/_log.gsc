@@ -27,7 +27,7 @@ logInfo()
 {
 	waittillframeend; // wait until gametype variables are set
 
-	pam_version = getsubstr(level.pam_folder, 5, level.pam_folder.size); // "main/zpam413" -> "zpam413"
+	pam_version = getsubstr(level.pam_folder, 5, level.pam_folder.size); // "main/zpam414_test1" -> "zpam414_test1"
 
 	logPrint("LogInfo;" + level.log_version + ";" + pam_version + ";" + level.gametype + ";" + level.mapname + ";" + level.pam_mode + ";" +
 		getMatchId() + ";" + getTime() + "\n");

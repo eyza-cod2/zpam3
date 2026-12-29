@@ -14,10 +14,14 @@ To see description of previous versions, click on the links in [Version list](#v
 - #### Actual version for CoD2x 1.4
 	- 2026/12/16 - <b><a href="https://github.com/eyza-cod2/zpam3/releases/download/4.13/zpam413.zip">zPAM 4.13 - zpam413.zip</a></b> - compatible with CoD2x 1.4.6.8 and higher.
 
+- #### Test version for CoD2x 1.4.7.1
+	- 2026/12/29 - <b><a href="https://github.com/eyza-cod2/zpam3/releases/download/4.14-test1/zpam414_test1.zip">zPAM 4.14 TEST 1 - zpam414_test1.zip</a></b> - compatible with **CoD2x >=1.4.7.1-test.1** only
+
 - #### Compatible version for 1.3
 	- 2025/09/15 - <b><a href="https://github.com/eyza-cod2/zpam3/releases/download/3.36/zpam336.zip">zPAM 3.36 - zpam336.zip</a></b> - compatible with CoD2 1.0, 1.2 and 1.3
 
 ## Version list
+- 2026/12/29 - <b>zPAM 4.14 TEST 1 • CoD2x</b>
 - 2026/12/16 - <b>zPAM 4.13</b>
 - 2026/11/09 - <b><a href="https://github.com/eyza-cod2/zpam3/tree/055380a73ce63d6e367564120849dbb81e8d12ae">zPAM 4.12</a></b>
 - 2026/11/01 - <b><a href="https://github.com/eyza-cod2/zpam3/tree/c05f226fad71c1845eee069e9cce63377507b7dc">zPAM 4.11</a></b>

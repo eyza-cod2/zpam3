@@ -7,3 +7,4 @@ tests/game
 tests/game_*
 tests/results
 __pycache__
+/*.zip
