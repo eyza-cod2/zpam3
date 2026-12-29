@@ -4,4 +4,6 @@ source_compiled
 /*.iwd
 /*.txt
 tests/game
+tests/game_*
 tests/results
+__pycache__

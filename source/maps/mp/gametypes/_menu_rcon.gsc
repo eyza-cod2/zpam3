@@ -112,6 +112,9 @@ checkingRconCvarThread()
 
         			player setClientCvar2("ui_rcon_logged_in", "1");
 
+        			// The items of an admin in the context menu of the scoreboard
+        			player maps\mp\gametypes\_menu_scoreboard::updateRconMenu();
+
                     break;
                 }
             }

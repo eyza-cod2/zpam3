@@ -86,7 +86,6 @@ InitModules()
 	thread maps\mp\gametypes\_matchinfo_leaver::init(); // depends on matchinfo, readyup, timeout
 	thread maps\mp\gametypes\_matchinfo_afk::init(); // depends on matchinfo, readyup, timeout, leaver
 	thread maps\mp\gametypes\_menu_serverinfo::init();	// depends on matchinfo
-	thread maps\mp\gametypes\_menu_matchinfo::init();	// depends on matchinfo
 	thread maps\mp\gametypes\_record::init();	// depends on matchinfo
 	thread maps\mp\gametypes\_players_left::Init(); // depends on matchinfo
 	thread maps\mp\gametypes\_streamer::init(); // depends on readyup, matchinfo
@@ -99,7 +98,6 @@ InitModules()
 
 
 	thread maps\mp\gametypes\_menu_rcon::init();
-	thread maps\mp\gametypes\_menu_rcon_kick::init();
 	thread maps\mp\gametypes\_menu_rcon_map::init();
 	thread maps\mp\gametypes\_menu_rcon_settings::init();
 	thread maps\mp\gametypes\_menu_scoreboard::init(); // depends on matchinfo

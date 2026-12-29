@@ -819,6 +819,9 @@ spawnIntermission()
 		maps\mp\_utility::error("NO " + spawnpointname + " SPAWNPOINTS IN MAP");
 	}
 
+	// The best players under the scoreboard of the end of the map
+	self maps\mp\gametypes\_menu_scoreboard::onIntermission();
+
 	// Notify "spawned" notifications
 	self notify("spawned");
 	self notify("spawned_intermission");
@@ -1218,9 +1221,9 @@ checkFlag()
 				if(level.flag.lastteam != myteam)
 				{
 					if(myteam == "allies")
-						iprintLn(&"HTF_PICKUPFLAGALLIES");
+						iprintLn(&"ZPAM_HTF_CAPTURED_ALLIES");
 					else
-						iprintLn(&"HTF_PICKUPFLAGAXIS");
+						iprintLn(&"ZPAM_HTF_CAPTURED_AXIS");
 
 					// Get personal score
 					self.pers["score"] += 2;
@@ -1229,9 +1232,9 @@ checkFlag()
 				else
 				{
 					if(myteam == "allies")
-						iprintLn(&"HTF_RECLAIMEDFLAGALLIES");
+						iprintLn(&"ZPAM_HTF_RECLAIMED_ALLIES");
 					else
-						iprintLn(&"HTF_RECLAIMEDFLAGAXIS");
+						iprintLn(&"ZPAM_HTF_RECLAIMED_AXIS");
 				}
 
 				level.flag.lastteam = level.flag.team;
@@ -1370,7 +1373,7 @@ dropFlag()
 
 		self detachFlag(level.flag);
 
-		iprintln(&"HTF_DROPPEDFLAG");
+		iprintln(&"ZPAM_HTF_DROPPED");
 		level thread playSoundOnPlayers("ctf_touchown");
 
 		self.flag = undefined;
@@ -1421,7 +1424,7 @@ returnFlag()
 	if(!level.first_flag_spawn)
 	{
 		level.first_flag_spawn = true;
-		iprintln(&"HTF_FLAGRESPAWN", level.flagspawndelay);
+		iprintln(&"ZPAM_HTF_FLAG_SPAWNS", level.flagspawndelay);
 	}
 
 	// Wait a specific time and consider timeout and strat time pause
@@ -1475,7 +1478,7 @@ autoReturn()
 			break;
 	}
 
-	iprintln(&"HTF_FLAGAUTORETURN");
+	iprintln(&"ZPAM_HTF_RETURNED");
 
 	wait level.fps_multiplier * 3;
 

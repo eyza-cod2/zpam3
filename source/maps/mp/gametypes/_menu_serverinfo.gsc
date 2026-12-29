@@ -5,7 +5,7 @@ init()
 	addEventListener("onStartGameType", ::onStartGameType);
 	addEventListener("onCvarChanged",   ::onCvarChanged);
 
-	registerCvarEx("I", "scr_motd", "STRING", "Welcome. This server is running zPAM4.13");	// ZPAM_RENAME
+	registerCvarEx("I", "scr_motd", "STRING", "Welcome. This server is running zPAM4.14");	// ZPAM_RENAME
 
 	level.motd = "";
 	level.serverversion = "";
@@ -147,7 +147,7 @@ generateGlobalServerInfo()
 			isDigit(motd[i+7])
 		)
 		{
-			motd_final += "zPAM4.13"; // ZPAM_RENAME
+			motd_final += "zPAM4.14"; // ZPAM_RENAME
 			i += 8;
 			continue;
 		}
@@ -255,6 +255,14 @@ generateGlobalServerInfo()
 	level.serverinfo_right2 = &"ZPAM_SERVERINFO_GLOBAL_VALUES";
 	level.serverinfo_right2_params = params;
 	level.serverinfo_right2_signature = signature;
+}
+
+// Value of a round or score limit in the server info of S&D and RE: "12 rounds" (a line of the values)
+roundsValue(count)
+{
+	if (count == 1)
+		return localizedMessage(&"ZPAM_SERVERINFO_VALUE_ROUND", count);
+	return localizedMessage(&"ZPAM_SERVERINFO_VALUE_ROUNDS", count);
 }
 
 // Text "Enabled Disabled" with the active value highlighted (yellow if the value is changed from the rule value)

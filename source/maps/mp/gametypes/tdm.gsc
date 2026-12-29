@@ -679,6 +679,9 @@ spawnIntermission()
 		maps\mp\_utility::error("NO " + spawnpointname + " SPAWNPOINTS IN MAP");
 	}
 
+	// The best players under the scoreboard of the end of the map
+	self maps\mp\gametypes\_menu_scoreboard::onIntermission();
+
 	// Notify "spawned" notifications
 	self notify("spawned");
 	self notify("spawned_intermission");

@@ -365,6 +365,9 @@ Start_Timeout_Mode(runned_in_middle_of_game)
 	// History score for spectators
 	level maps\mp\gametypes\_streamer_hud::ScoreProgress_AddTimeout(game["timeout_called_team"]);
 
+	// Time-out in the played rounds of the scoreboard (only a time-out of a team)
+	level maps\mp\gametypes\_menu_scoreboard::addProgressTimeout(game["timeout_called_team"]);
+
 
 	time_start = gettime();
 

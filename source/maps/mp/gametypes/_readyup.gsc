@@ -884,6 +884,10 @@ End_Readyup_Mode()
 
 	wait level.fps_multiplier * level.scr_readyup_start_timer; // (10sec)
 
+	// The match starts from zero: the scoreboard forgets the time-outs of the first ready-up and the players that left
+	if (game["readyup_first_run"] && !level.in_timeout)
+		level maps\mp\gametypes\_menu_scoreboard::clearProgress();
+
 	// reset flag as readyup was runned
 	game["readyup_first_run"] = false;
 

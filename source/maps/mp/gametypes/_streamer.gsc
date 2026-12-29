@@ -241,9 +241,8 @@ move_to_streamers()
 	self closeInGameMenu();
 	self.pers["skipserverinfo"] = true;
 
-	// Streamers have visible scoreboard from previous map (intermission scoreboard)
-	// This will make sure it will be hided
-	self thread maps\mp\gametypes\_menu_scoreboard::hide_scoreboard(true); // true = distributed
+	// Scoreboard of the streamer menu is hidden
+	self maps\mp\gametypes\_menu_scoreboard::streamerScoreboardShow(false);
 
 	self iprintlnbold(&"ZPAM_STREAMER_AUTO_JOIN");
 	self iprintlnbold(" ");
@@ -297,7 +296,7 @@ onMenuResponse(menu, response)
 			}
 
 			// Hide scoreboard from ingame menu
-			self.pers["scoreboard_keepRefreshing"] = 0;
+			self maps\mp\gametypes\_menu_scoreboard::streamerScoreboardShow(false);
 			self.pers["streamerSystem_scoreboardOpenedAutomatically"] = false;
 
 			return true;
@@ -309,7 +308,7 @@ onMenuResponse(menu, response)
 			self thread maps\mp\gametypes\_streamer_hud::HUD_ActivateStreamerSystem_show();
 
 			// Hide scoreboard from ingame menu
-			self.pers["scoreboard_keepRefreshing"] = 0;
+			self maps\mp\gametypes\_menu_scoreboard::streamerScoreboardShow(false);
 			self.pers["streamerSystem_scoreboardOpenedAutomatically"] = false;
 
 			return true;
@@ -514,10 +513,7 @@ onMenuResponse(menu, response)
 		{
 			if (level.gametype == "sd")
 			{
-				if (self.pers["scoreboard_keepRefreshing"] == 0)
-					self thread maps\mp\gametypes\_menu_scoreboard::generatePlayerList(true); // toggle
-				else
-					self.pers["scoreboard_keepRefreshing"] = 0;
+				self maps\mp\gametypes\_menu_scoreboard::streamerScoreboardToggle();
 
 				self.pers["streamerSystem_scoreboardOpenedAutomatically"] = false;
 			}
@@ -614,7 +610,7 @@ openStreamerMenu()
 	level thread handleMenuSpectatingBug(self);
 
 	// Hide scoreboard from ingame menu
-	self.pers["scoreboard_keepRefreshing"] = 0;
+	self maps\mp\gametypes\_menu_scoreboard::streamerScoreboardShow(false);
 	self.pers["streamerSystem_scoreboardOpenedAutomatically"] = false;
 
 
@@ -853,16 +849,15 @@ player_loop()
 
 		if (scoreboard_toggleOn)
 		{
-			if (level.gametype == "sd" && self.pers["scoreboard_keepRefreshing"] == 0)
-				self thread maps\mp\gametypes\_menu_scoreboard::generatePlayerList(true); // toggle
+			if (level.gametype == "sd")
+				self maps\mp\gametypes\_menu_scoreboard::streamerScoreboardShow(true);
 			self.pers["streamerSystem_scoreboardOpenedAutomatically"] = true;
 		}
 
 		// Hide scoreboard if we are not in readyup and it was opened automatically
 		if (scoreboardShouldBeVisible == false && self.pers["streamerSystem_scoreboardOpenedAutomatically"])
 		{
-			if (self.pers["scoreboard_keepRefreshing"] != 0)
-				self.pers["scoreboard_keepRefreshing"] = 0;
+			self maps\mp\gametypes\_menu_scoreboard::streamerScoreboardShow(false);
 			self.pers["streamerSystem_scoreboardOpenedAutomatically"] = false;
 		}
 */

@@ -13,8 +13,7 @@ menuDef
 		// Its in separated menu because of number of items game limitatin
 		uiScript openMenuOnDvar ui_streamer_color "1" quickmessage_streamersystem_menu_bars;
 		uiScript openMenuOnDvar ui_streamer_color "1" quickmessage_streamersystem_menu_matchinfo;
-		uiScript openMenuOnDvar ui_scoreboard_show "sd" quickmessage_streamersystem_menu_scoreboard_sd;
-		uiScript openMenuOnDvar ui_scoreboard_show "sd" quickmessage_streamersystem_menu_scoreboard_sd_lines;
+		uiScript openMenuOnDvar ui_scoreboard_show "1" quickmessage_streamersystem_menu_scoreboard;
 
 		// Overlay
 		open "quickmessage_streamersystem_menu_overlay"
@@ -22,8 +21,7 @@ menuDef
 	onClose
 	{
 		close "quickmessage_streamersystem_menu_overlay"
-		close "quickmessage_streamersystem_menu_scoreboard_sd"
-		close "quickmessage_streamersystem_menu_scoreboard_sd_lines"
+		close "quickmessage_streamersystem_menu_scoreboard"
 		close "quickmessage_streamersystem_menu_bars"
 		close "quickmessage_streamersystem_menu_matchinfo"
 		close "quickmessage_streamersystem_menu_killcam"
@@ -349,7 +347,7 @@ menuDef
 
 menuDef
 {
-	name			"quickmessage_streamersystem_menu_scoreboard_sd"
+	name			"quickmessage_streamersystem_menu_scoreboard"
 	rect			120 40 400 430
 	focuscolor		GLOBAL_FOCUSED_COLOR
 	style			WINDOW_STYLE_EMPTY
@@ -368,7 +366,7 @@ menuDef
 	}
 
 
-	// WINDOW LINES 400x430
+	// WINDOW LINES 400x400
 	itemDef // TOP
 	{
 		visible			1
@@ -424,7 +422,7 @@ menuDef
 
 	itemDef
 	{
-		text        		"@MPUI_SEARCH_AND_DESTROY"
+		dvar        		"ui_scoreboard_title"	// name of the gametype (_menu_scoreboard.gsc)
 		textfont		UI_FONT_BIG
 		textscale		0.4
 		textstyle		ITEM_TEXTSTYLE_SHADOWED
@@ -451,17 +449,17 @@ menuDef
 	        showDvar		{ "1"; }
 		decoration
 	}
-}
 
-
-
-menuDef
-{
-	name			"quickmessage_streamersystem_menu_scoreboard_sd_lines"
-	rect			120 68 400 430
-	focuscolor		GLOBAL_FOCUSED_COLOR
-	style			WINDOW_STYLE_EMPTY
-	blurWorld		0
-
-	ITEM_SCOREBOARD(0, 0)
+	// Scoreboard of CoD2x (_menu_scoreboard.gsc), TAB toggles it
+	itemDef
+	{
+		name			"scoreboard"
+		rect			9 33 382 363 0 0
+		ownerdraw		506
+		forecolor		1 1 1 1
+		visible			1
+		dvartest		"ui_scoreboard_visible"
+	        showDvar		{ "1"; }
+		decoration
+	}
 }

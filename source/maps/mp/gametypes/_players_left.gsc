@@ -244,7 +244,7 @@ updateHUD(alliesChanged, axisChanged)
 		{
 			self.playersLeft_enemy setText(game["STRING_ALLIES_ELIMINATED"]);
 			self.playersLeft_enemy_num.alpha = 0;
-			self.playersLeft_enemy.x = level.playersLeft_enemy_X - 10; // the own team text before it may have 15 characters (translations)
+			self.playersLeft_enemy.x = level.playersLeft_enemy_X - 10; // the own team text before it may have 10 characters (translations)
 		}
 
 		self.playersLeft_myTeam_num setValue(level.axis_alive);
@@ -275,7 +275,7 @@ updateHUD(alliesChanged, axisChanged)
 		{
 			self.playersLeft_enemy setText(game["STRING_AXIS_ELIMINATED"]);
 			self.playersLeft_enemy_num.alpha = 0;
-			self.playersLeft_enemy.x = level.playersLeft_enemy_X - 10; // the own team text before it may have 15 characters (translations)
+			self.playersLeft_enemy.x = level.playersLeft_enemy_X - 10; // the own team text before it may have 10 characters (translations)
 		}
 
 		self.playersLeft_myTeam_num setValue(level.allies_alive);
@@ -353,16 +353,20 @@ updateEnemyList()
 	if (self.sessionteam == "spectator")
 	{
 		self setClientCvarIfChanged("ui_playersleft_list", " ");
+		self setEnemyListIcons(undefined, "");
 		return;
 	}
 
 	if (game["is_public_mode"] || !level.scr_show_players_left)
 	{
 		self setClientCvarIfChanged("ui_playersleft_list", "");
+		self setEnemyListIcons(undefined, "");
 		return;
 	}
 
 	str = "";
+	marks = [];			// marks of the enemies (scoreboard: 1 = sniper, 2 = shotgun), by the line of the list
+	position = "";		// where the names start, hud.menu has the icons at 3 places: "a" long names, "b", "c" short names
 
 	if (self.pers["team"] == "allies" || self.pers["team"] == "axis")
 	{
@@ -371,20 +375,21 @@ updateEnemyList()
 			playerList = level.axis_names;
 
 		nameList = [];
+		nameMarks = [];
 		for(i = 0; i < playerList.size; i++)
 		{
 			if (!isDefined(playerList[i])) // player disconnects
 				continue;
 
-			// Add color according to selected color via scoreboard menu
+			// Color of the mark of the scoreboard
+			mark = playerList[i].pers["scoreboard_mark"];
 			name = "";
-			if (isDefined(playerList[i].pers["scoreboard_color"]))
-			{
-				if (playerList[i].pers["scoreboard_color"] == 1)
-					name += "^1"; // red
-				else if (playerList[i].pers["scoreboard_color"] == 2)
-					name += "^4"; // blue
-			}
+			if (isDefined(mark) && mark == 1)
+				name += "^1"; // red
+			else if (isDefined(mark) && mark == 2)
+				name += "^4"; // blue
+
+			nameMarks[nameList.size] = mark;
 
 			name += removeColorsFromString(playerList[i].name);
 
@@ -407,9 +412,15 @@ updateEnemyList()
 				maxSize = nameList[i].size;
 		}
 
+		// Move to right if player names are short
+		position = "a";
+		if (maxSize < 26)
+			position = "b";
+		if (maxSize < 20)
+			position = "c";
+
 		for(i = 0; i < nameList.size; i++)
 		{
-			// Move to right is player names are too long
 			if (maxSize < 20)
 				str+= "      ";
 			if (maxSize < 26)
@@ -419,10 +430,26 @@ updateEnemyList()
 			str += nameList[i] + "\n^7";
 		}
 
-		// Align text to bottom
+		// Align text to bottom (7 lines), the marks too
 		for (i = nameList.size; i <= 6; i++)
 			str = "\n" + str;
+		firstLine = 7 - nameList.size;
+		for (i = 0; i < nameList.size; i++) // not nameMarks.size: an unmarked enemy adds no element
+			marks[firstLine + i] = nameMarks[i];
 	}
 
 	self setClientCvarIfChanged("ui_playersleft_list", str);
+	self setEnemyListIcons(marks, position);
+}
+
+// Icons of the marks in front of the names of the 7 lines of the enemy list (hud.menu): "<mark><position>", e.g. "1c"
+setEnemyListIcons(marks, position)
+{
+	for (i = 0; i < 7; i++)
+	{
+		value = "";
+		if (isDefined(marks) && isDefined(marks[i]))
+			value = marks[i] + position;
+		self setClientCvarIfChanged("ui_playersleft_icon_" + i, value);
+	}
 }

@@ -75,6 +75,9 @@ spawnModNotDownloaded()
 
 	[[level.spawnSpectator]]((999999, 999999, -999999), (90, 0, 0));
 
+	// The group of the players without the mod in the scoreboard
+	self maps\mp\gametypes\_menu_scoreboard::updateTeam();
+
 	wait level.frame; // wait to correctly replace statusicon (is set in readyup)
 
 	// Special icon for player with not downloaded mod

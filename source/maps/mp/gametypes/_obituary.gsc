@@ -9,7 +9,7 @@ With at least one icon the weapon icon is drawn also for a headshot (the origina
 Without icons, and for players and servers with older versions, the killfeed is the original one.
 
 Icons of a kill by a bullet:
-	nozoom		- killed by a rifle from a distance without aiming down the sight
+	nozoom		- killed from a distance without aiming down the sight (by a bolt-action or scoped rifle at any distance)
 	smoke		- the bullet flew through a cloud of smoke
 	headshot
 */
@@ -24,11 +24,14 @@ init()
 	}
 
 	// Distance from which a kill without aiming down the sight is a nozoom, by the class of the weapon (used also by the replays of the streamer system)
-	// Other weapons (smg, mg, shotgun, pistols) are fired from the hip often, so their kills are never a nozoom
+	// Automatic weapons are fired from the hip often, so only longer kills count; the shotgun is never a nozoom
 	level.obituary_nozoomDistance = [];
-	level.obituary_nozoomDistance["boltaction"] = 800;
-	level.obituary_nozoomDistance["sniper"] = 800;
-	level.obituary_nozoomDistance["semiautomatic"] = 1200;
+	level.obituary_nozoomDistance["sniper"] = 0;		// rifles without aiming down the sight: at any distance
+	level.obituary_nozoomDistance["boltaction"] = 0;
+	level.obituary_nozoomDistance["semiautomatic"] = 800;
+	level.obituary_nozoomDistance["smg"] = 1000;
+	level.obituary_nozoomDistance["mg"] = 1000;
+	level.obituary_nozoomDistance["pistol"] = 400;		// pistols are not in the list of weapons, see isNozoom()
 
 	// The cloud of a smoke grenade is seen through for the first seconds and when it fades away
 	// (the particles that block the sight start 3 - 8 seconds after the grenade bursts and live 30 - 40 seconds)
@@ -68,17 +71,20 @@ isBullet(sMeansOfDeath)
 	return sMeansOfDeath == "MOD_PISTOL_BULLET" || sMeansOfDeath == "MOD_RIFLE_BULLET" || sMeansOfDeath == "MOD_HEAD_SHOT";
 }
 
-// True if the kill is by a rifle from a distance without aiming down the sight
+// True if the kill is from a distance without aiming down the sight (the distance by the class of the weapon)
 isNozoom(attacker, victim, sWeapon, sMeansOfDeath)
 {
 	if (!isBullet(sMeansOfDeath) || attacker playerAds() != 0)
 		return false;
 
-	// Mounted machine guns are not in the list of weapons
-	if (!isDefined(level.weapons[sWeapon]))
+	// Pistols and mounted machine guns are not in the list of weapons
+	if (maps\mp\gametypes\_weapons::isPistol(sWeapon))
+		className = "pistol";
+	else if (isDefined(level.weapons[sWeapon]))
+		className = level.weapons[sWeapon].classname;
+	else
 		return false;
 
-	className = level.weapons[sWeapon].classname;
 	if (!isDefined(level.obituary_nozoomDistance[className]))
 		return false;
 

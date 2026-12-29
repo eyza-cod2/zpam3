@@ -1209,7 +1209,7 @@ spawnIntermission()
 	self stopShellshock();
 	self stoprumble("damage_heavy");
 
-	self.sessionstate = "spectator";
+	self.sessionstate = "intermission";
 	self.spectatorclient = -1;
 	self.archivetime = 0;
 	self.psoffsettime = 0;
@@ -1236,12 +1236,11 @@ spawnIntermission()
 	if(isdefined(level.bombmodel))
 		level.bombmodel stopLoopSound();
 
-	// Open alternative scoreboard
-	self openMenu(game["menu_scoreboard"]);
+	// The game shows the scoreboard (CoD2x: the one of the script, with the best players under it)
+	self maps\mp\gametypes\_menu_scoreboard::onIntermission();
 	self setClientCvar2("g_scriptMainMenu", game["menu_ingame"]);
 	self setClientCvar2("ui_allow_weaponchange", 0);
 	self setClientCvar2("ui_allow_changeteam", 0);
-	self thread maps\mp\gametypes\_menu_scoreboard::generatePlayerList();
 
 
 	// Notify "spawned" notifications
@@ -1872,6 +1871,9 @@ endRound(roundwinner, reason)
 		game["match_teams_set"] = undefined;
 		game["match_previous_map_processed"] = undefined;
 
+		// The match starts from zero (a time-out of the ready-up is in the scoreboard)
+		level maps\mp\gametypes\_menu_scoreboard::clearProgress();
+
 		for(i = 0; i < players.size; i++)
 		{
 			player = players[i];
@@ -1916,6 +1918,9 @@ endRound(roundwinner, reason)
 
 	// History score for spectators
 	level maps\mp\gametypes\_streamer_hud::ScoreProgress_AddWinner(roundwinner);
+
+	// Played rounds in the scoreboard
+	level maps\mp\gametypes\_menu_scoreboard::addProgressWinner(roundwinner, reason);
 
 
 	// Update score
@@ -3312,12 +3317,12 @@ serverInfo()
 		if (level.scorelimit != 0)
 		{
 			title[1] = &"ZPAM_SERVERINFO_LINE_SCORE_LIMIT";
-			value[1] = level.scorelimit + "\n";
+			value[1] = maps\mp\gametypes\_menu_serverinfo::roundsValue(level.scorelimit);
 		}
 		else
 		{
 			title[1] = &"ZPAM_SERVERINFO_LINE_ROUND_LIMIT";
-			value[1] = level.matchround + "\n";
+			value[1] = maps\mp\gametypes\_menu_serverinfo::roundsValue(level.matchround);
 		}
 		title[2] = "";
 		value[2] = "";
@@ -3327,23 +3332,23 @@ serverInfo()
 		if (level.halfscore != 0)
 		{
 			title[1] = &"ZPAM_SERVERINFO_LINE_SCORE_LIMIT_1ST";
-			value[1] = level.halfscore + "\n";
+			value[1] = maps\mp\gametypes\_menu_serverinfo::roundsValue(level.halfscore);
 		}
 		else
 		{
 			title[1] = &"ZPAM_SERVERINFO_LINE_ROUND_LIMIT_1ST";
-			value[1] = level.halfround + "\n";
+			value[1] = maps\mp\gametypes\_menu_serverinfo::roundsValue(level.halfround);
 		}
 
 		if (level.scorelimit != 0)
 		{
 			title[2] = &"ZPAM_SERVERINFO_LINE_SCORE_LIMIT_2ND";
-			value[2] = level.scorelimit + "\n";
+			value[2] = maps\mp\gametypes\_menu_serverinfo::roundsValue(level.scorelimit);
 		}
 		else
 		{
 			title[2] = &"ZPAM_SERVERINFO_LINE_ROUND_LIMIT_2ND";
-			value[2] = level.matchround + "\n";
+			value[2] = maps\mp\gametypes\_menu_serverinfo::roundsValue(level.matchround);
 		}
 	}
 

@@ -36,6 +36,28 @@
 
 
 		ITEM_DVAR("ui_playersleft_list", 0, 0, .18, ITEM_ALIGN_LEFT, 1 1 1 1)
+
+		// Icon of the mark of the enemy (scoreboard) in front of his name, cvar ui_playersleft_icon_<row> = mark + the space
+		// in front of the names: "1a" = sniper and 7 spaces, "2c" = shotgun and 21 spaces (_players_left.gsc)
+		#define ITEM_ENEMYLIST_ICON(row, y, icon, mark, color) \
+		itemDef { style WINDOW_STYLE_SHADER rect 5 $evalfloat(y-0.5) 7 7 0 0 background icon forecolor color visible 1 \
+			dvartest "ui_playersleft_icon_" row showDvar { mark"a" } decoration } \
+		itemDef { style WINDOW_STYLE_SHADER rect 19 $evalfloat(y-0.5) 7 7 0 0 background icon forecolor color visible 1 \
+			dvartest "ui_playersleft_icon_" row showDvar { mark"b" } decoration } \
+		itemDef { style WINDOW_STYLE_SHADER rect 30.5 $evalfloat(y-0.5) 7 7 0 0 background icon forecolor color visible 1 \
+			dvartest "ui_playersleft_icon_" row showDvar { mark"c" } decoration }
+
+		#define ITEM_ENEMYLIST_ICONS(row, y) \
+		ITEM_ENEMYLIST_ICON(row, y, "zpam_icon_sniper", "1", 1 0 0 1) \
+		ITEM_ENEMYLIST_ICON(row, y, "zpam_icon_shotgun", "2", 0 0 1 1)
+
+		ITEM_ENEMYLIST_ICONS("0", -7.35)
+		ITEM_ENEMYLIST_ICONS("1", 1.32)
+		ITEM_ENEMYLIST_ICONS("2", 9.99)
+		ITEM_ENEMYLIST_ICONS("3", 18.66)
+		ITEM_ENEMYLIST_ICONS("4", 27.33)
+		ITEM_ENEMYLIST_ICONS("5", 36)
+		ITEM_ENEMYLIST_ICONS("6", 44.67)
 	}
 
 

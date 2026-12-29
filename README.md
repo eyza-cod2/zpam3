@@ -58,6 +58,54 @@ To see description of previous versions, click on the links in [Version list](#v
 ## Changelog
 
 
+<details><summary>zPAM 4.14 changes (click to open)</summary>
+<p>
+
+**Requires CoD2x 1.4.7.1 or higher (g_cod2x 7)** - the features below are drawn or fixed by CoD2x itself, zPAM only turns them on. An error is shown if the server runs an older CoD2x.
+
+**Changes:**
+- Fast reload is fixed by CoD2x - a reload that is canceled by the weapon switch is followed by the rechamber of the bolt
+	- the fix of zPAM (blocking the weapon switch for a short time after a shot) and its cvar scr_fast_reload_fix were removed, see [Fast reload fix](#how-does-the-fast-reload-fix-works--what-is-it)
+- XRAY drawn by CoD2x - players behind walls are drawn with a glow in the team color, filled up to the health of the player, with the name and the weapon icon over the head
+	- spectators see it all the time, the streamer toggles it via X key (it is in the colors of the streamer layout)
+	- replaces the old XRAY of zPAM (HUD waypoints with stance icons), see [XRAY](#xray)
+	- <a href="images/zpam414_xray.png"><img src="images/zpam414_xray.png" height="300" /></a>
+- New icons in the killfeed (bullet kills only), see [Killfeed icons](#how-does-the-killfeed-icons-works)
+	- nozoom - killed without aiming down the sight from a distance (bolt-action and sniper rifles at any distance)
+	- smoke - the bullet flew through the cloud of a smoke grenade
+	- headshot is shown together with the weapon icon, not instead of it
+	- the auto-spectator of the streamer uses the same nozoom rule for its replay proposals
+	- <img src="images/zpam414_killfeed.png" />
+- All texts are translated - everything players see (HUD, messages, menus, server info, match info, scoreboard, streamer, rcon menus, kick reasons) is shown in the language of each player
+	- 15 languages: English, Croatian, Czech, Danish, Dutch, French, German, Hungarian, Italian, Polish, Portuguese, Russian, Slovenian, Spanish and Turkish
+	- the language is the language of the game, or the one chosen in the CoD2x options (loc_textLanguage)
+	- texts for the server (server log, match data, server cvars) stay in English
+- Colors of the texts use the new CoD2x color codes
+	- ^8 and ^9 are no longer used - in CoD2x they are the team colors which every player can change, so a grey text was not always grey
+	- team names are shown in the color of their nation
+- Streamer menu hides the IP of the server (cl_hideServerIp of CoD2x), so it is not visible on the stream; the original value is restored when the menu is closed
+- Weapon menu: the names of the players in "Used by" are shown with their colors
+- Scoreboard of all gametypes is the scoreboard of CoD2x, see [Scoreboard menu](#scoreboard-menu)
+	- the same players with TAB, at the end of the map, in the ESC and team menu and in the streamer menu (TAB toggles it); TAB is simple as the original (Score, Kills, Deaths, the ping, nothing under the table), the menus and the end of the map have all statistics and the match info
+	- columns from the left: the mark of an enemy or the arrow in the player color of a teammate (the arrow also when the player is dead), the status icon (dead, flag, ...), the ready-up status (only in the ready-up), the name with its colors, the problem of the player in the match (only when someone has one), the statistics of the gametype, the ping
+	- SD and RE: enemies show only Kills, Deaths and the ping, a player that left stays in the table (red row)
+	- SD and RE: match progress under the table (won rounds of the halves, bomb exploded / defused, timeouts, overtime)
+	- DM, TDM, CTF, HQ, HTF: Score, Kills, Deaths and the ping
+	- a click on a player in the ESC or team menu opens his menu: his name, his name in the match, the match info, the marks of an enemy as sniper / shotgun (an icon in the scoreboard and in the enemy list of the team), and for players logged in to RCON the submenu RCON with Kick and Ban; the menu "RCON - Kick Player" was removed
+	- the best players are shown at the end of the map in the group "Best players" (top player, bomb expert, grenade expert) instead of the separate final scoreboard menu
+	- the match info is in the scoreboard: the match (format, players, maps, match ID) under the table, the players of the match that are not connected in the group "Missing players"; the menu "Match Info" (key M) was removed
+	- BO3, BO5: the menus have a button with the scoreboard of every finished map of the match (e.g. [Toujane 13:7])
+	- the streamers have their own group under the spectators
+	- the rules of the Score and Hits are under the table only in the menus
+	- the rows are no longer sent to every player through about 36 cvars when the menu is opened (and again and again for the streamer)
+	- <a href="images/zpam414_scoreboard_live.png"><img src="images/zpam414_scoreboard_live.png" height="300" /></a> <a href="images/zpam414_scoreboard_end_of_map.png"><img src="images/zpam414_scoreboard_end_of_map.png" height="300" /></a>
+- Streamer HUD: the statistics of a player (assists, plants, defuses) are shorter, so they fit the bar of the player in every language
+- Server info: the round limits are shown with units (1 round, 10 rounds)
+- Automated tests - a real match with 9 bots played in a CoD2x debug game (tests/test_match_fast.py and tests/test_match_long.py, the scoreboard of the other gametypes in tests/test_scoreboard.py), see tests/README.md
+</p>
+</details>
+
+
 <details><summary>zPAM 4.13 changes (click to open)</summary>
 <p>
 
@@ -988,11 +1036,36 @@ Note: your teammates that are spectating you may see you "lagging". Thats normal
 
 <br>
 
+### How does the killfeed icons works
+Since zPAM 4.14 the killfeed can show more icons after the weapon (drawn by CoD2x 1.4.7.1 and higher). They are shown only for bullet kills.<br>
+<img src="images/zpam414_killfeed.png" /><br>
+
+| Icon | When |
+| --- | --- |
+| Nozoom (crossed scope) | The attacker did not aim down the sight and the victim was far enough (see the table below) |
+| Smoke | The bullet flew through the cloud of a smoke grenade |
+| Headshot | The victim was killed by a headshot - the weapon icon is shown too, so you see the weapon of the headshot |
+
+Nozoom depends on the type of weapon, because smg, machine guns and pistols are often fired from the hip, so a nozoom at a short distance tells nothing:
+
+| Weapon type | Weapons | Nozoom from distance |
+| --- | --- | --- |
+| Sniper rifles | Scoped Kar98k, Scoped Lee-Enfield, Scoped Mosin-Nagant, Springfield | any distance |
+| Bolt-action rifles | Kar98k, Lee-Enfield, Mosin-Nagant | any distance |
+| Semi-automatic rifles | M1 Garand, Gewehr 43, SVT-40, M1A1 Carbine | 800 units |
+| SMG | Thompson, Sten, Greasegun, PPSh, PPS-42, MP40, FG42 | 1000 units |
+| Machine guns | BAR, Bren LMG, StG44 | 1000 units |
+| Pistols | all | 400 units |
+| Shotgun, mounted MG | M1897 Trench Gun, MG42 / 30cal | never |
+
+The auto-spectator of the streamer uses the same rule for its replay proposals of nozoom kills.
+
+<br>
+
 ### How does the "Enemy list" works
 Enemy list is feature that show names of alive player from opponent team. This feature can be enabled / disabled via menu.
-You can change color of opponent team via scoreboard menu. Button "Set" will toggle between red, blue and white color.<br>
-<img src="images/enemylist_setcolor.png" /><br>
-If you change a color, its applied to team, so your teammates can also see the colors.
+You can mark players of the opponent team as sniper or shotgun by a click on them in the scoreboard of the ESC or team menu (see [Scoreboard menu](#scoreboard-menu)). The mark is shown as an icon before the name in the enemy list and before the name in the scoreboard (only the enemies of the player see it, not the streamers).<br>
+If you mark a player, the mark is applied to team, so your teammates can also see the marks.
 
 
 
@@ -1064,15 +1137,60 @@ This sound is played only if you regularly and intentionally switch the weapon
 
 
 ### Scoreboard menu
-<img src="images/scoreboard_columns.png" />
-<br><br>
+Since zPAM 4.14 the scoreboard of every gametype is the scoreboard of CoD2x (1.4.7.1 and higher), defined by zPAM: the same players are shown with TAB, at the end of the map, in the ESC menu, in the team menu and in the streamer menu (TAB toggles it). TAB stays simple as the original: of the statistics only Score, Kills and Deaths (DM and TDM have no Score, it is the same as Kills), nothing under the table. The menus and the end of the map have all columns of the gametype and the texts under the table.
+
+- <a href="images/zpam414_scoreboard_live.png"><img src="images/zpam414_scoreboard_live.png" height="300" /></a> TAB in a live round: an enemy marked as sniper and one as shotgun, the dead players, the enemy values hidden
+
+The columns of the gametypes:
+| Gametype | TAB | Menus, end of the map |
+|---|---|---|
+| SD | Score, Kills, Deaths, Ping | Score, Kills, Deaths, Assists, Hits, Grenades, Plants, Defuses, Ping |
+| RE | Score, Kills, Deaths, Ping | Score, Kills, Deaths, Assists, Hits, Grenades, Ping |
+| DM | Kills, Deaths, Ping | Kills, Deaths, Streak (the most kills without a death), Ping |
+| TDM | Kills, Deaths, Ping | the same |
+| CTF | Score (of the game: kills and the flags), Kills, Deaths, Ping | Score, Kills, Deaths, Flags taken, Flags returned, Ping |
+| HQ, HTF | Score (of the game: kills and the objective), Kills, Deaths, Ping | the same |
+| STRAT | Ping | Ping |
+
+The scoreboard in the ESC menu, in a live round with a few kills (CTF: a flag captured and one returned):
+- <a href="images/zpam414_scoreboard_menu_sd.png"><img src="images/zpam414_scoreboard_menu_sd.png" height="200" /></a> <a href="images/zpam414_scoreboard_menu_re.png"><img src="images/zpam414_scoreboard_menu_re.png" height="200" /></a> <a href="images/zpam414_scoreboard_menu_dm.png"><img src="images/zpam414_scoreboard_menu_dm.png" height="200" /></a> <a href="images/zpam414_scoreboard_menu_tdm.png"><img src="images/zpam414_scoreboard_menu_tdm.png" height="200" /></a> SD, RE, DM, TDM
+- <a href="images/zpam414_scoreboard_menu_ctf.png"><img src="images/zpam414_scoreboard_menu_ctf.png" height="200" /></a> <a href="images/zpam414_scoreboard_menu_hq.png"><img src="images/zpam414_scoreboard_menu_hq.png" height="200" /></a> <a href="images/zpam414_scoreboard_menu_htf.png"><img src="images/zpam414_scoreboard_menu_htf.png" height="200" /></a> <a href="images/zpam414_scoreboard_menu_strat.png"><img src="images/zpam414_scoreboard_menu_strat.png" height="200" /></a> CTF, HQ, HTF, STRAT
+
+Every gametype has these columns, from the left:
+| Column | Shown |
+|---|---|
+| Mark / player color | team gametypes: on an enemy his mark (sniper / shotgun icon), only for his enemies; on a teammate the arrow in his player color as on the compass, also when he is dead |
+| Status icon | dead, flag, ... |
+| Ready-up | ready / not ready, the column is there only in the ready-up |
+| Name | with its colors |
+| Match | an icon only when the player has a problem in the match (wrong side, team or name - a red cross; not in the match - a yellow question mark; no side yet - a yellow warning triangle); the column is not there while all players are ok |
+| Statistics of the gametype | see the table above |
+| Ping | |
 
 Features:
-- shows statistics of players - Score, Kills, Deaths, Assists, Hits, Grenade kills, Plants and Defuses
-- It will always show disconnected players (with [-] prefix) for 5 mins (so you see stats for all players in final scorebard)
-- Only Kills and Deaths will are showed for enemy team (to avoid recognize enemy position by watching the scoreboard)
+- SD, RE: for the enemy team only Kills, Deaths and the ping are shown, the other columns show "-" (to avoid recognize enemy position by watching the scoreboard); at the end of the map everybody sees everything
+- players sorted by Score, then Kills, then Deaths (DM, TDM: Kills, then Deaths); the leading team is on top, with its name from the match info and its score
+- a player that leaves the match stays in the table (red row) until he comes back or the map ends, so the final scoreboard has the statistics of all players (not in public mode)
+- SD, RE: match progress under the table: the won rounds of every half (bomb exploded / defused icons), the timeouts and the overtime
+	- <a href="images/zpam414_scoreboard_progress.png"><img src="images/zpam414_scoreboard_progress.png" height="300" /></a> MR12, round 13 after the halftime 7:5: the progress of the match, a player that left (red row) and is missing in the match
+- a click on a player in the ESC or team menu opens his menu, from the top:
+	- <a href="images/zpam414_scoreboard_context_menu.png"><img src="images/zpam414_scoreboard_context_menu.png" height="300" /></a>
+	- his name, with a match also his name in the match
+	- Match info (with a match): his name and team in the match, his side and his state
+	- marks of an enemy (team gametypes, not in public mode): "Mark as sniper" / "Mark as shotgun", the same item again removes the mark; the mark is shown as an icon in the scoreboard and in the [Enemy list](#how-does-the-enemy-list-works) of the whole team
+	- RCON (players logged in to RCON): "Kick player" (with the reason "was kicked by" and the name of the admin) and "Ban" (kick with the temporary ban of the server, sv_kickBanTime); the player logs in with `rcon login <password>` and zPAM recognizes it when he opens the ESC menu; the kicks are in the log as SB_KICK / SB_BAN
+- groups under the playing teams: "Best players" (at the end of the map: the top player, the bomb expert - SD, at least 4 plants and defuses - and the grenade expert - SD and RE, at least 4 grenade kills), "Missing players" (the players of the match that are not connected, a row of each team, e.g. "Team A - eyza, Player 2", the names in the match in red), "Connecting" (loading the map or downloading the mod), "Without the mod" (the mod was not downloaded), "Without a team" (team gametypes: not joined a team yet), the spectators and "Streamers" (they see all values like the spectators, they have the recording icon and are never a problem of the match)
+	- at the end of the map the missing players and the warnings of the match info are not shown (the players leave after the match)
+	- <a href="images/zpam414_scoreboard_end_of_map.png"><img src="images/zpam414_scoreboard_end_of_map.png" height="300" /></a> <a href="images/zpam414_scoreboard_streamer.png"><img src="images/zpam414_scoreboard_streamer.png" height="300" /></a> the end of the map 13:5 with the best players, TAB of a streamer
+- under the table, in this order (not with TAB):
+	- the match info (with a match, in the menus and at the end of the map): the format, the number of players and the maps, and the match ID (the match of a demo can be found by it); the problems of the players are their icons in the column Match and the ready-up HUD
+	- the rules of the Score and Hits (SD: both, RE: Hits), only in the menus
+	- <a href="images/zpam414_scoreboard_match_info.png"><img src="images/zpam414_scoreboard_match_info.png" height="300" /></a> <a href="images/zpam414_scoreboard_readyup.png"><img src="images/zpam414_scoreboard_readyup.png" height="300" /></a> the team menu before the players joined, TAB in the ready-up
+- previous maps of a match (BO3, BO5): the scoreboard of every finished map is saved at its end, the menus of the next maps have a button for each of them under the table, e.g. [Toujane 13:7] [Burgundy 10:13] [Carentan], a click shows it (the score of the first match team first); they are removed on the first map of another match or without a match (a match without a match ID has none)
+- player colors (in a match): every player of the match has the color of his position in his match team (red, green, blue, yellow, orange, ...), his teammates see it on his name over the head, his arrow on the compass and as the arrow in the scoreboard (at the left edge, in the place of the marks of the enemies, so it is there also when he is dead); the enemies, the spectators and the streamers do not see the arrows (a spectator that follows a player sees what the player sees)
+- the scoreboard at the end of the map (and in the scoreboards of the previous maps) has no icons of the players: no arrows, dead icons, ready-up, marks or match problems
 
-##### How the Score, Kills, Deaths, Assists, Hits, Plant and Defuses are counted
+##### How the Score, Kills, Deaths, Assists, Hits, Plant and Defuses are counted (SD, RE)
 
 | Column  | Description                                                                                                                                                                                |
 |---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -1084,6 +1202,7 @@ Features:
 | Grenades  | Number of kills with grenade                                                                                                                                                                       |
 | Plants  | Number of bomb plants                                                                                                                                                                      |
 | Defuses | Number of bomd defuses                                                                                                                                                                     |
+| Ping    | Ping of the player, "-" for a player that left                                                                                                                                             |
 
 <br>
 
@@ -1162,8 +1281,8 @@ Example: "autorecording_1|matchinfo_1|score_0|playersleft_1"
 #### Match might force placers to use nicknames
 - <img src="images/nick_match_name.png" /><br>
 
-#### Match overview in menu
-- <img src="images/match_menu.png" /><br>
+#### Match overview in the scoreboard
+- the match info and the players of the match that are not connected are in the scoreboard, see [Scoreboard menu](#scoreboard-menu)
 
 
 <br>
@@ -1256,6 +1375,7 @@ Example: "autorecording_1|matchinfo_1|score_0|playersleft_1"
 
 
 #### XRAY
+- <img src="images/zpam414_xray.png" /><br>
 - Players behind walls are drawn by CoD2x (1.4.7.1 and higher): a glow in the team color that is filled up to the health of the player, with the name and the weapon over the head
 - XRAY can be toggled via X key
 - XRAY is toggled off each round
@@ -1456,7 +1576,7 @@ This is game bug - to workaround this error, remove unused iwd files / shorten t
 * New functions for STRAT mode (bots, path recording)
 * Adjustable mouse vertical sensitivity, acceleration
 * GUI improvements (menu, hud)
-* Ability to change map / pam mode / kick player directly from menu
+* Ability to change map / pam mode directly from menu, kick player from the scoreboard
 * New shotgun
 * MG clip fix
 * New interface for spectators

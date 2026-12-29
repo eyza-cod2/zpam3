@@ -13,7 +13,7 @@
 		{
 			CLOSE_SUBMENUS;
 			uiScript openMenuOnDvar ui_matchinfo_show "1" matchinfo_bar;
-			uiScript openMenuOnDvar ui_scoreboard_show "sd" ingame_scoreboard_sd;
+			uiScript openMenuOnDvar ui_scoreboard_show "1" ingame_scoreboard;
 			open team_russiangerman_keys;
 
 			// Make sure cursor is enable (in case of spectator menu fails)
@@ -72,8 +72,6 @@
 		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_SPACE_MAIN_MENU",	135, 120, close team_russiangerman; open main;)
 		// Server info
 		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_I_SERVER_INFO",	280, 80, exec "openscriptmenu ingame serverinfo";)
-		// Match info
-		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_M_MATCH_INFO",	390, 80, exec "openscriptmenu ingame matchinfo";)
 	}
 
 	// Key choices has to be in different menu if we are using submenus
@@ -93,7 +91,6 @@
 
 		execKeyInt 32 { play "mouse_click"; close team_russiangerman; open main; } // space
 		execKeyInt 105 { play "mouse_click"; exec "openscriptmenu ingame serverinfo" } // i
-		execKeyInt 109 { play "mouse_click"; exec "openscriptmenu ingame matchinfo" } // m
 	}
 
 

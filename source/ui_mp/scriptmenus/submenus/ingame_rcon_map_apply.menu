@@ -1,11 +1,3 @@
-onOpen
-{
-	exec "openscriptmenu ingame rcon_kick_refresh";	// this will update info
-}
-
-
-
-
 // Apply
 itemDef
 {

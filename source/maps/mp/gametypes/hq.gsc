@@ -120,9 +120,9 @@ precache()
 	assert(isdefined(game["radio_model_obj"]));
 
 
-    game["RADIO_ESTABLISHING_ALLIES"] = &"HQ_RADIO_ESTABLISHING_ALLIES";
-    game["RADIO_ESTABLISHING_AXIS"] = &"HQ_RADIO_ESTABLISHING_AXIS";
-    game["RADIO_RESET_NO_DEFENDERS"] = &"HQ_RADIO_RESET_NO_DEFENDERS";
+    game["RADIO_ESTABLISHING_ALLIES"] = &"ZPAM_HQ_ESTABLISHING_ALLIES";
+    game["RADIO_ESTABLISHING_AXIS"] = &"ZPAM_HQ_ESTABLISHING_AXIS";
+    game["RADIO_RESET_NO_DEFENDERS"] = &"ZPAM_HQ_NO_DEFENDERS";
 
 
 	precacheShader("white");
@@ -850,6 +850,9 @@ spawnIntermission()
 
 	level hq_removeall_hudelems(self);
 	self thread updateTimer();
+
+	// The best players under the scoreboard of the end of the map
+	self maps\mp\gametypes\_menu_scoreboard::onIntermission();
 
 	// Notify "spawned" notifications
 	self notify("spawned");

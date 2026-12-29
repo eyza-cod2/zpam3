@@ -115,22 +115,20 @@ precache()
 	precacheStatusIcon(game["headicon_carrier"]);
 	precacheStatusIcon("compassping_enemyfiring"); // for streamers
 
-	precacheString(&"RE_CARRYINGGENERIC");
-	precacheString(&"RE_PICKUPAXISONLYGENERIC");
-	precacheString(&"RE_PICKUPALLIESONLYGENERIC");
-	precacheString(&"RE_ALREADYOBJECTIVEGENERIC");
-	precacheString(&"RE_PRESSTOPICKUPGENERIC");
-	precacheString(&"RE_DELAYPICKUPGENERIC");
-	precacheString(&"RE_PICKEDUPGENERIC");
-	precacheString(&"RE_DROPPEDGENERIC");
-	precacheString(&"RE_TIMEOUTRETURNINGGENERIC");
-	precacheString(&"RE_INMINESGENERIC");
-	precacheString(&"RE_CAPTUREDALLIESGENERIC");
-	precacheString(&"RE_CAPTUREDAXISGENERIC");
-	precacheString(&"RE_CAPTUREDALL");
-	precacheString(&"RE_EXPLOSIVES");
-	precacheString(&"RE_ATTACKER");
-	precacheString(&"RE_DEFENDER");
+	precacheString(&"ZPAM_RE_CARRYING");
+	precacheString(&"ZPAM_RE_PICKUP_ALLIES_ONLY");
+	precacheString(&"ZPAM_RE_ALREADY_CARRYING");
+	precacheString(&"ZPAM_RE_PRESS_TO_PICKUP");
+	precacheString(&"ZPAM_RE_PICKUP_DELAY");
+	precacheString(&"ZPAM_RE_PICKED_UP");
+	precacheString(&"ZPAM_RE_DROPPED");
+	precacheString(&"ZPAM_RE_RETURNED_TIMEOUT");
+	precacheString(&"ZPAM_RE_RETURNED_MINES");
+	precacheString(&"ZPAM_RE_DELIVERED_ALLIES");
+	precacheString(&"ZPAM_RE_DELIVERED_AXIS");
+	precacheString(&"ZPAM_RE_EXPLOSIVES");
+	precacheString(&"ZPAM_RE_ATTACKER");
+	precacheString(&"ZPAM_RE_DEFENDER");
 
 	precacheString2("STRING_ROUND", &"ZPAM_ROUND");
 	precacheString2("STRING_ROUND_N", &"ZPAM_MATCHINFO_ROUND");
@@ -422,8 +420,8 @@ precacheObjectives()
 		game["attackers"] = "axis";
 		game["defenders"] = "allies";
 		goal = (6581, 5148, -20);
-		obj[0] = add_array((4545, 4060, 90), (0, 292, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
-		obj[1] = add_array((5247, 5351, 233), (0, 271, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[0] = add_array((4545, 4060, 90), (0, 292, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[1] = add_array((5247, 5351, 233), (0, 271, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
 	}
 
 	else if(level.mapname == "mp_brecourt")
@@ -431,7 +429,7 @@ precacheObjectives()
 		game["attackers"] = "allies";
 		game["defenders"] = "axis";
 		goal = (-3080, 1049, 30);
-		obj[0] = add_array((1115, -1118, 30), (0, 254, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[0] = add_array((1115, -1118, 30), (0, 254, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
 	}
 
 	if(level.mapname == "mp_burgundy" || level.mapname == "mp_burgundy_fix")
@@ -439,8 +437,8 @@ precacheObjectives()
 		game["attackers"] = "allies";
 		game["defenders"] = "axis";
 		goal = (1640, 2440, -24);
-		obj[0] = add_array((957, 293, 86), (0, 311, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
-		obj[1] = add_array((-727, 2249, 26), (0, 154, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[0] = add_array((957, 293, 86), (0, 311, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[1] = add_array((-727, 2249, 26), (0, 154, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
 	}
 
 	else if(level.mapname == "mp_shortcarentan")
@@ -453,8 +451,8 @@ precacheObjectives()
 		game["attackers"] = "axis";
 		game["defenders"] = "allies";
 		goal = (1488, 8, -40);
-		obj[0] = add_array((1560, 2640, -8), (0, 205, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
-		obj[1] = add_array((26, 1939, -75), (0, 156, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[0] = add_array((1560, 2640, -8), (0, 205, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[1] = add_array((26, 1939, -75), (0, 156, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
 	}
 
 	else if(level.mapname == "mp_chelm" || level.mapname == "mp_chelm_fix")
@@ -462,16 +460,16 @@ precacheObjectives()
 		game["attackers"] = "allies";
 		game["defenders"] = "axis";
 		goal = (10, -604, -110);
-		obj[0] = add_array((-2268, 9, 117), (0, 154, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
-		obj[1] = add_array((-2136, -1549, 150), (0, 23, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[0] = add_array((-2268, 9, 117), (0, 154, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[1] = add_array((-2136, -1549, 150), (0, 23, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
 	}
 	else if(level.mapname == "mp_dawnville" || level.mapname == "mp_dawnville_fix" || level.mapname == "mp_shortdawnville")
 	{
 		game["attackers"] = "allies";
 		game["defenders"] = "axis";
 		goal = (-1204, -16020, -28);
-		obj[0] = add_array((1360, -16408, 48), (0, 123, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
-		obj[1] = add_array((1361, -15184, -19), (0, 121, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[0] = add_array((1360, -16408, 48), (0, 123, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[1] = add_array((1361, -15184, -19), (0, 121, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
 	}
 
 	else if(level.mapname == "mp_matmata" || level.mapname == "mp_matmata_fix" || level.mapname == "mp_shortmatmata")
@@ -479,8 +477,8 @@ precacheObjectives()
 		game["attackers"] = "allies";
 		game["defenders"] = "axis";
 		goal = (6128, 6088, -88);
-		obj[0] = add_array((3535, 5454, 51), (0, 230, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
-		obj[1] = add_array((4296, 7579, 61), (0, 32, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[0] = add_array((3535, 5454, 51), (0, 230, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[1] = add_array((4296, 7579, 61), (0, 32, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
 	}
 
 	else if(level.mapname == "mp_rhine")
@@ -488,8 +486,8 @@ precacheObjectives()
 		game["attackers"] = "allies";
 		game["defenders"] = "axis";
 		goal = (3327, 15517, 300);
-		obj[0] = add_array((5737, 16130, 500), (0, 210, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
-		obj[1] = add_array((5802, 15104, 480), (0, 21, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[0] = add_array((5737, 16130, 500), (0, 210, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[1] = add_array((5802, 15104, 480), (0, 21, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
 	}
 
 	else if(level.mapname == "mp_toujane" || level.mapname == "mp_toujane_fix")
@@ -497,8 +495,8 @@ precacheObjectives()
 		game["attackers"] = "allies";
 		game["defenders"] = "axis";
 		goal = (3064, 1688, 32);
-		obj[0] = add_array((1288, 680, 16), (0, 59, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
-		obj[1] = add_array((1024, 1616, 176), (0, 0, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[0] = add_array((1288, 680, 16), (0, 59, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[1] = add_array((1024, 1616, 176), (0, 0, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
 	}
 
 	else if(level.mapname == "mp_trainstation" || level.mapname == "mp_shortcaen")
@@ -506,8 +504,8 @@ precacheObjectives()
 		game["attackers"] = "axis";
 		game["defenders"] = "allies";
 		goal = (5544, -5112, -40);
-		obj[0] = add_array((7080, -3224, 48), (0, 19, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
-		obj[1] = add_array((3976, -3024, 144), (0, 200, 0), &"RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[0] = add_array((7080, -3224, 48), (0, 19, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
+		obj[1] = add_array((3976, -3024, 144), (0, 200, 0), &"ZPAM_RE_EXPLOSIVES", 64, "xmodel/mp_tntbomb", "xmodel/mp_tntbomb_obj");
 	}
 
 
@@ -1415,10 +1413,10 @@ spawnPlayer()
 	if(!level.in_readyup && !level.in_timeout)
 	{
 		if(self.pers["team"] == game["attackers"])
-			self setClientCvar("cg_objectiveText", &"RE_ATTACKER");
+			self setClientCvar("cg_objectiveText", &"ZPAM_RE_ATTACKER");
 
 		else if(self.pers["team"] == game["defenders"])
-			self setClientCvar("cg_objectiveText", &"RE_DEFENDER");
+			self setClientCvar("cg_objectiveText", &"ZPAM_RE_DEFENDER");
 	}
 
 
@@ -1577,6 +1575,9 @@ spawnIntermission()
 
 	for (i = 0; i < 7; i++)
 		objective_delete(i);
+
+	// The best players under the scoreboard of the end of the map
+	self maps\mp\gametypes\_menu_scoreboard::onIntermission();
 
 	// Notify "spawned" notifications
 	self notify("spawned");
@@ -2020,6 +2021,9 @@ endRound(roundwinner, reason)
 			player.pers["deaths"] = undefined;
 		}
 
+		// The match starts from zero (a time-out of the ready-up is in the scoreboard)
+		level maps\mp\gametypes\_menu_scoreboard::clearProgress();
+
 		if (!level.pam_mode_change)
         		map_restart(true);
 		return;
@@ -2057,6 +2061,9 @@ endRound(roundwinner, reason)
 
 	// History score for spectators
 	level maps\mp\gametypes\_streamer_hud::ScoreProgress_AddWinner(roundwinner);
+
+	// Played rounds in the scoreboard
+	level maps\mp\gametypes\_menu_scoreboard::addProgressWinner(roundwinner, reason);
 
 
 	// Update score
@@ -2529,8 +2536,8 @@ retrieval_think() //each objective model runs this to find it's trigger and goal
                 {
                     if(player.pers["team"] == game["attackers"] && player.objs_held < 1)
                     {
-                        //iprintln(&"RE_PICKEDUPGENERIC", self.script_objective_name);
-                        iprintln(&"RE_PICKEDUPGENERIC");
+                        //iprintln(&"ZPAM_RE_PICKED_UP", self.script_objective_name);
+                        iprintln(&"ZPAM_RE_PICKED_UP");
 
                         self playsound ("re_pickup_paper");
                         self thread hold_objective(player);
@@ -2562,11 +2569,11 @@ retrieval_think() //each objective model runs this to find it's trigger and goal
                     else if(player.pers["team"] == game["attackers"] && player.objs_held > 0)
                     {
                         player playLocalSound ("re_pickup_paper");
-                        player thread client_print(self, &"RE_ALREADYOBJECTIVEGENERIC");
+                        player thread client_print(self, &"ZPAM_RE_ALREADY_CARRYING");
                     }
 
                     else if(player.pers["team"] == game["defenders"])
-                        player thread client_print(self, &"RE_PICKUPALLIESONLYGENERIC", self.script_objective_name);
+                        player thread client_print(self, &"ZPAM_RE_PICKUP_ALLIES_ONLY", self.script_objective_name);
                 }
             }
 
@@ -2673,10 +2680,10 @@ objective_carrier_atgoal_wait(player)
 			//	End round statement
 			if(game["attackers"] == "allies")
 
-				iprintln(&"RE_CAPTUREDALLIESGENERIC");
+				iprintln(&"ZPAM_RE_DELIVERED_ALLIES");
 
 			else
-				iprintln(&"RE_CAPTUREDAXISGENERIC");
+				iprintln(&"ZPAM_RE_DELIVERED_AXIS");
 
 
 			level thread playSoundOnPlayers("MP_announcer_objective_captured");
@@ -2816,7 +2823,7 @@ drop_objective(player, endround)
 				if((!isdefined(level.lastdropper)) || (level.lastdropper != player))
 				{
 					level.lastdropper = player;
-					iprintln(&"RE_INMINESGENERIC", self.script_objective_name);
+					iprintln(&"ZPAM_RE_RETURNED_MINES", self.script_objective_name);
 				}
 			}
 			else
@@ -2824,7 +2831,7 @@ drop_objective(player, endround)
 				if((!isdefined(level.lastdropper)) || (level.lastdropper != player))
 				{
 					level.lastdropper = player;
-					iprintln(&"RE_INMINESGENERIC", self.script_objective_name);
+					iprintln(&"ZPAM_RE_RETURNED_MINES", self.script_objective_name);
 				}
 			}
 			self.trigger.origin = self.trigger.startorigin;
@@ -2835,9 +2842,9 @@ drop_objective(player, endround)
 		}
 		else
 		{
-			//iprintln(&"RE_DROPPEDGENERIC", self.script_objective_name);
+			//iprintln(&"ZPAM_RE_DROPPED", self.script_objective_name);
             if(count_attackers_alive() > 1)
-                iprintln(&"RE_DROPPEDGENERIC");
+                iprintln(&"ZPAM_RE_DROPPED");
 			self playsound ("re_pickup_paper");
 		}
 
@@ -2886,10 +2893,10 @@ drop_objective(player, endround)
 			//	End round statement
 			if(game["attackers"] == "allies")
 
-				iprintln(&"RE_CAPTUREDALLIESGENERIC");
+				iprintln(&"ZPAM_RE_DELIVERED_ALLIES");
 
 			else
-				iprintln(&"RE_CAPTUREDAXISGENERIC");
+				iprintln(&"ZPAM_RE_DELIVERED_AXIS");
 
 
 			level thread playSoundOnPlayers("MP_announcer_objective_captured");
@@ -2920,7 +2927,7 @@ objective_timeout()
 	self endon("picked up");
 	obj_timeout = 115;
 	wait level.fps_multiplier * obj_timeout;
-	iprintln(&"RE_TIMEOUTRETURNINGGENERIC", self.script_objective_name);
+	iprintln(&"ZPAM_RE_RETURNED_TIMEOUT", self.script_objective_name);
 	self.trigger.origin = self.trigger.startorigin;
 	self.origin = self.startorigin;
 	self.angles = self.startangles;
@@ -3072,7 +3079,7 @@ delaydrop_display_hud_hintstring()
 		self.hintstring.y = 360;
 		self.hintstring.fontscale = 1.4;
 		self.hintstring.color = (1, 1, 1);
-		self.hintstring.label = &"RE_PRESSTOPICKUPGENERIC";
+		self.hintstring.label = &"ZPAM_RE_PRESS_TO_PICKUP";
 		self.hintstring thread showHUDSmooth(.3);
 
 		self.hintstringusehint = addHUDClient(self, 0, 335, 3.4, (1, 1, 1), "center", "bottom", "center_safearea", "top");
@@ -3110,7 +3117,7 @@ display_holding_obj(obj_ent)
 	self.hudelem[num].x = 635;
 	self.hudelem[num].y = (550 - offset);
 	self.hudelem[num].fontscale = 1.1;
-	self.hudelem[num].label = &"RE_CARRYINGGENERIC";
+	self.hudelem[num].label = &"ZPAM_RE_CARRYING";
        	//self.hudelem[num] setText(obj_ent.script_objective_name);
 }
 
@@ -3255,7 +3262,7 @@ drop_objective_on_disconnect_or_death(player)
 
 	if(In_Mines == 1)
 	{
-		iprintln(&"RE_INMINESGENERIC", self.script_objective_name);
+		iprintln(&"ZPAM_RE_RETURNED_MINES", self.script_objective_name);
 
 		self.trigger.origin = self.trigger.startorigin;
 		self.origin = self.startorigin;
@@ -3290,10 +3297,10 @@ drop_objective_on_disconnect_or_death(player)
 	//	End round statement
 	if(game["attackers"] == "allies")
 
-		iprintln(&"RE_CAPTUREDALLIESGENERIC");
+		iprintln(&"ZPAM_RE_DELIVERED_ALLIES");
 
 	else
-		iprintln(&"RE_CAPTUREDAXISGENERIC");
+		iprintln(&"ZPAM_RE_DELIVERED_AXIS");
 
 
 		level thread playSoundOnPlayers("MP_announcer_objective_captured");
@@ -3303,9 +3310,9 @@ drop_objective_on_disconnect_or_death(player)
 	}
 	else
 	{
-		//iprintln(&"RE_DROPPEDGENERIC", self.script_objective_name);
+		//iprintln(&"ZPAM_RE_DROPPED", self.script_objective_name);
         if(count_attackers_alive() > 1)
-            iprintln(&"RE_DROPPEDGENERIC");
+            iprintln(&"ZPAM_RE_DROPPED");
 		self playsound ("re_pickup_paper");
 	}
 
@@ -3786,7 +3793,7 @@ show_use_hud_hintstring(ent_obj, ent_dist)
         if(!self.obj_drop_time)
         {
             self.hintstring = addHUDClient(self, 0, 360, 1, (1, 1, 1), "center", "bottom", "center_safearea", "top");
-            self.hintstring.label = &"RE_PRESSTOPICKUPGENERIC";
+            self.hintstring.label = &"ZPAM_RE_PRESS_TO_PICKUP";
             //self.hintstring setText(ent_obj.script_objective_name);
             self.hintstring thread showHUDSmooth(.15);
 
@@ -3797,7 +3804,7 @@ show_use_hud_hintstring(ent_obj, ent_dist)
         else
         {
             self.hintstring = addHUDClient(self, 0, 350, 1.5, (1, 1, 1), "center", "bottom", "center_safearea", "top");
-            self.hintstring.label = &"RE_DELAYPICKUPGENERIC";
+            self.hintstring.label = &"ZPAM_RE_PICKUP_DELAY";
             //self.hintstring setText(ent_obj.script_objective_name);
             self.hintstring thread showHUDSmooth(.15);
         }
@@ -3940,12 +3947,12 @@ serverInfo()
 		if (level.scorelimit != 0)
 		{
 			title[1] = &"ZPAM_SERVERINFO_LINE_SCORE_LIMIT";
-			value[1] = level.scorelimit + "\n";
+			value[1] = maps\mp\gametypes\_menu_serverinfo::roundsValue(level.scorelimit);
 		}
 		else
 		{
 			title[1] = &"ZPAM_SERVERINFO_LINE_ROUND_LIMIT";
-			value[1] = level.matchround + "\n";
+			value[1] = maps\mp\gametypes\_menu_serverinfo::roundsValue(level.matchround);
 		}
 		title[2] = "";
 		value[2] = "";
@@ -3955,23 +3962,23 @@ serverInfo()
 		if (level.halfscore != 0)
 		{
 			title[1] = &"ZPAM_SERVERINFO_LINE_SCORE_LIMIT_1ST";
-			value[1] = level.halfscore + "\n";
+			value[1] = maps\mp\gametypes\_menu_serverinfo::roundsValue(level.halfscore);
 		}
 		else
 		{
 			title[1] = &"ZPAM_SERVERINFO_LINE_ROUND_LIMIT_1ST";
-			value[1] = level.halfround + "\n";
+			value[1] = maps\mp\gametypes\_menu_serverinfo::roundsValue(level.halfround);
 		}
 
 		if (level.scorelimit != 0)
 		{
 			title[2] = &"ZPAM_SERVERINFO_LINE_SCORE_LIMIT_2ND";
-			value[2] = level.scorelimit + "\n";
+			value[2] = maps\mp\gametypes\_menu_serverinfo::roundsValue(level.scorelimit);
 		}
 		else
 		{
 			title[2] = &"ZPAM_SERVERINFO_LINE_ROUND_LIMIT_2ND";
-			value[2] = level.matchround + "\n";
+			value[2] = maps\mp\gametypes\_menu_serverinfo::roundsValue(level.matchround);
 		}
 	}
 

@@ -12,13 +12,13 @@
 		onOpen
 		{
 			close matchinfo_bar;
-			close ingame_scoreboard_sd;
+			close ingame_scoreboard;
 
 			// Make sure cursor is enable (in case of spectator menu fails)
 			setDvar cl_bypassMouseInput "0" // enable cursor movement
 
 			uiScript openMenuOnDvar ui_matchinfo_show "1" matchinfo_bar;
-			uiScript openMenuOnDvar ui_scoreboard_show "sd" ingame_scoreboard_sd;
+			uiScript openMenuOnDvar ui_scoreboard_show "1" ingame_scoreboard;
 			open ingame_keys;
 
 			RCON_UPDATE_STATUS
@@ -71,8 +71,6 @@
 		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_SPACE_MAIN_MENU",	135, 120, CLOSE_ALL; open main;)
 		// Server info
 		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_I_SERVER_INFO",	280, 80, scriptMenuResponse "serverinfo"; /*exec "openscriptmenu ingame serverinfo";*/)
-		// Match info
-		ITEM_BAR_BOTTOM_BUTTON("@ZPAM_MENU_BUTTON_M_MATCH_INFO",	390, 80, scriptMenuResponse "matchinfo"; /*exec "openscriptmenu ingame matchinfo";*/)
 	}
 
 	// Key choices has to be in different menu if we are using submenus
@@ -92,7 +90,6 @@
 
 		execKeyInt 32 { play "mouse_click"; CLOSE_ALL; open main; } // space
 		execKeyInt 105 { play "mouse_click"; exec "openscriptmenu ingame serverinfo";  } // i
-		execKeyInt 109 { play "mouse_click"; exec "openscriptmenu ingame matchinfo" } // m
 	}
 
 	// Match info
@@ -187,30 +184,25 @@
 	// This menu is now global
 	menuDef
 	{
-		name			"ingame_scoreboard_sd"
+		name			"ingame_scoreboard"
 		rect			220 84 400 400
 		focuscolor		GLOBAL_FOCUSED_COLOR
 		style			WINDOW_STYLE_EMPTY
 
-		onOpen
-		{
-			exec "openscriptmenu ingame scoreboard_refresh";	// this will update info
-		}
-
 		itemDef
 		{
 			style			WINDOW_STYLE_FILLED
-			rect			0 0 400 330 0 0
+			rect			4 0 392 330 0 0
 			backcolor		.0 .0 .0 .5
 			visible			1
 			decoration
 		}
 
-		// WINDOW LINES 400x430
+		// WINDOW LINES 392x330, the inner edges are the edges of the scoreboard (its lines touch them)
 		itemDef // TOP
 		{
 			visible			1
-			rect			3 3 394 2
+			rect			7 3 386 2
 			style			WINDOW_STYLE_FILLED
 			backcolor		1 1 1 .125
 			decoration
@@ -218,7 +210,7 @@
 		itemDef // RIGHT
 		{
 			visible			1
-			rect			395 5 2 320
+			rect			391 5 2 320
 			style			WINDOW_STYLE_FILLED
 			backcolor		1 1 1 .125
 			decoration
@@ -226,7 +218,7 @@
 		itemDef // BOTTOM
 		{
 			visible			1
-			rect			3 325 394 2
+			rect			7 325 386 2
 			style			WINDOW_STYLE_FILLED
 			backcolor		1 1 1 .125
 			decoration
@@ -234,16 +226,16 @@
 		itemDef // LEFT
 		{
 			visible			1
-			rect			3 5 2 320
+			rect			7 5 2 320
 			style			WINDOW_STYLE_FILLED
 			backcolor		1 1 1 .125
 			decoration
 		}
 
-		ITEM_TEXT("@ZPAM_INGAME_SCOREBOARD_SCORE_INFO",  9, 311, .20, ITEM_ALIGN_LEFT, 1 1 1 .25)
-		ITEM_TEXT("@ZPAM_INGAME_SCOREBOARD_HITS_INFO",  9, 322, .20, ITEM_ALIGN_LEFT, 1 1 1 .25)
-
-		ITEM_SCOREBOARD(0, 0)
+		// Scoreboard of CoD2x (_menu_scoreboard.gsc), it scrolls when there are more players. The footer has the match info
+		// and the rules of the statistics. A click on a player opens his context menu (match info, marks, kick), the response
+		// is "contextmenu:scoreboard_player:<item>:<entity number>"
+		ITEM_SCOREBOARD(9, 8, 382, 314)
 	}
 
 

@@ -58,6 +58,7 @@ Init()
 	level.match_mixedPlayers = 0;
 	level.match_unjoinedPlayers = 0;
 	level.match_badlyNamedPlayers = 0;
+	level.match_notConnectedPlayers = [];
 
 	// Matchinfo not possible, exit here
 	if (game["scr_matchinfo"] == 0)
@@ -1883,6 +1884,9 @@ refresh(firstMapRestart)
 		thread UpdateCvarsForPlayers();
 
 
+		// Team names in the scoreboard (CoD2x), set when they change
+		maps\mp\gametypes\_menu_scoreboard::updateTeamNames();
+
 		wait level.fps_multiplier * 0.5; // update every 0.5 seconds due to timer
 	}
 
@@ -1992,16 +1996,10 @@ generateMatchDescription()
 	level.match_mixedPlayers = 0;
 	level.match_unjoinedPlayers = 0;
 
-	level.match_players_names = "";
-	level.match_players_nicknames = "";
-	level.match_players_side = "";
-	level.match_players_status = "";
-	level.match_players_side_list = [];	// translated parts of the columns (see addColumnRow)
-	level.match_players_status_list = [];
-	level.match_players_side_bytes = 0;
-	level.match_players_status_bytes = 0;
+	level.match_notConnectedPlayers = [];		// players of the match that are not connected: ["name"], ["team"] (1 or 2), rows of the scoreboard
 
 	if (!matchIsActivated()) {
+		updateScoreboardNoMatch();
 		return;
 	}
 
@@ -2184,91 +2182,32 @@ generateMatchDescription()
 	}
 
 
-	// Column headings are added in updateMenuCvars() (localized)
-	// The plain texts of the columns are the signatures of the cvars; side and status are shown from the translated lists
+	// The players of the match that are not connected (rows of the scoreboard)
 	// (matchinfo_error stays English - it's also used for server log and match data upload, _matchinfo_ready_timeout)
-
-	for (j = 0; j < players_team1.size; j++) {
-		player = players_team1[j];
-
-		// Add line to player list
-		level.match_players_names += 		"^7" + player.pers["matchinfo_color"] + player matchPlayerGetData("name") + "\n";
-		level.match_players_nicknames += 	"^7" + player.pers["matchinfo_color"] + removeColorsFromString(player.name) + "\n";
-		level.match_players_side += 		"^7" + player.pers["matchinfo_color"] + player.pers["team"] + "\n";
-		level.match_players_status += 		"^7" + player.pers["matchinfo_color"] + iff(player.pers["matchinfo_error"] == "", "Ok", player.pers["matchinfo_error"]) + "\n";
-		addColumnRow("side", player.pers["matchinfo_color"], teamText(player.pers["team"]), 20);
-		addColumnRow("status", player.pers["matchinfo_color"], player.pers["matchinfo_status"], statusBytes(player));
-	}
-	// Loop match players and find not connected players
 	for (j = 0; j < match_players1_name_arr.size; j++) {
 		if (!isDefined(match_players1_arr_found[j])) {
 			if (strPlayers1 != "")
 				strPlayers1 += ", ";
 			strPlayers1 += "^7" + match_players1_name_arr[j] + "^7";
-
-			// Add line to player list
-			level.match_players_names += 		"^7" + match_players1_name_arr[j] + "\n";
-			level.match_players_nicknames += 	"^7" + "-" + "\n";
-			level.match_players_side += 		"^7" + "-" + "\n";
-			level.match_players_status += 		"^7" + "Not connected" + "\n";
-			addColumnRow("side", "", "-", 2);
-			addColumnRow("status", "", &"ZPAM_MATCHINFO_STATUS_NOT_CONNECTED", 40);
+			addNotConnectedPlayer(match_players1_name_arr[j], 1);
 		}
 	}
-
-	level.match_players_names += 		"\n";
-	level.match_players_nicknames += 	"\n";
-	level.match_players_side += 		"\n";
-	level.match_players_status += 		"\n";
-	addColumnRow("side", "", "", 0);
-	addColumnRow("status", "", "", 0);
-
-	for (j = 0; j < players_team2.size; j++) {
-		player = players_team2[j];
-
-		// Add line to player list
-		level.match_players_names += 		"^7" + player.pers["matchinfo_color"] + player matchPlayerGetData("name") + "\n";
-		level.match_players_nicknames += 	"^7" + player.pers["matchinfo_color"] + removeColorsFromString(player.name) + "\n";
-		level.match_players_side += 		"^7" + player.pers["matchinfo_color"] + player.pers["team"] + "\n";
-		level.match_players_status += 		"^7" + player.pers["matchinfo_color"] + iff(player.pers["matchinfo_error"] == "", "Ok", player.pers["matchinfo_error"]) + "\n";
-		addColumnRow("side", player.pers["matchinfo_color"], teamText(player.pers["team"]), 20);
-		addColumnRow("status", player.pers["matchinfo_color"], player.pers["matchinfo_status"], statusBytes(player));
-	}
-	// Loop match players and find not connected players
 	for (j = 0; j < match_players2_name_arr.size; j++) {
 		if (!isDefined(match_players2_arr_found[j])) {
 			if (strPlayers2 != "")
 				strPlayers2 += ", ";
 			strPlayers2 += "^7" + match_players2_name_arr[j] + "^7";
-
-			// Add line to player list
-			level.match_players_names += 		"^7" + match_players2_name_arr[j] + "\n";
-			level.match_players_nicknames += 	"^7" + "-" + "\n";
-			level.match_players_side += 		"^7" + "-" + "\n";
-			level.match_players_status += 		"^7" + "Not connected" + "\n";
-			addColumnRow("side", "", "-", 2);
-			addColumnRow("status", "", &"ZPAM_MATCHINFO_STATUS_NOT_CONNECTED", 40);
+			addNotConnectedPlayer(match_players2_name_arr[j], 2);
 		}
 	}
 
-	level.match_players_names += 		"\n";
-	level.match_players_nicknames += 	"\n";
-	level.match_players_side += 		"\n";
-	level.match_players_status += 		"\n";
-	addColumnRow("side", "", "", 0);
-	addColumnRow("status", "", "", 0);
-
-	for (j = 0; j < players_unknown.size; j++) {
-		player = players_unknown[j];
-
-		// Add line to player list
-		level.match_players_names += 		"^7" + player.pers["matchinfo_color"] + "-" + "\n";
-		level.match_players_nicknames += 	"^7" + player.pers["matchinfo_color"] + removeColorsFromString(player.name) + "\n";
-		level.match_players_side += 		"^7" + player.pers["matchinfo_color"] + player.pers["team"] + "\n";
-		level.match_players_status += 		"^7" + player.pers["matchinfo_color"] + player.pers["matchinfo_error"] + "\n";
-		addColumnRow("side", player.pers["matchinfo_color"], teamText(player.pers["team"]), 20);
-		addColumnRow("status", player.pers["matchinfo_color"], player.pers["matchinfo_status"], statusBytes(player));
-	}
+	// Columns of the match in the scoreboard
+	for (j = 0; j < players_team1.size; j++)
+		players_team1[j] maps\mp\gametypes\_menu_scoreboard::updateMatch(true);
+	for (j = 0; j < players_team2.size; j++)
+		players_team2[j] maps\mp\gametypes\_menu_scoreboard::updateMatch(true);
+	for (j = 0; j < players_unknown.size; j++)
+		players_unknown[j] maps\mp\gametypes\_menu_scoreboard::updateMatch(false);
 
 
 	// Check right number of players in teams, allow unknown players and allow 1 missing player
@@ -2365,14 +2304,13 @@ generateMatchDescription()
 
 
 
-	// Parts of the match description, the text is put together in updateMenuCvars() (localized)
+	// Parts of the match description, the scoreboard puts the text together (_menu_scoreboard.gsc, updateMatchInfo)
 	level.match_description = "1"; // description exists
-	level.match_description_teams = "[" + maps\mp\gametypes\_scoreboard::getTeamColorCode("allies") + removeColorsFromString(matchGetData("team1_name")) + "^7]  vs  [" + maps\mp\gametypes\_scoreboard::getTeamColorCode("axis") + removeColorsFromString(matchGetData("team2_name")) + "^7]";
 
-    // Format:  BO1 | 5v5
+	// Format:  BO1, 5v5
 	level.match_description_format = match_format;
 	if (match_minPlayerCount > 0)
-		level.match_description_format += " | " + match_minPlayerCount + "v" + match_minPlayerCount;
+		level.match_description_format = joinText(level.match_description_format, match_minPlayerCount + "v" + match_minPlayerCount);
 	level.match_description_noPlayerLimit = (match_minPlayerCount <= 0);
 
 	level.match_description_maps = "";
@@ -2381,123 +2319,26 @@ generateMatchDescription()
 			level.match_description_maps += ", ";
 		level.match_description_maps += GetMapName(match_maps_arr[j]);
 	}
+
+	maps\mp\gametypes\_menu_scoreboard::updateMatchInfo();
 }
 
-
-// Sets cvars of match info menu (called for each player every second while the menu is opened)
-updateMenuCvars()
+// The texts joined by ", ", an empty one is left out
+joinText(a, b)
 {
-	// Match description
-	if (level.match_description == "")
-		self setClientCvarIfChanged("ui_matchinfo_description", "");
-	else
-	{
-		// Empty parts are hidden, each line ends with new line
-		unknownLabel = "";
-		unknownPlayers = "";
-		if (level.match_description_playersUnknown != "")
-		{
-			unknownLabel = &"ZPAM_MATCHINFO_DESCRIPTION_UNKNOWN";
-			unknownPlayers = level.match_description_playersUnknown + "^7\n";
-		}
-
-		mapsLabel = "";
-		maps = "";
-		if (level.match_description_maps != "")
-		{
-			mapsLabel = &"ZPAM_MATCHINFO_DESCRIPTION_MAPS";
-			maps = level.match_description_maps + "\n";
-		}
-
-		warningLabel = "";
-		warningCount = "";
-		warningType = "";
-		if (level.match_missingPlayers > 0) {
-			warningLabel = &"ZPAM_MATCHINFO_DESCRIPTION_MISSING";
-			warningCount = level.match_missingPlayers + "^7\n";
-			warningType = "missing";
-		} else if (level.match_unjoinedPlayers > 0) {
-			warningLabel = &"ZPAM_MATCHINFO_DESCRIPTION_UNJOINED";
-			warningCount = level.match_unjoinedPlayers + "^7\n";
-			warningType = "unjoined";
-		} else if (level.match_mixedPlayers > 0) {
-			warningLabel = &"ZPAM_MATCHINFO_DESCRIPTION_MIXED";
-			warningCount = level.match_mixedPlayers + "^7\n";
-			warningType = "mixed";
-		}
-
-		// Badly named players are the last line (parameters after the last placeholder are added at the end of the text)
-		badlyNamedLabel = "";
-		badlyNamedCount = "";
-		if (level.match_badlyNamedPlayers > 0) {
-			badlyNamedLabel = &"ZPAM_MATCHINFO_DESCRIPTION_BADLY_NAMED";
-			badlyNamedCount = level.match_badlyNamedPlayers + "^7\n";
-		}
-
-		signature = "desc|" + level.match_description_teams + "|" + level.match_description_playersUnknown + "|" + level.match_description_format + "|" + level.match_description_noPlayerLimit + "|" +
-			level.match_description_maps + "|" + warningType + warningCount + "|" + badlyNamedCount;
-
-		if (level.match_description_noPlayerLimit)
-			text = &"ZPAM_MATCHINFO_DESCRIPTION_NO_LIMIT";
-		else
-			text = &"ZPAM_MATCHINFO_DESCRIPTION";
-
-		self setClientCvarLocalizedIfChanged("ui_matchinfo_description", signature, text, level.match_description_teams, unknownLabel, unknownPlayers, level.match_description_format, mapsLabel, maps, warningLabel, warningCount, badlyNamedLabel, badlyNamedCount);
-	}
-
-	// List of players
-	if (!matchIsActivated())
-	{
-		self setClientCvarIfChanged("ui_matchinfo_players_names", "@ZPAM_MATCHINFO_NOT_ACTIVATED");
-		self setClientCvarIfChanged("ui_matchinfo_players_nicknames", "");
-		self setClientCvarIfChanged("ui_matchinfo_players_side", "");
-		self setClientCvarIfChanged("ui_matchinfo_players_status", "");
-	}
-	else
-	{
-		self setClientCvarLocalizedIfChanged("ui_matchinfo_players_names", 		level.match_players_names, 		&"ZPAM_MATCHINFO_COLUMN_NAME", 		limitMenuText(level.match_players_names));
-		self setClientCvarLocalizedIfChanged("ui_matchinfo_players_nicknames", 	level.match_players_nicknames, 	&"ZPAM_MATCHINFO_COLUMN_NICK", 		limitMenuText(level.match_players_nicknames));
-		self setClientCvarLocalizedIfChanged("ui_matchinfo_players_side", 		level.match_players_side, 		&"ZPAM_MATCHINFO_COLUMN_SIDE", 		localizedList(level.match_players_side_list));
-		self setClientCvarLocalizedIfChanged("ui_matchinfo_players_status", 	level.match_players_status, 	&"ZPAM_MATCHINFO_COLUMN_STATUS", 	localizedList(level.match_players_status_list));
-	}
+	if (a == "")
+		return b;
+	if (b == "")
+		return a;
+	return a + ", " + b;
 }
 
-// Row of the translated column "side" / "status" of the player list: color, value (plain or translated), line break
-// The column is one message of at most 1023 bytes (the key names and the parameters are sent, see CoD2x localizedMessage),
-// so the rows are counted by "bytes" (about the size of the value) and the rows that don't fit are replaced by "..."
-addColumnRow(column, color, value, bytes)
+// A player of the match team (1 or 2) that is not connected
+addNotConnectedPlayer(name, team)
 {
-	if (column == "status")	{ list = level.match_players_status_list; used = level.match_players_status_bytes; }
-	else			{ list = level.match_players_side_list; used = level.match_players_side_bytes; }
-
-	if (used < 0) // full
-		return;
-
-	bytes += color.size + 6; // "^7", line break and the separators of the parameters
-	if (used + bytes > 850)
-	{
-		list[list.size] = "^7...";
-		list[list.size] = "\n";
-		used = -1;
-	}
-	else
-	{
-		list[list.size] = "^7" + color;
-		list[list.size] = value;
-		list[list.size] = "\n";
-		used += bytes;
-	}
-
-	if (column == "status")	{ level.match_players_status_list = list; level.match_players_status_bytes = used; }
-	else			{ level.match_players_side_list = list; level.match_players_side_bytes = used; }
-}
-
-// Size of the translated status of the player (see addColumnRow)
-statusBytes(player)
-{
-	if (startsWith(player.pers["matchinfo_error"], "Player is on the wrong side"))
-		return 75; // message in message with two team names
-	return 40;
+	player["name"] = name;
+	player["team"] = team;
+	level.match_notConnectedPlayers[level.match_notConnectedPlayers.size] = player;
 }
 
 // Translated name of a team ("allies", "axis", "spectator", "streamer"), "-" for no team
@@ -2510,10 +2351,11 @@ teamText(team)
 	return "-";
 }
 
-// Limit size of text (setClientCvar command has limit of 1024 characters)
-limitMenuText(text)
+// No match: the columns, the rows and the footer of the match in the scoreboard are empty, so they are not there
+updateScoreboardNoMatch()
 {
-	if (text.size > 900)
-		return getsubstr(text, 0, 900);
-	return text;
+	players = getentarray("player", "classname");
+	for(i = 0; i < players.size; i++)
+		players[i] maps\mp\gametypes\_menu_scoreboard::updateMatch();
+	maps\mp\gametypes\_menu_scoreboard::updateMatchInfo();
 }

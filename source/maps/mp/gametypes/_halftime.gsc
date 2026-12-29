@@ -24,6 +24,9 @@ Do_Half_Time()
 	// Switch score progress For spectators
 	level maps\mp\gametypes\_streamer_hud::ScoreProgress_AddHalftime();
 
+	// Halftime in the played rounds of the scoreboard
+	level maps\mp\gametypes\_menu_scoreboard::addProgressHalftime();
+
 
 	wait level.fps_multiplier * 4;
 
@@ -39,7 +42,7 @@ Do_Half_Time()
 	axis_score = game["axis_score"];
 	game["axis_score"] = game["allies_score"];
 	game["allies_score"] = axis_score;
-	setTeamScore("axis", game["allies_score"]);
+	setTeamScore("axis", game["axis_score"]);
 	setTeamScore("allies", game["allies_score"]);
 
 	// Switch total called time-outs
@@ -112,6 +115,9 @@ Do_Half_Time()
 			}
 		}
 	}
+
+	// The players that left: their row in the scoreboard is on the new side
+	maps\mp\gametypes\_player_stat::swapTeamOfDisconnected();
 
 	if (level.scr_readyup)
 		game["Do_Ready_up"] = true;

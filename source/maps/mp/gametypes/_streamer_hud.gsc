@@ -794,7 +794,7 @@ fill_box(index, barSide, teamname, player)
 	stats = undefined;
 	if (inStatsMode)
 	{
-		stats = player maps\mp\gametypes\_menu_scoreboard::getPlayerStats();
+		stats = player maps\mp\gametypes\_player_stat::getStats();
 	}
 	else if (player.health > 0)
 	{

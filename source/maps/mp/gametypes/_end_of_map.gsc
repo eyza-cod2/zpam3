@@ -63,6 +63,7 @@ Do_Map_End()
 
 	// Match-mode
 	if (matchIsActivated())  {
+		maps\mp\gametypes\_menu_scoreboard::saveSnapshot(); // the menus of the next maps show it by a button
 		maps\mp\gametypes\_matchinfo::endMap();
 	} 
 	// Public mode

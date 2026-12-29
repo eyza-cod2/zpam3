@@ -12,7 +12,8 @@
 
 	Commands: the runner sets the cvar zpam_test_cmd "<seq> <command> <args>", the driver answers in games_mp.log
 	with "TEST RESULT <seq> <key>=<value>" lines and "TEST DONE <seq>" ("TEST RESULT <seq> error=..." on a failure).
-		bots <login>...				add a bot per login, it joins the side of its match team and picks a weapon
+		bots <login>[:<name>]...	add a bot per login, it joins the side of its match team and picks a weapon; the
+									name of the bot ("~" = a space), else the name of the game (bot0, ...)
 		join <who> [weapon]			join the side of the match team (also the human), weapon "random" by default for bots,
 									a bolt action rifle for the human
 		ready <who> / unready <who>	ready state in the ready-up (the human readies up with the use key)
@@ -24,7 +25,11 @@
 		wipe <allies|axis>			waits for the live round, then kills the side, one player after another
 		menu <who> <response>		a response of the ingame menu (bash, timeout)
 		disconnect <login>			kicks the bot
+		rename <login> <name>		the name of the bot from the next map_restart (CoD2x reads the userinfo then)
 		place <login>				the bot stands in front of the human, facing him; returns its client number
+		hide <login> <side>			the bot stands behind the wall in front of the human, on the ground (XRAY)
+		flag <who> <own|enemy>		CTF: the player stands on the flag of his side / of the enemy, the game takes, captures
+									or returns it; returns the status of the flag before
 		players						team, state, ready, health, client number of every player
 
 	State: the cvar zpam_test_state (also logged as "TEST STATE ..." on a change):
@@ -120,13 +125,15 @@ number(value)
 * Players
 ****************************************************************************************************************/
 
-// A bot gets its login before zPAM's match info looks at it (this listener is added before zPAM's modules)
+// A bot gets its login (and its name) before zPAM's match info looks at it (this listener is added before zPAM's modules)
 onConnecting(firstTime)
 {
 	if (isDefined(level.zpamTest_pendingLogin) && !isDefined(self.pers["zpamTestLogin"]))
 	{
 		self.pers["zpamTestLogin"] = level.zpamTest_pendingLogin;
 		self test_playerSetUserinfo("match_login", self.pers["zpamTestLogin"]);
+		if (isDefined(level.zpamTest_pendingName))
+			self test_playerSetUserinfo("name", level.zpamTest_pendingName);
 	}
 }
 
@@ -242,7 +249,7 @@ botThink()
 
 		if (teamOf(self) != "allies" && teamOf(self) != "axis")
 		{
-			if (game["state"] != "intermission")
+			if (game["state"] != "intermission" && !(isDefined(self.zpamTestStaysSpectator) && self.zpamTestStaysSpectator))
 			{
 				self joinSide("random");
 				wait 1;
@@ -387,8 +394,17 @@ command(seq, args)
 		case "wipe":		cmdWipe(seq, args); return;
 		case "menu":		cmdMenu(seq, args); return;
 		case "disconnect":	cmdDisconnect(seq, args); return;
+		case "rename":		cmdRename(seq, args); return;
 		case "place":		cmdPlace(seq, args); return;
+		case "hide":		cmdHide(seq, args); return;
+		case "flag":		cmdFlag(seq, args); return;
+		case "placesmoke":	cmdPlaceSmoke(seq, args); return;
+		case "give":		cmdGive(seq, args); return;
+		case "team":		cmdTeam(seq, args); return;
+		case "response":	cmdResponse(seq, args); return;
+		case "peek":		cmdPeek(seq, args); return;
 		case "players":		cmdPlayers(seq); return;
+		case "clientcvar":	cmdClientCvar(seq, args); return;
 	}
 	result(seq, "error", "unknown command " + args[1]);
 }
@@ -410,25 +426,44 @@ cmdBots(seq, args)
 	added = 0;
 	for (i = 2; i < args.size; i++)
 	{
+		// <login> or <login>:<name> ("~" is a space of the name)
+		login = args[i];
+		name = undefined;
+		parts = strTok(args[i], ":");
+		if (parts.size == 2)
+		{
+			login = parts[0];
+			name = "";
+			for (c = 0; c < parts[1].size; c++)
+			{
+				if (parts[1][c] == "~")	name += " ";
+				else					name += parts[1][c];
+			}
+		}
+
 		// addtestclient fails for a while after the map start
 		bot = undefined;
 		for (tries = 0; tries < 20 && !isDefined(bot); tries++)
 		{
-			level.zpamTest_pendingLogin = args[i];
+			level.zpamTest_pendingLogin = login;
+			level.zpamTest_pendingName = name;
 			bot = maps\mp\gametypes\_bots::addBot(true);	// true = no zPAM bot logic
 			level.zpamTest_pendingLogin = undefined;
+			level.zpamTest_pendingName = undefined;
 			if (!isDefined(bot))
 				wait 0.5;
 		}
 		if (!isDefined(bot))
 		{
-			result(seq, "error", "no free slot for " + args[i]);
+			result(seq, "error", "no free slot for " + login);
 			return;
 		}
 		if (!isDefined(bot.pers["zpamTestLogin"]))	// connected without onConnecting (should not happen)
 		{
-			bot.pers["zpamTestLogin"] = args[i];
-			bot test_playerSetUserinfo("match_login", args[i]);
+			bot.pers["zpamTestLogin"] = login;
+			bot test_playerSetUserinfo("match_login", login);
+			if (isDefined(name))
+				bot test_playerSetUserinfo("name", name);
 			bot thread botThink();
 		}
 		added++;
@@ -595,7 +630,21 @@ cmdDisconnect(seq, args)
 	result(seq, "ok", 1);
 }
 
-// The bot stands 250 units in front of the human, facing him
+cmdRename(seq, args)
+{
+	player = onePlayer(seq, args[2]);
+	if (!isDefined(player))
+		return;
+	if (!isTestBot(player))
+	{
+		result(seq, "error", args[2] + " is not a bot");
+		return;
+	}
+	player test_playerSetUserinfo("name", args[3]);
+	result(seq, "ok", 1);
+}
+
+// place <who> [distance] [wall] - the player in front of the human (250 units, or less if a wall is closer, "wall" = also behind a wall), facing him
 cmdPlace(seq, args)
 {
 	bot = onePlayer(seq, args[2]);
@@ -603,13 +652,19 @@ cmdPlace(seq, args)
 	if (!isDefined(bot) || !isDefined(human))
 		return;
 
+	wanted = 250;
+	if (args.size > 3)
+		wanted = int(args[3]);
+
 	angles = human getPlayerAngles();
 	forward = anglesToForward((0, angles[1], 0));
 	eye = human.origin + (0, 0, 60);
-	trace = bulletTrace(eye, eye + (forward[0] * 250, forward[1] * 250, 0), false, human);
-	distance = 250 * trace["fraction"] - 40;
+	trace = bulletTrace(eye, eye + (forward[0] * wanted, forward[1] * wanted, 0), false, human);
+	distance = wanted * trace["fraction"] - 40;
 	if (distance < 80)
 		distance = 80;
+	if (args.size > 4 && args[4] == "wall")	// also behind a wall
+		distance = wanted;
 	pos = eye + (forward[0] * distance, forward[1] * distance, 0);
 	trace = bulletTrace(pos, pos - (0, 0, 1024), false, undefined);
 	spot = trace["position"];
@@ -618,6 +673,207 @@ cmdPlace(seq, args)
 	bot setPlayerAngles((0, angles[1] + 180, 0));
 	result(seq, "client", bot getEntityNumber());
 	result(seq, "distance", int(distance));
+}
+
+// flag <who> <own|enemy> - CTF: the player stands on the flag (its trigger, also a dropped one), as if he ran to it
+cmdFlag(seq, args)
+{
+	player = onePlayer(seq, args[2]);
+	if (!isDefined(player))
+		return;
+
+	team = player.pers["team"];
+	if (args.size > 3 && args[3] == "enemy")
+	{
+		if (team == "allies")
+			team = "axis";
+		else
+			team = "allies";
+	}
+	name = "axis_flag";
+	if (team == "allies")
+		name = "allied_flag";
+	flag = getent(name, "targetname");
+	if (!isDefined(flag))
+	{
+		result(seq, "error", "no " + name);
+		return;
+	}
+
+	result(seq, "status", flag.status);
+	player setOrigin(flag.origin);
+}
+
+// hide <who> <side> - the player behind the first wall in front of the human, on the ground of the human (not on a roof),
+// hidden from him, side = units to the right of his view; facing him. An error result if there is no such place.
+cmdHide(seq, args)
+{
+	bot = onePlayer(seq, args[2]);
+	human = onePlayer(seq, "human");
+	if (!isDefined(bot) || !isDefined(human))
+		return;
+
+	angles = human getPlayerAngles();
+	forward = anglesToForward((0, angles[1], 0));
+	right = anglesToRight((0, angles[1], 0));
+	side = int(args[3]);
+	eye = human.origin + (0, 0, 60);
+	start = eye + (right[0] * side, right[1] * side, 0);
+
+	trace = bulletTrace(start, start + (forward[0] * 2000, forward[1] * 2000, 0), false, human);
+	wall = 2000 * trace["fraction"];
+	for (distance = wall + 60; distance < wall + 800; distance += 30)
+	{
+		pos = start + (forward[0] * distance, forward[1] * distance, 0);
+		down = bulletTrace(pos, pos - (0, 0, 1024), false, undefined);
+		spot = down["position"];
+		if (down["fraction"] == 0 || spot[2] > human.origin[2] + 40 || spot[2] < human.origin[2] - 80)
+			continue;	// in a wall, on a roof or in a hole
+		room = bulletTrace(spot + (0, 0, 10), spot + (0, 0, 72), false, undefined);
+		if (room["fraction"] < 1)
+			continue;	// no room to stand
+		view = bulletTrace(eye, spot + (0, 0, 50), false, human);
+		if (view["fraction"] == 1)
+			continue;	// the human sees him
+		bot setOrigin(spot);
+		bot setPlayerAngles((0, angles[1] + 180, 0));
+		result(seq, "client", bot getEntityNumber());
+		result(seq, "distance", int(distance));
+		return;
+	}
+	result(seq, "error", "no place behind a wall");
+}
+
+// placesmoke <who> - the player 200 units behind the newest smoke grenade (as seen from the human), facing the human
+cmdPlaceSmoke(seq, args)
+{
+	bot = onePlayer(seq, args[2]);
+	human = onePlayer(seq, "human");
+	if (!isDefined(bot) || !isDefined(human))
+		return;
+
+	grenades = getentarray("grenade", "classname");
+	if (grenades.size == 0)
+	{
+		result(seq, "error", "no grenade");
+		return;
+	}
+	smoke = grenades[grenades.size - 1];
+
+	dir = vectorNormalize((smoke.origin[0] - human.origin[0], smoke.origin[1] - human.origin[1], 0));
+	pos = smoke.origin + (dir[0] * 200, dir[1] * 200, 60);
+	trace = bulletTrace(pos, pos - (0, 0, 1024), false, undefined);
+
+	bot setOrigin(trace["position"]);
+	angles = vectorToAngles((0 - dir[0], 0 - dir[1], 0));
+	bot setPlayerAngles((0, angles[1], 0));
+	result(seq, "client", bot getEntityNumber());
+	result(seq, "distance", int(distance(human.origin, trace["position"])));
+}
+
+// team <who> <allies|axis|spectator> - the response of the team menu; a bot moved to the spectators stays there
+cmdTeam(seq, args)
+{
+	players = findPlayers(args[2]);
+	for (i = 0; i < players.size; i++)
+	{
+		players[i].zpamTestStaysSpectator = args[3] == "spectator";
+		players[i] notify("menuresponse", game["menu_team"], args[3]);
+	}
+	result(seq, "players", players.size);
+}
+
+// peek <who> <target> [back] [skip] - the free spectating <who> (streamer / spectator) behind the closest wall from the
+// <target> player, <back> units behind the wall (150), looking at the target through the wall; <skip> = use the next
+// wall instead of the closest one (other directions)
+cmdPeek(seq, args)
+{
+	viewer = onePlayer(seq, args[2]);
+	target = onePlayer(seq, args[3]);
+	if (!isDefined(viewer) || !isDefined(target))
+		return;
+	back = 150;
+	if (args.size > 4)
+		back = int(args[4]);
+	skip = 0;
+	if (args.size > 5)
+		skip = int(args[5]);
+
+	eye = target.origin + (0, 0, 50);
+	found = [];
+	for (i = 0; i < 24; i++)
+	{
+		yaw = i * 15;
+		dir = anglesToForward((0, yaw, 0));
+		trace = bulletTrace(eye, eye + (dir[0] * 700, dir[1] * 700, 0), false, target);
+		wall = 700 * trace["fraction"];
+		if (trace["fraction"] >= 1 || wall < 100)
+			continue;
+		pos = eye + (dir[0] * (wall + back), dir[1] * (wall + back), 30);
+		// open space behind the wall: the way back to the wall is free
+		trace2 = bulletTrace(pos, eye + (dir[0] * (wall + 4), dir[1] * (wall + 4), 30), false, undefined);
+		if (trace2["fraction"] < 0.97)
+			continue;
+		found[found.size] = pos;
+	}
+	if (found.size == 0)
+	{
+		result(seq, "error", "no wall");
+		return;
+	}
+	pos = found[skip % found.size];
+	angles = vectorToAngles(eye - pos);
+	viewer setOrigin(pos);
+	viewer setPlayerAngles(angles);
+	result(seq, "walls", found.size);
+	result(seq, "distance", int(distance(pos, eye)));
+}
+
+// response <who> <menu> <response> - a menu response, the menu is a name of game["menu_<menu>"] (e.g. streamersystem)
+cmdResponse(seq, args)
+{
+	players = findPlayers(args[2]);
+	for (i = 0; i < players.size; i++)
+		players[i] notify("menuresponse", game["menu_" + args[3]], args[4]);
+	result(seq, "players", players.size);
+}
+
+// clientcvar <who> <cvar> <value...> - sets a cvar of the client, the words of the value joined by spaces, "|" is a new line, "~" a space
+cmdClientCvar(seq, args)
+{
+	value = "";
+	for (i = 4; i < args.size; i++)
+	{
+		if (i > 4)
+			value += " ";
+		value += args[i];
+	}
+	text = "";
+	for (i = 0; i < value.size; i++)
+	{
+		if (value[i] == "|")
+			text += "\n";
+		else if (value[i] == "~")
+			text += " ";
+		else
+			text += value[i];
+	}
+	players = findPlayers(args[2]);
+	for (i = 0; i < players.size; i++)
+		players[i] setClientCvar(args[3], text);
+	result(seq, "players", players.size);
+}
+
+// give <who> <weapon> [ammo] - a weapon (also a grenade) with its clip ammo
+cmdGive(seq, args)
+{
+	player = onePlayer(seq, args[2]);
+	if (!isDefined(player))
+		return;
+	player giveWeapon(args[3]);
+	if (args.size > 4)
+		player setWeaponClipAmmo(args[3], int(args[4]));
+	result(seq, "ok", 1);
 }
 
 cmdPlayers(seq)

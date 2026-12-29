@@ -26,7 +26,7 @@ init()
 		// Errors
 		precacheString2("STRING_PAM_DONT_STEAL", &"This version of pam is only for testing! Dont steal!");
 		precacheString2("STRING_PAM_FS_GAME", &"Cvar /fs_game is not empty!");
-		precacheString2("STRING_PAM_MUST_EXISTS_UNDER_MAIN", &"Iwd file @7zpam413.iwd^7 must be installed in @7main^7 folder."); // ZPAM_RENAME
+		precacheString2("STRING_PAM_MUST_EXISTS_UNDER_MAIN", &"Iwd file @7zpam414_test1.iwd^7 must be installed in @7main^7 folder."); // ZPAM_RENAME
 		precacheString2("STRING_PAM_GETTING_IWD_FILES_ERROR", &"Error while getting loaded iwd files. Make sure iwd files does not contains spaces.");
 		precacheString2("STRING_PAM_MAPS_MISSING", &"Iwd file @7zpam_maps_v7.iwd^7 does not exists in @7main^7 folder"); // ZPAM_RENAME
 		precacheString2("STRING_PAM_MAPS_LOAD_ERROR", &"Error while checking if fixed maps exists. Map printed above was not found on server.");
@@ -41,7 +41,7 @@ init()
 		precacheString2("STRING_GITHUB_URL_HELP", &"Please visit @7https://github.com/eyza-cod2/zpam3 ^7for install instructions.");
 	}
 
-	level.pam_folder = "main/zpam413"; // ZPAM_RENAME
+	level.pam_folder = "main/zpam414_test1"; // ZPAM_RENAME
 	level.pam_map_iwd = "zpam_maps_v7";
 
 	level.pam_mode_change = false;
@@ -330,6 +330,7 @@ CheckInstallation()
 	blackList[blackList.size] = "zpam410";
 	blackList[blackList.size] = "zpam411";
 	blackList[blackList.size] = "zpam412";
+	blackList[blackList.size] = "zpam413";
 	// ZPAM_RENAME - ^ add old pam ^
 
 	// Maps

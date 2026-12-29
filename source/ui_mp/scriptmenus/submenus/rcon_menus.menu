@@ -87,18 +87,6 @@ menuDef
 
 menuDef
 {
-	name			"rcon_kick"
-	rect			240 84 430 350
-	focuscolor		GLOBAL_FOCUSED_COLOR
-	style			WINDOW_STYLE_EMPTY
-
-	DRAW_GRADIENT_FOR_SUBMENU(-30, -23, 1300, 374,   0.8)
-
-	#include "ui_mp/scriptmenus/submenus/ingame_rcon_kick.menu"
-}
-
-menuDef
-{
 	name			"aboutpam"
 	rect			240 84 430 350
 	focuscolor		GLOBAL_FOCUSED_COLOR

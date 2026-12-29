@@ -273,6 +273,7 @@ onConnected()
 		game["playerstats"][dataId]["lastTime"] = getTime();
 		game["playerstats"][dataId]["name"] = self.name;
 
+		self updateScoreboard(dataId);
 		self thread restoreScore(game["playerstats"][dataId]["kills"], game["playerstats"][dataId]["deaths"]);
 
 		// Player reconnected into another slot while his old connection is still there (999 ping) - drop the old connection now
@@ -300,6 +301,7 @@ onConnected()
 			game["playerstats"][dataId]["team"] = self.sessionteam;
 			game["playerstats"][dataId]["lastTime"] = getTime();
 
+			self updateScoreboard(dataId);
 			self thread restoreScore(game["playerstats"][dataId]["kills"], game["playerstats"][dataId]["deaths"]);
 			//setCvar("sv_playerstats_" + dataId + "_entityId", id);
 		}
@@ -326,6 +328,10 @@ onConnected()
 			game["playerstats"][newIndex]["grenades"] = 0;
 			game["playerstats"][newIndex]["plants"] = 0;
 			game["playerstats"][newIndex]["defuses"] = 0;
+			game["playerstats"][newIndex]["series"] = 0;			// the most kills without a death (best kill streak)
+			game["playerstats"][newIndex]["series_current"] = 0;
+			game["playerstats"][newIndex]["flags_taken"] = 0;		// CTF
+			game["playerstats"][newIndex]["flags_returned"] = 0;
 			game["playerstats"][newIndex]["damage_dealt"] = 0;
 			game["playerstats"][newIndex]["headshots"] = 0;
 			game["playerstats"][newIndex]["entry_kills"] = 0;
@@ -351,6 +357,8 @@ onConnected()
 				game["playerstats"][newIndex]["kills_" + classes[c]] = 0;
 				game["playerstats"][newIndex]["round_kills_" + classes[c]] = 0;
 			}
+
+			self updateScoreboard(newIndex);
 		}
 	}
 
@@ -406,8 +414,14 @@ onDisconnect()
       game["playerstats"][dataId]["entityId"] = newPlayer getEntityNumber();
       game["playerstats"][dataId]["isConnected"] = true;
       game["playerstats"][dataId]["lastTime"] = getTime();
+      newPlayer updateScoreboard(dataId);
       return;
     }
+
+    // A connection that never came into the game (downloading the mod) has no entry of its own: findData would give
+    // the entry of another player with the same HWID (two games on one computer)
+    if (!isOwnStats(dataId))
+      return;
 
     self saveIdentity(dataId);
 
@@ -415,6 +429,28 @@ onDisconnect()
     game["playerstats"][dataId]["player"] = undefined;
     game["playerstats"][dataId]["lastTime"] = getTime();
     game["playerstats"][dataId]["name"] = self.name;		// in case player renamed since connect
+  }
+}
+
+// The entry of the statistics belongs to this connection of the player (onConnected bound it to him)
+isOwnStats(dataId)
+{
+  player = game["playerstats"][dataId]["player"];
+  return isDefined(player) && player == self;
+}
+
+// Halftime: the teams of the connected players are swapped by their pers["team"], the saved team of the players that left too
+swapTeamOfDisconnected()
+{
+  for (i = 0; i < game["playerstats"].size; i++)
+  {
+    data = game["playerstats"][i];
+    if (data["deleted"] || data["isConnected"]) continue;
+
+    if (data["team"] == "allies")
+      game["playerstats"][i]["team"] = "axis";
+    else if (data["team"] == "axis")
+      game["playerstats"][i]["team"] = "allies";
   }
 }
 
@@ -460,12 +496,21 @@ restoreScore(kills, deaths)
 }
 
 
+// Values of the scoreboard when the player connects and when a statistic of the scoreboard changes
+updateScoreboard(dataId)
+{
+    player = game["playerstats"][dataId]["player"];
+    if (isPlayer(player))
+      player maps\mp\gametypes\_menu_scoreboard::updateStats(dataId);
+}
+
 AddScore(score)
 {
     dataId = self getStatId();
     if (dataId >= 0)
     {
       game["playerstats"][dataId]["score"] += score;
+      updateScoreboard(dataId);
     }
 }
 
@@ -475,6 +520,7 @@ AddAssist()
     if (dataId >= 0)
     {
       game["playerstats"][dataId]["assists"] += 1;
+      updateScoreboard(dataId);
     }
 }
 
@@ -484,6 +530,7 @@ AddDamage(iDamage)
     if (dataId >= 0)
     {
       game["playerstats"][dataId]["damage"] += iDamage;
+      updateScoreboard(dataId);
     }
 }
 
@@ -494,6 +541,10 @@ AddKill()
     if (dataId >= 0)
     {
       game["playerstats"][dataId]["kills"] += 1;
+      game["playerstats"][dataId]["series_current"] += 1;
+      if (game["playerstats"][dataId]["series_current"] > game["playerstats"][dataId]["series"])
+        game["playerstats"][dataId]["series"] = game["playerstats"][dataId]["series_current"];
+      updateScoreboard(dataId);
     }
 }
 
@@ -503,6 +554,30 @@ AddDeath()
     if (dataId >= 0)
     {
       game["playerstats"][dataId]["deaths"] += 1;
+      game["playerstats"][dataId]["series_current"] = 0;
+      updateScoreboard(dataId);
+    }
+}
+
+// CTF: the player took the enemy flag
+AddFlagTaken()
+{
+    dataId = self getStatId();
+    if (dataId >= 0)
+    {
+      game["playerstats"][dataId]["flags_taken"] += 1;
+      updateScoreboard(dataId);
+    }
+}
+
+// CTF: the player returned the flag of his team
+AddFlagReturned()
+{
+    dataId = self getStatId();
+    if (dataId >= 0)
+    {
+      game["playerstats"][dataId]["flags_returned"] += 1;
+      updateScoreboard(dataId);
     }
 }
 
@@ -512,6 +587,7 @@ AddGrenade()
     if (dataId >= 0)
     {
       game["playerstats"][dataId]["grenades"] += 1;
+      updateScoreboard(dataId);
     }
 }
 
@@ -521,6 +597,7 @@ AddPlant()
     if (dataId >= 0)
     {
       game["playerstats"][dataId]["plants"] += 1;
+      updateScoreboard(dataId);
     }
 }
 
@@ -530,6 +607,7 @@ AddDefuse()
     if (dataId >= 0)
     {
       game["playerstats"][dataId]["defuses"] += 1;
+      updateScoreboard(dataId);
     }
 }
 

@@ -799,6 +799,9 @@ spawnIntermission()
 		maps\mp\_utility::error("NO " + spawnpointname + " SPAWNPOINTS IN MAP");
 	}
 
+	// The best players under the scoreboard of the end of the map
+	self maps\mp\gametypes\_menu_scoreboard::onIntermission();
+
 	// Notify "spawned" notifications
 	self notify("spawned");
 	self notify("spawned_intermission");
@@ -1260,6 +1263,10 @@ flag()
 					other.pers["score"] += 2;
 					other.score = other.pers["score"];
 
+					// Player's stats - flag returned (_player_stat.gsc)
+					if (!level.in_readyup && level.matchstarted && !level.mapended)
+						other maps\mp\gametypes\_player_stat::AddFlagReturned();
+
 
 					other thread printOnTeam(&"ZPAM_CTF_RETURNED_YOUR_FLAG", self.team);
 					other thread printOnTeam(&"ZPAM_CTF_RETURNED_ENEMY_FLAG", enemy);
@@ -1295,6 +1302,10 @@ flag()
 
 				other thread printOnTeam(&"ZPAM_CTF_TAKEN_YOUR_FLAG", self.team);
 				other thread printOnTeam(&"ZPAM_CTF_TAKEN_ENEMY_FLAG", enemy);
+
+				// Player's stats - flag taken (_player_stat.gsc)
+				if (!level.in_readyup && level.matchstarted && !level.mapended)
+					other maps\mp\gametypes\_player_stat::AddFlagTaken();
 
 				other pickupFlag(self); // Stolen flag
 			}
