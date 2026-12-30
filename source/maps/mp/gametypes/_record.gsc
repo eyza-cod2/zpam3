@@ -204,7 +204,7 @@ generateDemoName()
 		teamPrefix = myTeamName + "_" + enemyTeamName;
 
 		// Show xVx text only if it is not 5v5
-		if (myTeamPlayers != 5 && enemyTeamPlayers != 5)
+		if (myTeamPlayers != 5 || enemyTeamPlayers != 5)
 			teamPrefix += "_" + myTeamPlayers + "v" + enemyTeamPlayers;
 	}
 	else
@@ -400,6 +400,9 @@ stopRecording()
 	self endon("disconnect");
 
 	self setClientCvar2("cl_demoAutoRecordName", ""); // CoD2x 1.4.5.1-test.12 and later
+
+	// The recording starts again when the next ready-up is over
+	self.pers["recording_executed"] = false;
 
 	self iprintln(&"ZPAM_RECORDING_STOPPED");
 
