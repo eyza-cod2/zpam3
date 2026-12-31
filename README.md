@@ -105,6 +105,8 @@ To see description of previous versions, click on the links in [Version list](#v
 	- <a href="images/zpam414_scoreboard_live.png"><img src="images/zpam414_scoreboard_live.png" height="300" /></a> <a href="images/zpam414_scoreboard_end_of_map.png"><img src="images/zpam414_scoreboard_end_of_map.png" height="300" /></a>
 - Streamer HUD: the statistics of a player (assists, plants, defuses) are shorter, so they fit the bar of the player in every language
 - Server info: the round limits are shown with units (1 round, 10 rounds)
+- Extended match stats: exit frags (thanks h1z)
+	- SD/RE: exit_frags (enemy kills made as the last alive player of the team in a round the team lost)
 - Automated tests - a real match with 9 bots played in a CoD2x debug game (tests/test_match_fast.py and tests/test_match_long.py, the scoreboard of the other gametypes in tests/test_scoreboard.py), see tests/README.md
 </p>
 </details>
@@ -1490,12 +1492,13 @@ If the map is ended differently (map change via rcon, server shutdown), the stat
 | plants, defuses | Bomb plants and defuses |
 | entry_kills, entry_deaths | First kill / first death of the round (only when both teams have at least 2 players) |
 | trade_kills, traded_deaths | Kill of an enemy who killed a teammate in last 5 seconds / death that was traded by a teammate |
+| exit_frags | Kills made as the last alive player of the team in a round that the team lost (only when the team has at least 2 players) |
 | aces | Rounds where the player killed the whole enemy team |
 | multi_kills_2 - multi_kills_5 | Rounds with 2, 3, 4, 5+ kills |
 | kills_smg, kills_assault, kills_rifle, kills_scope, kills_shotgun, kills_secondary, kills_grenade, kills_knife, kills_other | Kills by weapon class (`assault` = MG / BAR / Bren / FG42 / StG44..., `secondary` = pistols, `other` = mounted MG and others) |
 | clutches_won_1vN, clutches_attempts_1vN | 1vN situations (N = 1 - 5, more columns if bigger situation happened) and how many of them were won |
 
-Round based stats (entry kills, trades, aces, multi-kills, clutches) are counted in SD and RE only. In SD and RE kills of a round cut by restart (timeout, admin) are not counted in `multi_kills`, trades and kills by weapon class.
+Round based stats (entry kills, trades, exit frags, aces, multi-kills, clutches) are counted in SD and RE only. In SD and RE kills of a round cut by restart (timeout, admin) are not counted in `multi_kills`, trades, exit frags and kills by weapon class.
 
 
 <br>

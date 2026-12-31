@@ -221,6 +221,7 @@ print()
       println("game[playerstats]["+i+"][aces]        = " + data["aces"]);
       println("game[playerstats]["+i+"][multi_kills] = " + data["multi_kills_2"] + " / " + data["multi_kills_3"] + " / " + data["multi_kills_4"] + " / " + data["multi_kills_5"]);
       println("game[playerstats]["+i+"][trades]      = " + data["trade_kills"] + " kills, " + data["traded_deaths"] + " traded deaths");
+      println("game[playerstats]["+i+"][exit_frags]  = " + data["exit_frags"]);
       classes = level.stat_weapon_classes;
       for (c = 0; c < classes.size; c++)
         println("game[playerstats]["+i+"][kills_"+classes[c]+"] = " + data["kills_" + classes[c]]);
@@ -349,6 +350,7 @@ onConnected()
 				game["playerstats"][newIndex]["multi_kills_" + c] = 0;
 			game["playerstats"][newIndex]["trade_kills"] = 0;
 			game["playerstats"][newIndex]["traded_deaths"] = 0;
+			game["playerstats"][newIndex]["exit_frags"] = 0;
 			game["playerstats"][newIndex]["round_trade_kills"] = 0;
 			game["playerstats"][newIndex]["round_traded_deaths"] = 0;
 			classes = level.stat_weapon_classes;
@@ -711,7 +713,7 @@ AddWeaponKill(sWeapon, sMeansOfDeath)
 
 
 /*
-Round based stats (entry kills, aces, clutches, multi-kills, trades) - used in SD and RE
+Round based stats (entry kills, aces, clutches, exit frags, multi-kills, trades) - used in SD and RE
 Flow:
   RoundStarted()          - when round goes live (after strat time)
   AddRoundKill(victim)    - for every enemy kill counted into stats
@@ -725,6 +727,7 @@ RoundStarted()
     level.stat_round_entry_done = false;
     level.stat_round_clutch = [];
     level.stat_round_clutch_enemies = [];
+    level.stat_round_clutch_kills = [];
     level.stat_round_team_size = [];
     level.stat_round_team_size["allies"] = 0;
     level.stat_round_team_size["axis"] = 0;
@@ -844,6 +847,7 @@ UpdateClutch()
 
       level.stat_round_clutch[team] = dataId;
       level.stat_round_clutch_enemies[team] = alive[enemy].size;
+      level.stat_round_clutch_kills[team] = game["playerstats"][dataId]["round_kills"];
     }
 }
 
@@ -906,6 +910,9 @@ RoundEnded(roundwinner)
     for (t = 0; t < teams.size; t++)
     {
       team = teams[t];
+      enemy = "axis";
+      if (team == "axis") enemy = "allies";
+
       if (!isDefined(level.stat_round_clutch[team]))
         continue;
 
@@ -924,6 +931,10 @@ RoundEnded(roundwinner)
       game["playerstats"][dataId]["clutches_attempts_1v" + enemies] += 1;
       if (roundwinner == team)
         game["playerstats"][dataId]["clutches_won_1v" + enemies] += 1;
+
+      // Exit frags - kills made as the last alive player in a lost round (draw is not a loss)
+      if (roundwinner == enemy)
+        game["playerstats"][dataId]["exit_frags"] += game["playerstats"][dataId]["round_kills"] - level.stat_round_clutch_kills[team];
     }
 
     // Aces - player killed every enemy that was alive at round start

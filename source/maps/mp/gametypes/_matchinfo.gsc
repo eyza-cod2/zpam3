@@ -405,7 +405,8 @@ uploadMatchData(debug, printSuccess, printError) {
 				"multi_kills_4", 	stats["multi_kills_4"],
 				"multi_kills_5", 	stats["multi_kills_5"],
 				"trade_kills", 		stats["trade_kills"],
-				"traded_deaths", 	stats["traded_deaths"]
+				"traded_deaths", 	stats["traded_deaths"],
+				"exit_frags", 		stats["exit_frags"]
 			);
 		} else if (level.gametype == "dm") {
 			player matchPlayerSetData(
