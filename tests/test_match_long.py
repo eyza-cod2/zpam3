@@ -17,7 +17,8 @@ Long match test: the whole life of a match, 3 rounds per side, overtime.
   7. Rounds 4, 5, 6: 3:3 -> overtime (2 rounds per side, 3 more won rounds end it)
   8. Overtime round 1: the human calls a timeout in the live round, it runs before the next round
   9. Overtime: team 1 wins 3 rounds -> 6:3, end of the map (the scoreboard shows everything and the best players),
-     the match is finished and the result uploaded
+     the match is finished and the result uploaded; in the last round tc-b1 makes a kill as the last alive of the
+     losing team (exit frags)
 
 Usage (64-bit Python, a debug build of CoD2x in D:/CoD2x or $COD2X):
   python tests/test_match_long.py [--keep]
@@ -316,7 +317,12 @@ def main():
         st = s.wait_state(lambda st: st["readyup"] == "1" and st["halftime"] == "1", 60, "overtime halftime ready-up")
         s.check(s.score(st) == (5, 3), "overtime halftime at %d:%d" % s.score(st))
         s.ready_all("overtime second half")
-        s.win_round("team1", "overtime round 3")
+        # Exit frags: tc-b1 kills one player with his mates alive (not counted) and one as the last alive, his team loses
+        s.wait_state(lambda st: st["live"] == "1" and st["ended"] == "0", 60, "overtime round 3 live")
+        for attacker, victim in (("tc-b1", "tc-a3"), ("tc-a2", "tc-b2"), ("tc-a2", "tc-b3"), ("tc-a2", "tc-b4"),
+                                 ("tc-a2", "tc-b5"), ("tc-b1", "tc-a4")):
+            s.check(s.gsc("kill %s %s" % (attacker, victim)).get("alive") == "0", "exit frags: %s killed %s" % (attacker, victim))
+        s.win_round("team1", "overtime round 3", killed=1)
 
         # --- End of the map: the scoreboard with everything and the best players
         s.wait_state(lambda st: st["state"] == "intermission", 60, "intermission")
@@ -328,6 +334,8 @@ def main():
         # --- End of the match
         data = s.wait_match_finished()
         s.check_result(data, 6, 3)
+        exits = dict((p.get("uuid"), p.get("exit_frags")) for p in (data or {}).get("players", []) if p.get("uuid"))
+        s.check(exits.pop("tc-b1", None) == "1" and set(exits.values()) == {"0"}, "uploaded exit frags: tc-b1 has 1, the others 0")
 
     return s.exit_code()
 

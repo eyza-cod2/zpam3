@@ -291,7 +291,7 @@ logMapStats()
 getStatKeys()
 {
 	keys = strTok("name;team;isConnected;guid;uuid;hwid;score;kills;deaths;assists;damage;damage_dealt;headshots;grenades;plants;defuses;" +
-		"entry_kills;entry_deaths;trade_kills;traded_deaths;aces", ";");
+		"entry_kills;entry_deaths;trade_kills;traded_deaths;exit_frags;aces", ";");
 
 	for (c = 2; c <= 5; c++)
 		keys[keys.size] = "multi_kills_" + c;
