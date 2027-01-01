@@ -457,6 +457,12 @@ TO_Time_Based_GoingToTimeOutIN()
 {
 	waittime = 12;
 
+	// A timeout that is canceled and called again starts a new countdown, the previous one must not go on with it
+	if (!isDefined(level.timeout_countdown_id))
+		level.timeout_countdown_id = 0;
+	level.timeout_countdown_id++;
+	id = level.timeout_countdown_id;
+
 	goingtoo = newHudElem2();
 	goingtoo.x = 320;
 	goingtoo.y = 75; //220
@@ -476,7 +482,7 @@ TO_Time_Based_GoingToTimeOutIN()
 	ttb SetTimer(waittime);
 
 	time = 0;
-	while (game["do_timeout"]) {
+	while (game["do_timeout"] && id == level.timeout_countdown_id) {
 
 		if (time >= waittime)
 		{

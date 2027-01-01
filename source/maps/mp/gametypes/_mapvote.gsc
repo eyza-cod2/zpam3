@@ -188,8 +188,8 @@ RunMapVote()
 			maps = level.maps_in_vote;
 	}
 
-	// Any maps?
-	if(!isdefined(maps))
+	// Any maps? The rotation can also have no map in it ("gametype sd")
+	if(!isdefined(maps) || maps.size == 0)
 	{
 		wait level.frame;
 		level notify("VotingComplete");

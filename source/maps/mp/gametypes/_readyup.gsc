@@ -787,7 +787,8 @@ areAllPlayersReady()
 	for(i = 0; i < players.size; i++)
 	{
 		player = players[i];
-		if (!player.isReady) {
+		// isReady is not defined until the player is fully connected
+		if (!isDefined(player.isReady) || !player.isReady) {
 			return false;
 		}
 	}

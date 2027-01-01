@@ -295,8 +295,9 @@ def main():
         s.check(s.score(st) == (3, 3), "overtime at 3:3")
         s.check(s.games.find(r"OverTime;"), "OverTime logged")
         s.screenshot("05_overtime")
-        head = s.scoreboard()[0] or {}
-        s.check(head.get("rounds") == 3, "scoreboard in the overtime: the progress keeps halves of %s rounds" % head.get("rounds"))
+        # CoD2x shows the old table for 1 s after map_restart
+        head = wait_until(lambda: (lambda h: h if h and h.get("rounds") == 3 else None)(s.scoreboard()[0]), 5) or s.scoreboard()[0] or {}
+        s.check(head.get("rounds") == 3, "scoreboard in the overtime: the progress has %s sections (the halves and the overtime)" % head.get("rounds"))
         s.scoreboard_shot("sb_08_overtime")
         s.ready_all("overtime")
 
